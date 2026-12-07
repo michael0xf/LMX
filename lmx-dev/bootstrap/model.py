@@ -78,6 +78,9 @@ class Program:
     c_layouts: dict[str, CLayout] = field(default_factory=dict)
     c_tls: dict[str, Field] = field(default_factory=dict)
     c_registry_scopes: set[Scope] = field(default_factory=set)
+    # H11c (rule 9): named blocks that hold CODE but are not reached from the entry. They are methods for the
+    # analysis and are never emitted (program.methods excludes them).
+    code_only: set[Scope] = field(default_factory=set, repr=False)
     semantic_closers: set[int] = field(default_factory=set)
     data_forms: set[int] = field(default_factory=set)
     code_calls: dict[int, Expr] = field(default_factory=dict)
@@ -622,6 +625,15 @@ def _expr_path(expr: Expr) -> str | None:
     return None
 
 
+def mark_method(caller: Scope, target: Scope, token) -> None:
+    """Give a named block the method role. A CODE block the entry does not reach may name only methods (rule 9)."""
+    program = caller.program
+    if program is not None and caller in program.code_only and not target.is_method:
+        raise BootstrapError("an unreached CODE block names a block that is not a method: " + "\\".join(target.path),
+                             token)
+    target.is_method = True
+
+
 def _mark_calls(expr: Expr, scope: Scope) -> None:
     if expr.kind == "call" and expr.args:
         path = _expr_path(expr.args[0])
@@ -636,7 +648,7 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
                 if isinstance(target, Scope):
                     if target.program is not None and target in target.program.c_registry_scopes:
                         raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)
-                    target.is_method = True
+                    mark_method(scope, target, expr.token)
     for arg in expr.args:
         _mark_calls(arg, scope)
 
@@ -891,7 +903,7 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None, target_
                 if path is not None:
                     target = resolve(scope, path)
                     if isinstance(target, Scope):
-                        target.is_method = True
+                        mark_method(scope, target, item.init.token)
 
     for scope in program.scopes:
         if scope.is_method:
@@ -899,7 +911,8 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None, target_
                 raise BootstrapError("a method body cannot declare nested methods or signatures in the bootstrap subset", _token(scope))
             # A return inside CODE is executable, never this body's result contract.
             scope.result = None
-            program.methods.append(scope)
+            if scope not in program.code_only:
+                program.methods.append(scope)
     for signature in program.signatures.values():
         if signature.data.is_method:
             raise BootstrapError("a signature must describe DATA, not a method body", _token(signature.data))

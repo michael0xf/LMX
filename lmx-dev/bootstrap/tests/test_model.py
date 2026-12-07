@@ -169,10 +169,12 @@ class CompletionContracts(unittest.TestCase):
                 self.assertEqual(method.node.children[-1].tokens[0].text, "return")
                 self.assertEqual(method.statements, method.node.children)
 
-    def test_optional_named_completion_matches_only_in_compiled_context(self):
+    def test_named_completion_is_checked_in_an_unreached_code_block(self):
+        # Rule 9: `run` holds CODE, so it is a compiled block even when no entry reaches it. Its named completion
+        # `end: missing` does not name the preceding Frame, so the translation refuses with or without an entry.
         source = "P:\n    return: int\n    run:\n        if: 1\n            return: 1\n        end: missing\n        return: 0\n"
-        raw = analyze([("compiled.lm2", source)])
-        self.assertFalse(raw.methods)
+        with self.assertRaisesRegex(BootstrapError, "semantic end: head"):
+            analyze([("compiled.lm2", source)])
         with self.assertRaisesRegex(BootstrapError, "semantic end: head"):
             analyze([("compiled.lm2", source)], entry="P\\run")
 

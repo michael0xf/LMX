@@ -20,9 +20,6 @@ CHAR = Type("scalar", "char")
 DOUBLE = Type("scalar", "double")
 SIZE = Type("scalar", "size_t")
 VOID = Type("void", "void")
-# The operators of the language, under the internal names that syntax.py gives them, with their TYPE. Their operands are
-# not evaluated.
-OPERATOR_TYPES = {"c.sizeof": SIZE, "c.alignof": SIZE, "c.offsetof": SIZE}
 C_RETURNS = {}
 for _names, _type in (
     ("malloc calloc realloc memcpy memmove memset memchr bsearch", Type("pointer")),

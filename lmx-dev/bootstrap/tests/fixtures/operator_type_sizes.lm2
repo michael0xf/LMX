@@ -1,0 +1,20 @@
+include: "<stdint.h>"
+probe:
+    Seen:
+        int: sizes 0
+        int: alignments 0
+        int: offsets 0
+        int: unevaluated 0
+    run:
+        # TYPE sizes the translator computes must be the C values the same operators give at run time
+        [sizeof(KernelLinkFields)]char: link
+        [sizeof(KernelLinkFields) / sizeof(@)]char: words
+        [sizeof("abc")]char: text
+        [sys\alignof(@)]char: word
+        [sys\offsetof(KernelLinkFields next)]char: prefix
+        probe\Seen\sizes := length(link) = sizeof(KernelLinkFields) && length(words) = 2 && length(text) = sizeof(("abc"))
+        probe\Seen\alignments := length(word) = sys\alignof: @
+        probe\Seen\offsets := length(prefix) = sys\offsetof(KernelLinkFields; next)
+        int: x 1
+        size_t: counted sizeof: x++
+        probe\Seen\unevaluated := x = 1 && counted = sizeof(int)

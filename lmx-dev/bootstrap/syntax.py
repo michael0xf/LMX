@@ -534,6 +534,56 @@ def destination_root(node: Expr) -> Expr:
         node = node.args[0]
 
 
+def expr_path(expr: Expr) -> str | None:
+    """The written name or path of a node, with `.` and `\\` as written; `@x` names x."""
+    if expr.kind == "name":
+        return expr.value
+    if expr.kind == "path":
+        prefix = expr_path(expr.args[0])
+        if prefix is not None:
+            separator = "." if expr.token and expr.token.text == "." else "\\"
+            return prefix + separator + expr.value
+    if expr.kind == "unary" and expr.value == "@":
+        return expr_path(expr.args[0])
+    return None
+
+
+def operator_name(callee: Expr) -> str | None:
+    """sizeof by its bare name or behind the C door, sys\\alignof and sys\\offsetof: operators of the language, not calls
+    (literal c.sizeof has the role of a C operator, L2 section on the C door)."""
+    node = bare(callee)
+    if node.kind == "name" and node.value in ("sizeof", "c.sizeof"):
+        return "sizeof"
+    if node.kind == "path" and node.token.text == "\\" and node.value in ("alignof", "offsetof"):
+        head = bare(node.args[0])
+        if head.kind == "name" and head.value == "sys":
+            return str(node.value)
+    return None
+
+
+def application(callee: Expr, written: list[Token], token: Token) -> Expr:
+    """`callee(written)` or `callee: written`: an operator node, whose operands are read and never evaluated, or a
+    call."""
+    name = operator_name(callee)
+    if name is None:
+        return Expr("call", None, [callee, *_actuals(written)], token)
+    if name == "offsetof":
+        return Expr("operator", name, _actuals(written), token)
+    # sizeof has a TYPE-or-expression operand and alignof a TYPE. The written region is kept for the common TYPE reader,
+    # which has the lexical namespace; raw @ and []T are not expressions.
+    segments = split_top_level(written, {";", ","})
+    if len(segments) > 1 and not segments[-1]:
+        segments.pop()
+    if len(segments) != 1 or not segments[0]:
+        message = "sys\\alignof takes one TYPE" if name == "alignof" else "c.sizeof takes one TYPE or expression"
+        raise BootstrapError(message, token)
+    try:
+        parsed = [parse_expression(segments[0])]
+    except BootstrapError:
+        parsed = []
+    return Expr("operator", name, [Expr("type_or_expression", segments[0], parsed, segments[0][0])], token)
+
+
 def _is_head(node: Expr) -> bool:
     """What can head a colon receiver (grammar 4.1): a name, path, index or bounded group, possibly after @."""
     while node.kind == "unary" and node.value == "@":
@@ -594,7 +644,7 @@ class _ExpressionParser:
         while (following := self.peek()) is not None:
             op = following.text
             if op in {"(", "[", "\\", ".", "++", "--"}:
-                if op in {"(", "["} and left.kind in {"group", "array", "call", "index"}:
+                if op in {"(", "["} and left.kind in {"group", "array", "call", "operator", "index"}:
                     previous = self.tokens[self.pos - 1]
                     attached = (previous.line == following.line and
                                 previous.column + len(previous.text) == following.column)
@@ -606,33 +656,7 @@ class _ExpressionParser:
                     break
                 self.take()
                 if op == "(":
-                    contents = self.region(following)
-                    # The operators of the language: sizeof by its bare name, the others in sys\. The C door stays their
-                    # core, and every later pass knows them under the internal names c.sizeof, c.alignof and c.offsetof.
-                    if left.kind == "name" and left.value == "sizeof":
-                        left = Expr("name", "c.sizeof", token=left.token)
-                    elif (left.kind == "path" and left.token.text == "\\" and left.value in ("alignof", "offsetof")
-                            and left.args[0].kind == "name" and left.args[0].value == "sys"):
-                        left = Expr("name", "c." + left.value, token=left.args[0].token)
-                    if left.kind == "name" and left.value in ("c.sizeof", "c.alignof"):
-                        # sizeof has a TYPE-or-expression operand and alignof a TYPE. Keep the
-                        # written region until the common TYPE reader has the
-                        # lexical namespace; raw @ and []T are not expressions.
-                        segments = split_top_level(contents, {";", ","})
-                        if len(segments) > 1 and not segments[-1]:
-                            segments.pop()
-                        if len(segments) != 1 or not segments[0]:
-                            raise BootstrapError("sys\\alignof takes one TYPE" if left.value == "c.alignof"
-                                                 else "c.sizeof takes one TYPE or expression", following)
-                        contents = segments[0]
-                        try:
-                            parsed = [parse_expression(contents)]
-                        except BootstrapError:
-                            parsed = []
-                        actuals = [Expr("type_or_expression", contents, parsed, contents[0])]
-                    else:
-                        actuals = _actuals(contents)
-                    left = Expr("call", None, [left, *actuals], following)
+                    left = application(left, self.region(following), following)
                 elif op == "[":
                     inner = self.region(following)
                     if not inner:
@@ -666,7 +690,7 @@ class _ExpressionParser:
                 else:
                     rest = self.tokens[self.pos:]
                     self.pos = len(self.tokens)
-                    left = Expr("call", None, [left, *_actuals(rest)], colon)
+                    left = application(left, rest, colon)
                 continue
             if op == "?":
                 if 20 < minimum:

@@ -13,7 +13,6 @@ import os
 import time
 
 from compiler import ensure_typed
-from ctables import OPERATOR_TYPES
 from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
                    parse_type, resolve)
 from semantic import ASSIGNMENTS, LOGICAL
@@ -522,6 +521,8 @@ class _Analysis:
                     return False
                 inputs.add(item)
                 return True
+            if expr.kind == "operator":
+                return True   # sizeof and its kin read nothing at run time
             if expr.kind == "call":
                 analysis = self.stored(expr)
                 if analysis is None or analysis.callee is None or analysis.actuals is None:
@@ -529,8 +530,6 @@ class _Analysis:
                 if analysis.callee.kind == "door":
                     if _c_name(expr.args[0]) is None:   # the sys\c forms and length are not proved
                         return False
-                    if "c." + analysis.callee.name in OPERATOR_TYPES:
-                        return True
                     return all(expression(actual.args[0] if actual.kind == "named" else actual)
                                for actual in expr.args[1:])
                 if analysis.callee.kind != "method":
@@ -927,7 +926,7 @@ class _Analysis:
             return Value()
         if expr.kind == "call":
             return self.invocation(expr, context, state)
-        return Value()   # a form outside the subset: the compiler refuses it
+        return Value()   # an operator evaluates nothing; any other form is outside the subset and the compiler refuses it
 
     def invocation(self, expr: Expr, context: Context, state: State) -> Value:
         """A call: the analysis says what it calls and how its actuals pair; the state says which method a reference
@@ -979,9 +978,8 @@ class _Analysis:
                 return Value()
             self.expression(expr.args[1], context, state)
             return Value(type=Type("scalar", "size_t"))
-        if "c." + name not in OPERATOR_TYPES:
-            for actual in expr.args[1:]:
-                self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
+        for actual in expr.args[1:]:
+            self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
         return Value()
 
     @staticmethod

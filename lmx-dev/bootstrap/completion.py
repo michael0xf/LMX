@@ -8,7 +8,7 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 from __future__ import annotations
 
 from semantic import Result, UNKNOWN, analyse
-from syntax import BootstrapError, Expr, Statement, _actuals, bare, destination_root, head_colon
+from syntax import BootstrapError, Statement, application, bare, destination_root, head_colon
 
 
 def head(stmt: Statement) -> list[str] | None:
@@ -82,7 +82,8 @@ class CompletionTyping:
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
     from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
-                       _reject_receiver, _top_index, declaration, match_actuals, mark_method, member_owner, parse_type, resolve)
+                       SizeError, _reject_receiver, _top_index, declaration, match_actuals, mark_method, member_owner,
+                       parse_type, resolve)
 
     if entry is not None:
         for root in program.roots:
@@ -218,6 +219,8 @@ def prepare_roles(program, entry: str | None) -> None:
         """Distinguish supported TYPE receivers from ordinary callable heads."""
         try:
             typ = parse_type(stmt.tokens[:colon], scope, program)
+        except SizeError:
+            raise   # a TYPE with a bad size is refused as such, not read as a call
         except BootstrapError:
             return False
         if typ.kind == "c":
@@ -270,9 +273,8 @@ def prepare_roles(program, entry: str | None) -> None:
                     raise BootstrapError("vertical call actuals are outside the bootstrap subset", stmt.tokens[0])
                 call = program.code_calls.get(id(stmt))
                 if call is None:
-                    call = program.code_calls[id(stmt)] = Expr(
-                        "call", None, [program.expression(stmt.tokens[:colon]), *_actuals(stmt.tokens[colon + 1:])],
-                        stmt.tokens[colon])
+                    call = program.code_calls[id(stmt)] = application(
+                        program.expression(stmt.tokens[:colon]), stmt.tokens[colon + 1:], stmt.tokens[colon])
                 expression(call, scope)
             else:
                 note_initializer(declaration(stmt, scope, program), scope)

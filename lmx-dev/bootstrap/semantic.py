@@ -16,7 +16,8 @@ The environment of one analysis:
     path(node, base)       -> Result        a member path; base() analyses the written left side on demand
     callee(node)           -> Callee | None a door of the translator written as the callee, if it is one
     door(node, name, env)  -> Result        a door call: its result TYPE and the admission of its actuals in env
-    type_from(tokens)      -> Type | None   the common TYPE reader applied to a cast's written tokens
+    type_from(tokens)      -> Type | None   the common TYPE reader applied to written tokens; None: it reads no TYPE
+    program                -> Program       the layout facts, for the operators
     admits(expected, r)    -> str | None    why the value of Result r cannot be supplied to TYPE `expected`
     abi                    -> NumericABI    the explicit target
     results                -> dict | None   where the results are kept by node: each node is analysed once
@@ -28,12 +29,14 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Callable
 
-from arrays import string_length
-from ctables import CHAR, INT, VOID
-from model import Field, Scope, Type, match_actuals, method_parameters, pointer_signature
+from arrays import extent_count, string_length
+from ctables import C_CONSTANTS, CHAR, FOREIGN_MEMBERS, INT, SIZE, VOID
+from layout import Undecided, literal_size, member_offset, size_align
+from model import Field, Program, Scope, Type, c_member_base, match_actuals, method_parameters, pointer_signature
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
-from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, is_destination)
+from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, expr_path,
+                    is_destination)
 
 PTRDIFF = Type("scalar", "ptrdiff_t")
 FLOATING = frozenset(("float", "double", "ldouble"))
@@ -69,7 +72,7 @@ class Callee:
     """What the callee of a call denotes: a method, a typed reference by its signature, or a door of the translator."""
     kind: str                    # "method", "reference" or "door"
     scope: Scope | None = None   # the method, or the signature of a reference
-    name: str = ""               # a door: sqrt (c.sqrt), sizeof, length, sys\c\zero
+    name: str = ""               # a door: sqrt (c.sqrt), length, sys\c\zero
 
     def places(self) -> list[Field]:
         """The receiving call's logical places, in argument order; a door has none."""
@@ -84,6 +87,15 @@ class Callee:
 
 
 @dataclass(frozen=True)
+class Measure:
+    """What sizeof, sys\\alignof or sys\\offsetof measures: a TYPE, a literal as written, or a field of a described
+    C TYPE."""
+    type: Type | None = None
+    literal: str | None = None
+    member: str | None = None
+
+
+@dataclass(frozen=True)
 class Result:
     """The analysis of one node."""
     type: Type | None = None               # before any contextual conversion; None: unknown to this pass
@@ -94,6 +106,7 @@ class Result:
     callee: Callee | None = None           # a call: what it calls
     # a method or reference call: the one pairing (index or None, node, token); None when the pairing failed
     actuals: tuple | None = ()
+    measure: Measure | None = None         # an operator: what it measures
 
 
 UNKNOWN = Result()
@@ -504,6 +517,138 @@ def _conditional(env, node):
     return Result(type_, refusal=refusal, static=static)
 
 
+def require_storage_type(type_: Type, abi: NumericABI, token: Token) -> None:
+    """A TYPE that can be stored: a dense Array of scalars or pointers with a representable extent."""
+    if type_.kind == "array":
+        if type_.target.kind not in ("scalar", "pointer"):
+            raise BootstrapError("the bootstrap dense Array element must be a scalar or pointer", token)
+        extent_count(type_, max_count=(1 << abi.pointer_bits) - 1)
+    if type_.kind == "pointer" and isinstance(type_.target, Type):
+        require_storage_type(type_.target, abi, token)
+
+
+@dataclass
+class ForeignMember:
+    name: str
+    type: Type
+
+
+def c_member(program: Program, type_: Type, name: str, token: Token | None):
+    """The field of a C record, described or known, behind its TYPE or one pointer to it; None: not a C TYPE."""
+    type_ = c_member_base(type_)
+    if type_ is None:
+        return None
+    description = program.c_layouts.get(type_.name)
+    if description is None:
+        if type_.name in FOREIGN_MEMBERS and name in FOREIGN_MEMBERS[type_.name]:
+            return ForeignMember(name, FOREIGN_MEMBERS[type_.name][name])
+        raise BootstrapError(f"C field access needs a layout description for {type_.name!r}", token)
+    found = next((item for item in description.fields if item.name == name), None)
+    if found is None:
+        raise BootstrapError(f"C layout {type_.name!r} has no field {name!r}", token)
+    return found
+
+
+def _operator(env, node):
+    """sizeof, sys\\alignof and sys\\offsetof: their operands are read and never evaluated (C99 6.5.3.4)."""
+    return {"sizeof": _sizeof, "alignof": _alignof, "offsetof": _offsetof}[node.value](env, node)
+
+
+def _sizeof(env, node):
+    operand = node.args[0]
+    written = operand.args[0] if operand.args else None
+    path = None if written is None else expr_path(written)
+    if not (path is not None and path.startswith("c.") and path[2:] in C_CONSTANTS):
+        try:
+            type_ = env.type_from(operand.value)
+        except BootstrapError:
+            pass
+        else:
+            return _stored_type(env, node, type_, operand.token)
+    if written is None:
+        try:
+            written = env.program.expression(operand.value)
+        except BootstrapError as error:
+            return Result(refusal=error)
+    if bare(written).kind in ("string", "char"):
+        return _measured(env, node, Measure(literal=bare(written).value))
+    path = expr_path(written)
+    if path is not None and path.startswith("c.") and path[2:] not in C_CONSTANTS:
+        return _measured(env, node, Measure(Type("c", path[2:])))
+    if written.kind == "name":
+        try:
+            type_ = env.type_from([written.token])
+        except BootstrapError:
+            pass
+        else:
+            return _measured(env, node, Measure(type_))
+    result = analyse(Receiving(env, []), written)   # the operand of an operator, like a door's actual, has no places
+    if result.refusal is not None:
+        return Result(refusal=result.refusal)
+    if result.type is None:
+        return refused("cannot determine the expression TYPE without execution", written.token)
+    return _measured(env, node, Measure(result.type))
+
+
+def _alignof(env, node):
+    operand = node.args[0]
+    try:
+        type_ = env.type_from(operand.value)
+    except BootstrapError:
+        return refused("sys\\alignof takes one TYPE", operand.token)
+    return _stored_type(env, node, type_, operand.token)
+
+
+def _stored_type(env, node, type_: Type | None, token: Token):
+    """The measure of a written TYPE, which must be one that can be stored."""
+    if type_ is None:
+        return Result(SIZE)   # a pass that reads no TYPE
+    try:
+        require_storage_type(type_, env.abi, token)
+    except BootstrapError as error:
+        return Result(refusal=error)
+    return _measured(env, node, Measure(type_))
+
+
+def _offsetof(env, node):
+    wrong = refused("sys\\offsetof takes a described C TYPE and a field name", node.token)
+    named = next((operand for operand in node.args if operand.kind == "named"), None)
+    if named is not None:
+        return refused(f"unknown named argument {named.value!r}", named.token)
+    if len(node.args) != 2 or any(operand.kind != "name" for operand in node.args):
+        return wrong
+    record, member = node.args
+    try:
+        type_ = env.type_from([record.token])   # a record of the layout registry by its bare name, or behind c.
+    except BootstrapError:
+        return wrong
+    if type_ is None:
+        return Result(SIZE)
+    if type_.kind != "c":
+        return wrong
+    try:
+        c_member(env.program, type_, str(member.value), member.token)
+    except BootstrapError as error:
+        return Result(refusal=error)
+    return _measured(env, node, Measure(type_, member=str(member.value)))
+
+
+def _measured(env, node, measure: Measure) -> Result:
+    """The operator's result: size_t, what it measures, and its static value by the data model."""
+    try:
+        if measure.member is not None:
+            value = member_offset(measure.type, measure.member, env.program)
+        elif measure.literal is not None:
+            value = literal_size(measure.literal, env.abi)
+        else:
+            value = size_align(measure.type, env.program)[1 if node.value == "alignof" else 0]
+            if value is None:
+                raise Undecided(f"needs an alignment that the data model {env.abi.name} does not decide")
+    except Undecided as error:
+        return Result(SIZE, measure=measure, static=Static(SIZE, reason=str(error), token=node.token))
+    return Result(SIZE, measure=measure, static=Static(SIZE, value))
+
+
 RECEIVING_DESTINATION = "an assignment in an actual writes a place of the receiving call, named first in its destination"
 
 
@@ -540,6 +685,7 @@ class Receiving:
         self.roots: set[int] = set()   # the nodes destinations are written through
         self.results = getattr(self.base, "results", None)
         self.abi = self.base.abi
+        self.program = getattr(self.base, "program", None)
 
     def name(self, node):
         if id(node) not in self.roots:
@@ -623,7 +769,7 @@ _KINDS: dict[str, Callable] = {
     "index": _index, "unary": _unary, "postfix": _postfix, "binary": _binary, "conditional": _conditional,
     "name": lambda env, node: env.name(node),
     "path": lambda env, node: env.path(node, lambda: analyse(env, node.args[0])),
-    "call": _call,
+    "call": _call, "operator": _operator,
 }
 
 
@@ -646,8 +792,9 @@ def analyse(env, node: Expr) -> Result:
 class Constants:
     """The environment of a TYPE size: constant expressions, where no name has a value."""
 
-    def __init__(self, abi: NumericABI, type_from: Callable):
-        self.abi = abi
+    def __init__(self, program: Program, type_from: Callable):
+        self.program = program
+        self.abi = program.abi
         self.type_from = type_from
         self.results: dict = {}
 

@@ -94,6 +94,11 @@ def _integer_info(name: str, abi: NumericABI) -> tuple[str, int, int, bool]:
     return name, rank, bits, signed
 
 
+def integer_bits(name: str, abi: NumericABI) -> int:
+    """The width of an integer TYPE under the data model."""
+    return _integer_info(name, abi)[2]
+
+
 def promote(type_: Type, abi: NumericABI) -> Type:
     if type_.kind != "scalar":
         raise BootstrapError("integer promotion needs a scalar TYPE")

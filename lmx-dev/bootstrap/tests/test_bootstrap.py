@@ -23,6 +23,7 @@ BOOTSTRAP = ROOT / "lmx-dev/bootstrap/bootstrap.py"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 PROBES = ROOT / "lmx-dev/redesign/fable/bootstrap-probe"
 AUTHOR_C_CALL = ROOT / "tests/l2/current/cdoor/c_call_one_actual.lm2"
+DRAFT_LAYOUT = ROOT / "lmx-dev/kernel-draft/kernel/layout.lm2"
 ENTRY = "probe\\run"
 DATA_MODEL = "llp64" if sys.platform == "win32" else "lp64"  # the model of the machine these checks compile for
 MARKER = "LMX_BOOTSTRAP_MUST_NOT_EXECUTE"
@@ -315,6 +316,19 @@ class BootstrapTests(unittest.TestCase):
     def test_named_copy_and_unconsumed_data_keep_ordinary_roles(self):
         self.native([FIXTURES / "named_copy_data.lm2"], {"value": 41})
 
+    def test_type_sizes_from_operators_are_the_c_values(self):
+        inputs = [DRAFT_LAYOUT, FIXTURES / "operator_type_sizes.lm2"]
+        self.native(inputs, {"sizes": 1, "alignments": 1, "offsets": 1, "unevaluated": 1})
+        for data_model in ("lp64", "llp64"):
+            with self.subTest(data_model=data_model):
+                output = self.work / f"{data_model}.c"
+                self.require_success(self.translate(inputs, output, data_model=data_model), "LMX to C translation")
+                checks = re.findall(r"typedef char lm_layout_\d+\[\((.*?) == (\d+)\) \? 1 : -1\]",
+                                    output.read_text(encoding="utf-8"))
+                self.assertEqual(dict(checks), {"sizeof(KernelLinkFields)": "16", "sizeof(void *)": "8",
+                                                'sizeof("abc")': "4", "LM_ALIGN(void *)": "8",
+                                                "offsetof(KernelLinkFields, next)": "8"})
+
     def test_described_native_c_layout(self):
         self.native([FIXTURES / "c_layout_registry.lm2", FIXTURES / "c_layout_use.lm2"],
                     {"value": 11, "address": 1, "offsets": 1, "recursive": 1},
@@ -440,8 +454,8 @@ class BootstrapTests(unittest.TestCase):
     def test_c_layout_unknown_fields_and_uninitialized_values_are_rejected(self):
         cases = {
             "member": "        @c.BootstrapHeader: p 0\n        p\\absent := 1\n",
-            "offset": "        size_t: x c.offsetof(c.BootstrapHeader; absent)\n",
-            "offset_value": "        size_t: x c.offsetof(7; length)\n",
+            "offset": "        size_t: x sys\\offsetof(c.BootstrapHeader; absent)\n",
+            "offset_value": "        size_t: x sys\\offsetof(7; length)\n",
             "value": "        c.BootstrapHeader: p\n        size_t: count p\\length\n",
             "unknown_base": "        @c.FILE: p 0\n        p\\absent := 1\n",
             "uninitialized_pointer": "        @c.BootstrapHeader: p\n        p\\length := 1\n",

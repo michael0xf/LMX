@@ -98,6 +98,8 @@ class Program:
     # one analysis per node (compiler.Backend.type_program): id -> (node, semantic.Result)
     results: dict[int, tuple] = field(default_factory=dict, repr=False)
     typed: bool = False
+    # the static operator values TYPE sizes used, checked by the generated C: (operator, semantic.Measure) -> value
+    layout_checks: dict[tuple, int] = field(default_factory=dict, repr=False)
     resolutions: list[tuple[Token, str, Any]] = field(default_factory=list, repr=False)
     resolution_keys: set[tuple[str, int, int, str, int]] = field(default_factory=set, repr=False)
 
@@ -337,7 +339,8 @@ def _size(tokens: list[Token], what: str, scope: Scope, program: Program) -> int
     if not tokens:
         raise SizeError(f"a {what} needs a value")
     expr = parse_expression(tokens)
-    result = analyse(Constants(program.abi, lambda written: parse_type(written, scope, program)), expr)
+    env = Constants(program, lambda written: parse_type(written, scope, program))
+    result = analyse(env, expr)
     refusal = result.refusal
     if refusal is not None:
         raise SizeError(refusal.message, None, refusal.source, refusal.line, refusal.column)
@@ -346,6 +349,9 @@ def _size(tokens: list[Token], what: str, scope: Scope, program: Program) -> int
         raise SizeError(f"a TYPE size {static.reason}", static.token or tokens[0])
     if static.value < 0:
         raise SizeError(f"a {what} cannot be negative", tokens[0])
+    for node, found in env.results.values():
+        if found.measure is not None and found.static.reason is None:
+            program.layout_checks[(node.value, found.measure)] = found.static.value
     return static_convert(static.value, Type("scalar", "size_t"), program.abi)
 
 

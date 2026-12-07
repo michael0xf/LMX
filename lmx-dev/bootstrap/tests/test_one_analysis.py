@@ -99,6 +99,29 @@ class OneVerdict(unittest.TestCase):
             with self.subTest(expression):
                 self.assertIsNone(refusal(f"size_t: m sizeof({expression})"))
 
+    def test_every_spelling_of_an_operator_emits_one_c_operator(self):
+        for written, same in (("sizeof: n", "sizeof(n)"), ("c.sizeof(n)", "sizeof(n)"), ("(sizeof)(n)", "sizeof(n)"),
+                              ('sizeof(("abc"))', 'sizeof("abc")'), ("sys\\alignof: @", "sys\\alignof(@)"),
+                              ("(sys\\alignof)(int)", "sys\\alignof(int)")):
+            with self.subTest(written):
+                self.assertEqual(body(f"size_t: m ({written})"), body(f"size_t: m ({same})"))
+
+    def test_the_c_names_alignof_and_offsetof_are_c_functions(self):
+        self.assertEqual(refusal("size_t: m c.offsetof(Rec n)"),
+                         "C function c.offsetof needs an explicit bootstrap ABI description")
+        self.assertIsNotNone(refusal("size_t: m c.alignof(int)"))
+
+    def test_a_type_size_with_an_undecided_value_is_refused_with_the_reason(self):
+        self.assertEqual(refusal("[sizeof(ldouble)]char: b"),
+                         "a TYPE size needs the size of long double, which the data model does not decide")
+        self.assertEqual(refusal("[n]char: b"), "a TYPE size must be a static integer expression in the bootstrap set; "
+                                                "a size that depends on a run-time value is outside it")
+        ilp32 = NumericABI.for_model("ilp32")
+        with self.assertRaises(BootstrapError) as raised:
+            analyze([("t.lm2", TEMPLATE.format(statement="[sys\\alignof(double)]char: b"))], abi=ilp32,
+                    entry="probe\\run", target_os="linux")
+        self.assertEqual(raised.exception.message, "a TYPE size needs an alignment that the data model ilp32 does not decide")
+
     def test_a_destination_in_an_actual_is_a_place_of_the_receiving_call(self):
         for statement, name in (("c.puts(s := \"x\")", "s"), ("size_t: m sizeof(n := 3)", "n"),
                                 ("size_t: m length(n := 3)", "n"), ("int: m probe\\Pair\\run(1 + (n := 2))", "n")):

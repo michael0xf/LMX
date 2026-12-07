@@ -17,8 +17,8 @@ probe:
         @size_t: count @header\length
         \count += 4
         probe\Seen\value := header\length
-        probe\Seen\address := (cast: (uintptr_t) count) = (cast: (uintptr_t) header) + c.offsetof(c.BootstrapHeader; length)
-        probe\Seen\offsets := c.offsetof(c.BootstrapHeader; parent) = 0 && c.offsetof(c.BootstrapHeader; storage) > c.offsetof(c.BootstrapHeader; length) && c.offsetof(c.BootstrapHeaderAlignment; value) > 0
+        probe\Seen\address := (cast: (uintptr_t) count) = (cast: (uintptr_t) header) + sys\offsetof(c.BootstrapHeader; length)
+        probe\Seen\offsets := sys\offsetof(c.BootstrapHeader; parent) = 0 && sys\offsetof(c.BootstrapHeader; storage) > sys\offsetof(c.BootstrapHeader; length) && sys\offsetof(c.BootstrapHeaderAlignment; value) > 0
         @c.BootstrapLink: link c.malloc(c.sizeof(c.BootstrapLink))
         link\next := link
         link\value := 9.5

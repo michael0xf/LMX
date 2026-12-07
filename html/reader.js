@@ -68,10 +68,10 @@
         <button type="button" data-next-page>⎘</button>
       </form></div>
       <div class="document-scroll">
-        <nav class="site-footer">${footerLinks}<span class="viewer-version">v41</span></nav>
+        <nav class="site-footer">${footerLinks}<span class="viewer-version">v42</span></nav>
         <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
-        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v41</span></nav>
+        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v42</span></nav>
       </div>
     </div>`);
   for (const link of document.querySelectorAll(".catalog-link")) {
@@ -448,9 +448,24 @@
         if (!lineCount) rows.append(row([""], syntax || terminal));
         el.append(rows);
       } else if (el.tagName === "TABLE") {
+        // One line-row per <tr>, continuing the same global n % 7 cycle as prose.
         const wrap = document.createElement("div");
+        const trs = [...el.querySelectorAll("tr")];
         el.replaceWith(wrap);
-        wrap.append(row([el]));
+        for (const tr of trs) {
+          const table = document.createElement("table");
+          for (const attr of el.attributes) table.setAttribute(attr.name, attr.value);
+          const parent = tr.parentElement;
+          if (parent && parent !== el && /^(THEAD|TBODY|TFOOT)$/.test(parent.tagName)) {
+            const section = document.createElement(parent.tagName.toLowerCase());
+            section.append(tr);
+            table.append(section);
+          } else {
+            table.append(tr);
+          }
+          wrap.append(row([table]));
+        }
+        if (!trs.length) wrap.append(row([el]));
       } else {
         // Tight list items have inline content and may also contain nested block lists.
         const nodes = [...el.childNodes].filter(node =>

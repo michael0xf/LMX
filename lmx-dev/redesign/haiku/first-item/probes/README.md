@@ -73,6 +73,27 @@ cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/fixture_tr
 До `32388f762` фикстуры в дереве нет: для сравнения её копируют из `HEAD` в каталог экспорта старой ревизии.
 Сам репозиторий при этом не меняется.
 
+## Пробы Астры для цели win (ASTRA-04, ASTRA-06; H30)
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/astra_probe_target.py lp64 linux
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/astra_probe_target.py llp64 win
+```
+
+Это копия [пробы Астры](../../../../review/2026-12-07-astra-reproductions.md), у которой модель и цель берутся из командной строки;
+источники и метки те же. Выдача C по метке `callee_*` — строки вызовов после `C_EMITTED`.
+
+## Сырой указатель и предел `sys\c\callback` (A2, H30)
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/typing_raw_pointer.py
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/callback_in_wrapper.py
+```
+
+`typing_raw_pointer.py`: сырой указатель `@` в типизированный параметр группы принимается без приведения.
+`callback_in_wrapper.py`: оператор `sys\c\callback` внутри обёртки без объявленной сигнатуры метода отвергается
+(`sys\c\callback needs a declared method signature`).
+
 ## Что не делается здесь
 
 - Нативная компиляция и запуск C (WSL): только строки VERIFICATION.

@@ -469,17 +469,21 @@ nested receiver. A consumer's contract determines what it requires; it does not
 supply a second parser for a familiar receiver spelling.
 
 <a id="one-analysis-every-operator"></a>
-**One analysis for every operator, logical operators and assignment included.** Every operator expression goes
-through the same analysis: the operator's `PRIORITY` groups it, and the `left` and `right` arguments of its
-operator template ([operator shapes](../../html/LMX_semantics.en.md#operand-receiver)) receive its operands. The
-result is computed once, stored at the node, and every consumer reads it. `&&`, `||` and `:=` are operators like
-the rest, and nothing is a reason to exclude them. What is particular to them lies in the sides of their template
-and in the context conversion after the common analysis: the operands of `&&` and `||` are converted to a
-condition, and the right side of `:=` to the type of its place, which the assignment keeps
-([assignment in an expression](../../html/LMX_semantics.en.md#assignment-inside-expression)). In the same way an
-index is
-analysed as any expression and only then converted to `size_t`. A different refusal text is only a different
-admission of that node, never a separate path. The author, 7 December 2026: «запиши это правило в инструкцию по коду, нетвообще никаких причин их исключать, там все решается приоритетами и left right аргументами шаблона оператора».
+**One analysis for every operator, logical operators and assignment included.** The grouper evaluates nothing.
+It groups by the operators' `PRIORITY`, a subset of C's priorities, and selects each operator's arguments as the
+`left` and `right` of its template ([operator shapes](../../html/LMX_semantics.en.md#operand-receiver)). The template determines the
+use of each side ([when arguments are evaluated](../../html/LMX_semantics.en.md#expression-eval)): a VALUE is evaluated once on demand,
+a PLACE identifies the destination, and a retained side is evaluated by the operator itself through `sys\eval`.
+So `&&` and `||` evaluate their right side through `sys\eval` only when it is needed, and `:=` takes a PLACE on the
+left and a VALUE on the right, converted to the type of the place, which the assignment keeps
+([assignment in an expression](../../html/LMX_semantics.en.md#assignment-inside-expression)). Inside an actual, the PLACE of `:=` is the receiving
+call's logical place, as in a whole-actual named supply, and the assignment contributes its value to the
+expression (semantics 6.1.3, [section 6](../../html/LMX_semantics.en.md#assignment-inside-expression)):
+`f(1 + (b := 2) + (a := 3) + 5)` gives the call the same flow as `f(11, b := 2, a := 3)`. Every operator,
+assignment included, goes through the same analysis by this one mechanism; nothing is a reason to exclude one. The result is computed
+once, stored at the node, and every consumer reads it. A side converted for its use, such as a condition or an
+index converted to `size_t`, is first analysed as any expression. A different refusal text is only a different
+admission of that node, never a separate path. The author, 7 December 2026: «запиши это правило в инструкцию по коду, нетвообще никаких причин их исключать, там все решается приоритетами и left right аргументами шаблона оператора» and «Там описан eval() оператор которым можновычислять left или right в шаблоне оператора, группировщик сам ничего не вычисляет -- операторы этим занимаются и приоритеты -- подмножество Си, все эти штуки могут работать единообразно и присваивание тоже» and «Надо проследить чтобы даже присваивание в выражении корретно отдавало именованный аргумент при вызове функции -- никаких исключений и отдельных веток f(1 + (b:=2) + (a :=3) + 5) равнозначно потоку f(11, b:=2, a:=3)».
 
 The existing canonical-name/address information identifies a written receiver.
 Prepared native calls use the admitted addresses and machine contracts. Do not

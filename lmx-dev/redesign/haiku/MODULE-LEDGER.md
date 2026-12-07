@@ -195,8 +195,8 @@
 | --- | ---: |
 | перенесено | 100 |
 | частично | 55 |
-| в очереди | 675 |
-| отброшено | 586 |
+| в очереди | 674 |
+| отброшено | 587 |
 | вне ядра | 42 |
 | открыто | 0 |
 | всего | 1458 |
@@ -249,7 +249,7 @@
 | `src/l2src/lmx_clock.lm2` | 2 | 10 | 1 | 0 | 0 | 1 | 0 | 0 |
 | `src/l2src/lmx_gc.lm2` | 4 | 5 | 2 | 0 | 1 | 1 | 0 | 0 |
 | `src/l2src/lmx_gc_graph.lm2` | 15 | 35 | 5 | 0 | 2 | 8 | 0 | 0 |
-| `src/l2src/lmx_graph.lm2` | 46 | 313 | 1 | 9 | 24 | 12 | 0 | 0 |
+| `src/l2src/lmx_graph.lm2` | 46 | 313 | 1 | 9 | 23 | 13 | 0 | 0 |
 | `src/l2src/lmx_graph_copy_owned.lm2` | 53 | 140 | 19 | 2 | 12 | 20 | 0 | 0 |
 | `src/l2src/lmx_graph_run.lm2` | 70 | 583 | 0 | 0 | 56 | 14 | 0 | 0 |
 | `src/l2src/lmx_ids.lm2` | 5 | 20 | 0 | 0 | 1 | 4 | 0 | 0 |
@@ -1627,7 +1627,7 @@
 
 #### `src/l2src/lmx_graph.lm2`
 
-Групп: 46; элементов: 313; перенесено 1, частично 9, в очереди 24, отброшено 12, вне ядра 0, открыто 0.
+Групп: 46; элементов: 313; перенесено 1, частично 9, в очереди 23, отброшено 13, вне ядра 0, открыто 0.
 
 | Группа | Строки | Элементы | Назначение | Компонент | Модуль черновика | Исход | Основание |
 | --- | ---: | --- | --- | --- | --- | --- | --- |
@@ -1641,7 +1641,7 @@
 | G8 | 431–485 | M36-M39 | ячейка int, вид цели, значение, ссылка на int | `records` | `records.lm2:Records\owner_index_to_ref\read`; `runtime_records.lm2:RuntimeRecords\arena_value_to_ref_int\make` | частично | PORTING.md: PARTIAL/MAPPED |
 | G9 | 490–606 | M40-M43 | адрес места, цель разыменования, значение как int по таблице преобразований | `interpreter` | — | в очереди | PORTING.md: PARTIAL/MAPPED |
 | G10 | 609–692 | M44-M50 | создание Lmx со слотами под родителем, счёт, чтение и запись слота | `records` | `records.lm2:Records\arena_description_parent_count\create\else`; `records.lm2:Records\owner_index_to_ref\read`; `graph.lm2:Graph\arena_owner_index_value\put` | частично | PORTING.md: PARTIAL/MAPPED |
-| G11 | 695–703 | M51-M52 | признак разделителя после поля через порт имени источника | `parser/graph` | — | в очереди | Opus, review; author 2026-12-03; author 2026-12-07; grammar §11 |
+| G11 | 695–703 | M51-M52 | признак разделителя после поля через порт имени источника | `parser/graph` | — | отброшено | author 2026-12-07 |
 | G12 | 706–710 | M53 | заливка слота конструктором без повторного допуска | `records` | `graph.lm2:Graph\arena_owner_index_value\put` | частично | PORTING.md: PARTIAL/MAPPED |
 | G13 | 715–836 | M54-M59 | текст и поля native-дескриптора, установка варианта, таблица мест варианта | `translator` | — | в очереди | PORTING.md: PARTIAL/MAPPED |
 | G14 | 843–846 | M60 | вид значения по адресу через тип пула | `types` | — | отброшено | CORE §0.2, пункт 3 |

@@ -35,7 +35,7 @@ src/l2src/lmx_graph.lm2	G7	M34-M35	ячейка слова и каноничес
 src/l2src/lmx_graph.lm2	G8	M36-M39	ячейка int, вид цели, значение, ссылка на int	records	records.lm2:Records\owner_index_to_ref\read | runtime_records.lm2:RuntimeRecords\arena_value_to_ref_int\make	partial	PORTING PARTIAL/MAPPED
 src/l2src/lmx_graph.lm2	G9	M40-M43	адрес места, цель разыменования, значение как int по таблице преобразований	interpreter	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_graph.lm2	G10	M44-M50	создание Lmx со слотами под родителем, счёт, чтение и запись слота	records	records.lm2:Records\arena_description_parent_count\create\else | records.lm2:Records\owner_index_to_ref\read | graph.lm2:Graph\arena_owner_index_value\put	partial	PORTING PARTIAL/MAPPED
-src/l2src/lmx_graph.lm2	G11	M51-M52	признак разделителя после поля через порт имени источника	parser/graph	-	queued	Opus, review; author 2026-12-03; author 2026-12-07; grammar §11
+src/l2src/lmx_graph.lm2	G11	M51-M52	признак разделителя после поля через порт имени источника	parser/graph	-	discarded	author 2026-12-07
 src/l2src/lmx_graph.lm2	G12	M53	заливка слота конструктором без повторного допуска	records	graph.lm2:Graph\arena_owner_index_value\put	partial	PORTING PARTIAL/MAPPED
 src/l2src/lmx_graph.lm2	G13	M54-M59	текст и поля native-дескриптора, установка варианта, таблица мест варианта	translator	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_graph.lm2	G14	M60	вид значения по адресу через тип пула	types	-	discarded	CORE 0.2 #3

@@ -12,12 +12,10 @@
 [module-ledger.json](module-ledger.json). Прежний build и его исторические проверки
 не служат приёмкой нового кода.
 
-Текущее замыкание из **53 LM2-файлов** прошло source-проверку и перевод через службу,
-сборку GCC с AddressSanitizer/UndefinedBehaviorSanitizer и **14 изолированных нативных
-случаев**. Снимки входов совпали, `stale=false`; отчёт
-`verification-20261206-184228-6313fbe88276` (база `74a9cd6c8`, исторический) разобран в [VERIFICATION.md](VERIFICATION.md).
-Последний подходящий прогон — `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14;
-см. [VERIFICATION.md](VERIFICATION.md)).
+Замыкание — **53 LM2-файла**: 39 модулей ядра и 14 файлов проверок. Полные прогоны на WSL (перевод, сборка GCC
+с AddressSanitizer/UndefinedBehaviorSanitizer и **14 изолированных нативных случаев**) записаны по коммитам в
+[таблице VERIFICATION](VERIFICATION.md#part-b-native-runs); исторический отчёт
+`verification-20261206-184228-6313fbe88276` (база `74a9cd6c8`) разобран там же.
 Это приёмка перечисленных механизмов черновика; собственный compiler и B1/B2/B3 ещё не получены.
 
 - [PORTING.md](PORTING.md) — восстановление донора, старые символы, новые группы и границы переноса.
@@ -30,16 +28,16 @@
 
 | Компоненты | Написанный механизм |
 | --- | --- |
-| `layout`, `arena`, `records` | Именованные физические views из LMX-фактов, стабильные чанки, один writer/restorer, TypeRef перед value, Header и настоящие slots. |
+| `layout`, `arena`, `records` | Именованные физические views из LMX-фактов, стабильные чанки, один writer/restorer, TypeRef перед value, Header и настоящие slots; страничный индекс чанков, по которому пользователь арены спрашивает принадлежность. |
 | `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. Тип — адрес общего описания; его создаёт только транслятор/интерпретатор (в черновике это `Types\arena_family_bytes_alignment_target_shape_requirements\intern` и тесты, которые играют транслятор). Четыре типа, известные ядру заранее, создаёт начальное связывание вместе с первичными: `@Thread`, `@Message`, `uninit:@` и Array указателей с одной неуказанной осью (`Types\arena_to_ref_lmx\thread_pointer`, `message_pointer`, `absent_pointer`, `pointer_array`). |
 | `names`, `graph`, `tables`, `arrays` | Канонические имена, slot → name и Structure → declaration-slot, native/comment associations, плотные scalar/pointer Arrays, оси, reserve/resize и assignment. |
 | `message`, `thread`, `child`, `schedule`, `turn` | Четыре поля Message, полный префикс Thread, единственный children Array, prepared publication, ход, расписание, stop/deadline и общий parent handshake. |
 | `post`, `thread_mail`, `service`, `deliver` | Inbox/outbox/staged, target/donor pair, monitor/snapshot/cursor, selective receive, стабильный реестр и доставка через произвольный Thread. |
 | `manager`, `manager_running`, `running_lane`, `running_work`, `settle`, `orphan` | Stepped и настоящие OS lanes, завершение прямых детей, orphan retention и освобождение. |
 | `ownership`, `retention`, `graph_transfer`, `reparent` | Attach обеих цепочек арены, вечная цепочка для `independent: immutable`, общий relocation map, циклы/sharing, preflight и подготовка внешних ссылок до изменения надзора. |
-| `checkpoint`, `collection`, `execution_roots` | Откат конструирования, стабильные адреса при GC, weak metadata fixed point, явные native continuation roots. |
-| `memory`, `platform`, `clock`, `thread_tls`, `calls`, `process_deadline` | Двери C только в телах переиспользуемых методов: `Memory` — память, строки и атомарный доступ, `Platform` — процесс, вывод, файлы и ветви `os` (`win:` — Win32, `default:` — POSIX); TLS/callback двери, монотонное время и ограничение общего закрытия; политика остаётся в LMX. |
-| `executor`, `executor_mail` | R0 под обычной структурной заглушкой, стандартное создание ребёнка, host settings через письмо и конечный typed exit consumer. |
+| `checkpoint`, `collection`, `execution_roots` | Откат конструирования, стабильные адреса при GC, weak metadata fixed point, явные native continuation roots; рабочая арена сборщика одна на арену. |
+| `memory`, `platform`, `clock`, `thread_tls`, `calls`, `process_deadline` | Двери C только в телах переиспользуемых методов: `Memory` — память, строки, атомарный доступ и счётчики выделений и поисков, `Platform` — процесс, вывод, файлы и ветви `os` (`win:` — Win32, `default:` — POSIX); TLS/callback двери, прямой вызов тела хода, монотонное время и ограничение общего закрытия; политика остаётся в LMX. |
+| `executor`, `executor_mail` | R0 под обычной структурной заглушкой, стандартное создание ребёнка, [цикл хоста](#host-loop), host settings через письмо и конечный typed exit consumer. |
 
 Файлы находятся в [kernel/](kernel/). Таблица фиксирует наличие реализаций; результаты
 исполняемых проверок и оставшиеся границы описаны отдельно в VERIFICATION и PORTING.
@@ -51,6 +49,19 @@
 исполняет. Thread без родителя, вершина дерева надзора, не завершает детей в своём шаге: это делает выход.
 Тело, которое задаёт хост, привязано к Thread в записи расписания (`Thread\item_entry\bind`); 0 — телом служит
 граф. Менеджер есть у каждого Thread с его создания.
+
+<a id="activation-context"></a>
+Ход входит в контекст активаций своего Thread. Контекст хранит арена Thread (`KernelContext`): его создаёт первый
+ход, а освобождает арена, при присоединении арены — `Ownership`. Тело хода ищется один раз; пока строки нет, поиск
+повторяется только после изменения таблицы своей арены. Граф из другой арены получает тело при привязке — копией
+из таблицы той арены.
+
+<a id="host-loop"></a>
+Хост открывает R0 (`Executor\chunk_size_turn_limit_close_limit\open`) и ведёт его `Executor\item_entry\run`: шаг R0
+в каждом миллисекундном слоте, пока R0 не завершится или не остановится; отказ хода R0 — `invalid`. Свой цикл хост
+строит из `Executor\item_entry_ticks_now\step`, а `Executor\item_now\renew` начинает срок R0 заново (прежний
+`lmx_root_keepalive`). R0, чей срок вышел, `step` объявляет завершённым (`done`), и `run` возвращает `ok`. Выход —
+`Executor\item_to_int\close`.
 
 Реестр Thread (`ThreadFields\service`) перечисляет только его прямых детей: заводится при первом из них, в его
 арене, и меняется только им; членство в `Thread.children` и строка реестра появляются и уходят вместе. R0
@@ -80,6 +91,17 @@ reserve, continuation tokens и состояния механизмов пред
 данными. Семейство TYPE определяется адресом первичного описания. Для полей служебных
 записей используются имена из `layout.lm2`; native view не становится владельцем семантики.
 
+Заголовок читают `length(S)` и `parent(S)` — для любой ссылки на Structure, — а `sys\changeParent(S P)` пишет только
+родителя. Объявление с именем `parent` или `length` перекрывает запрос, и тогда читается поле.
+
+<a id="bootstrap-output"></a>
+Затравка переводит замыкание в один файл C без замков: единственная синхронизация ядра — почта. Все описания типов
+и канонические строки замыкания она создаёт при старте в статических переменных C, адреса владельцев DATA — тоже
+статики. После старта канонические таблицы только читаются; форма, которой во время исполнения нужен новый тип,
+отвергается. У каждого владельца DATA есть номер, и контекст активаций держит по ячейке на номер: тело берёт на
+входе указатели своих лексических владельцев и читает поля без поиска. Вызов по типизированной ссылке находит вход
+по адресу Structure за одно обращение к хеш-таблице.
+
 Проверка семейства — сравнение с одним первичным описанием: `fields\family = Types\arena_to_ref_lmx\characters(arena)`
 читается «это Array». Второго имени для того же данного нет; отдельная группа `family` имела бы те же DATA,
 что `Types\arena_to_ref_lmx` ([группы единых аргументов](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#uniform-argument-groups)),
@@ -107,7 +129,10 @@ Message имеет `running`, `success`, `handoff_ready`, `graph`. Первые 
 восстановление чужих canonical types ещё открыты.
 
 Collector освобождает целые недостижимые чанки, сохраняя адреса оставшихся значений.
-Он видит typed values и raw storage своей обходимой цепочки, снимок inbox и execution roots.
+Он видит typed values и raw storage своей обходимой цепочки, снимок inbox и execution roots. Рабочая арена сбора
+у арены одна на всю её жизнь и перематывается каждым сбором; чанк по адресу находит страничный индекс. После первого
+хода ход со сбором ничего не ищет и берёт память из кучи, только когда растут данные Thread (счётчики
+`Memory\statistics` над `c.lmx_allocations()` и `c.lmx_searches()`); обход цепочки чужим читателем считается поиском.
 Значение вне этой цепочки — чужое, каноническое или вечное — он не судит: не читает, не
 помечает и не освобождает. Поэтому ветвь `independent: immutable` из вечной цепочки он обходит
 стороной; она живёт до смерти арены владельца.
@@ -115,8 +140,8 @@ Collector освобождает целые недостижимые чанки,
 pointer или dense composite возвращает partial до pruning/sweep. Checkpoint относится
 к незавершённому выделению и публикации локальных голов; прежние программные эффекты
 и canonical interning он не отменяет.
-Новая retained-публикация или активный execution token после mark запрещают revert;
-успешный откат не перезаписывает эти головы.
+Execution token, удержанный после mark, запрещает revert, и успешный откат не перезаписывает эту голову; вечную
+цепочку откат не освобождает.
 
 ## Message канонической арены
 
@@ -140,9 +165,10 @@ Message, который создаёт `Message\chunk_size\open`, — владе
   `win:` (Win32) и `default:` (POSIX); корневой `os:` выбирает только заголовки ОС. `running_work`, `process_deadline` и
   `executor_mail` идут через неё. Остальное ядро не пишет `c.*`: память, строки и атомарный доступ — методы `Memory`
   (`memory.lm2`), тела которых — единственное место двери; те же методы нужны L3, где двери нет. Типы раскладки пишутся
-  по имени (`@lmx`, `@KernelArena`), операторы — `sizeof(T)`, `sys\alignof(T)` и `sys\offsetof(T member)`; остальное
-  `c.` вне тел обёрток — имена среды выполнения затравки (`LmxCallback`, `lmx_callback_*`), до ASTRA-01 и ASTRA-08;
-  `lmx_thread_current` читают и пишут только `Thread\ref_lmx\current` и `Thread\item\make_current`.
+  по имени (`@lmx`, `@KernelArena`), операторы — `sizeof(T)`, `sys\alignof(T)`, `sys\offsetof(T member)`, `length(S)`,
+  `parent(S)` и `sys\changeParent(S P)`. Вне тел обёрток `c.` называет только имена среды выполнения затравки:
+  `LmxCallback`, `lmx_callback_*` и `lmx_thread_current`, который читают и пишут только `Thread\ref_lmx\current` и
+  `Thread\item\make_current`.
   Цель перевода — явный вход: `targetOs` и `data_model` в
   [bootstrap-check.json](bootstrap-check.json). Проверено на обеих целях
   ([VERIFICATION](VERIFICATION.md#part-b-native-runs)).
@@ -159,9 +185,9 @@ Message, который создаёт `Message\chunk_size\open`, — владе
 ## Как проверить
 
 Сначала создайте [отдельную конфигурацию приёмки](VERIFICATION.md#reproduce)
-`build2/lmx_dev/acceptance-source-config.json` по приведённому там рецепту. Полный
-source-проход `DraftAcceptance\run` превышает обычные 300 секунд; для него задан бюджет
-1800 секунд с сохранением существующих lock, busy markers и ограничений памяти.
+`build2/lmx_dev/acceptance-source-config.json` по приведённому там рецепту: source-фазе
+`DraftAcceptance\run` он задаёт бюджет 1800 секунд вместо обычных 300 и сохраняет существующие lock,
+busy markers и ограничения памяти.
 Команды отдельных source-фаз и общего приёмочного драйвера из корня репозитория:
 
 ```sh
@@ -179,7 +205,7 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 `DraftAcceptance\run`, один раз компилирует C и исполняет каждый выбранный case отдельным
 процессом. `LMX_KERNEL_TEST_CASE` выбирает ветвь обычного LMX dispatcher; исходный entry case
 сохраняется в расписке. Выходы находятся в уникальном каталоге `build2/kernel-draft/`.
-По умолчанию включены AddressSanitizer и UndefinedBehaviorSanitizer; leak proof не заявлен.
+По умолчанию включены AddressSanitizer и UndefinedBehaviorSanitizer; LeakSanitizer — только у случая `thread`.
 Служба, компиляция и исполнение соблюдают общий machine lock; legacy permit не требуется.
 
 | Case / исходный entry | Различающее наблюдение |
@@ -195,15 +221,14 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 | `ownership` / `OwnershipCheck\run` | Общий map, immutable sharing, reparent и явная внешняя подготовка. |
 | `thread` / `ThreadCheck\run` | Независимые флаги, parent handshake, ход, stop и deadline. |
 | `running` / `RunningCheck\run` | Настоящие OS lanes, TLS, shared canonical context, join и deadline disarm; один контекст активаций на Thread и тело хода, найденное один раз; ход со сбором после первого не берёт память и не ищет. |
-| `executor` / `ExecutorCheck\R0` | R0, ordinary child publication, settle, failed-child ownership и close. |
+| `executor` / `ExecutorCheck\R0` | R0, ordinary child publication, settle, failed-child ownership и close; дерево без своих нитей, сирота у ребёнка R0, самоостановка R0 без ответа; цикл хоста: пауза между шагами, отказ тела, `renew`. |
 | `executor_mail` / `ExecutorMailCheck\run` | Settings в inbox R0, typed exit, отказы неверного sender/type, точные байты stdout/stderr и receipt. |
 | `deadline_expiry` / `RunningCheck\expired` | Отдельный процесс завершается ожидаемым SIGABRT с диагностикой watchdog. |
 
 Для одной области используется `--case`, например `--case memory`; параметр повторяемый.
-Полное замыкание переводится и при адресном выборе. В текущем полном прогоне все 14 случаев
-прошли: 13 завершились exit 0, `deadline_expiry` — ожидаемым SIGABRT с проверенной диагностикой.
-Точные verdict, hashes и ограничения sanitizers находятся в VERIFICATION; проверка утечек
-в этой среде отключена.
+Полное замыкание переводится и при адресном выборе. В полном прогоне 13 случаев завершаются exit 0, а
+`deadline_expiry` — ожидаемым SIGABRT (на Windows — exit 3) с проверенной диагностикой.
+Точные verdict, hashes и ограничения sanitizers находятся в VERIFICATION.
 
 ## Разбор и семантика
 

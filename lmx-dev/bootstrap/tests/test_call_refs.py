@@ -12,7 +12,9 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import analyze, resolve
+from numeric import NumericABI
 
+ABI = NumericABI.for_model("lp64")
 SOURCE = """Probe:
     clock:
         uint64_t: now
@@ -44,7 +46,7 @@ SOURCE = """Probe:
 
 class CallReferences(unittest.TestCase):
     def setUp(self):
-        self.program = analyze([("probe.lm2", SOURCE)], entry="Probe\\report\\measure")
+        self.program = analyze([("probe.lm2", SOURCE)], abi=ABI, entry="Probe\\report\\measure")
         self.root = self.program.roots[0]
 
     def expected(self, path):

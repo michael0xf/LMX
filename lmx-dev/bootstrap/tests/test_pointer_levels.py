@@ -20,6 +20,10 @@ from flow import Context, FlowTyping, _Analysis
 from model import Type, analyze, c_member_base, member_owner, resolve
 from semantic import Meaning, analyse
 from syntax import lex, parse_expression
+from numeric import NumericABI
+
+ABI = NumericABI.for_model("lp64")
+
 
 BOOTSTRAP = Path(__file__).resolve().parents[1] / "bootstrap.py"
 
@@ -49,7 +53,7 @@ INT = Type("scalar", "int")
 
 
 def program_and_record():
-    program = analyze([("probe.lm2", SOURCE.format(method="good"))], entry="probe\\runner\\run", target_os="linux")
+    program = analyze([("probe.lm2", SOURCE.format(method="good"))], abi=ABI, entry="probe\\runner\\run", target_os="linux")
     box = resolve(program.roots[0], "probe\\box", program)
     return program, box, Type("record", "box", box)
 

@@ -8,9 +8,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import re
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression, parse_source, split_top_level
+
+if TYPE_CHECKING:
+    from numeric import NumericABI
 
 
 @dataclass(frozen=True)
@@ -65,6 +68,8 @@ class CLayout:
 
 @dataclass
 class Program:
+    # the explicit target data model; TYPE sizes are evaluated by its arithmetic
+    abi: NumericABI
     files: list[str] = field(default_factory=list)
     roots: list[Scope] = field(default_factory=list)
     scopes: list[Scope] = field(default_factory=list)
@@ -280,50 +285,26 @@ class SizeError(BootstrapError):
     """
 
 
-def _fold(expr: Expr, where: Token) -> int:
-    """Value of a static integer expression; the translator folds it and never runs program code."""
-    if expr.kind == "number":
-        number = expr.token.number if expr.token is not None else None
-        if number is None or number.floating:
-            raise SizeError("a TYPE size is an integer expression", expr.token or where)
-        return number.value
-    if expr.kind == "group" and len(expr.args) == 1:
-        return _fold(expr.args[0], where)
-    if expr.kind == "unary" and expr.value in ("+", "-", "~", "!"):
-        operand = _fold(expr.args[0], where)
-        return {"+": operand, "-": -operand, "~": ~operand, "!": int(not operand)}[expr.value]
-    if expr.kind == "binary" and expr.value in _FOLD_BINARY:
-        left, right = _fold(expr.args[0], where), _fold(expr.args[1], where)
-        if expr.value in ("/", "%") and right == 0:
-            raise SizeError("a TYPE size divides by zero", expr.token or where)
-        if expr.value in ("<<", ">>") and right < 0:
-            raise SizeError("a TYPE size shifts by a negative count", expr.token or where)
-        return _FOLD_BINARY[expr.value](left, right)
-    raise SizeError("a TYPE size must be a static integer expression in the bootstrap set; a size that depends on a "
-                         "run-time value is outside it", expr.token or where)
+def _size(tokens: list[Token], what: str, scope: Scope, program: Program) -> int:
+    """One size of a TYPE: any written expression, with the static value the common analysis gives it, then converted
+    to size_t.  The translator never runs program code."""
+    from numeric import static_convert
+    from semantic import static_value
 
-
-def _truncating_divide(left: int, right: int) -> int:
-    quotient = abs(left) // abs(right)
-    return quotient if (left < 0) == (right < 0) else -quotient
-
-
-_FOLD_BINARY = {
-    "+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b,
-    "/": _truncating_divide, "%": lambda a, b: a - _truncating_divide(a, b) * b,
-    "<<": lambda a, b: a << b, ">>": lambda a, b: a >> b,
-    "&": lambda a, b: a & b, "|": lambda a, b: a | b, "^": lambda a, b: a ^ b,
-}
-
-
-def _integer(tokens: list[Token], what: str = "TYPE size") -> int:
-    """One size of a TYPE: any written expression, parsed by the common expression parser and folded when static."""
     if not tokens:
         raise SizeError(f"a {what} needs a value")
-    value = _fold(parse_expression(tokens), tokens[0])
-    if value < 0:
+    expr = parse_expression(tokens)
+    try:
+        result = static_value(expr, program.abi, lambda written: parse_type(written, scope, program))
+    except SizeError:
+        raise
+    except BootstrapError as error:
+        raise SizeError(error.message, expr.token or tokens[0]) from None
+    if result.reason is not None:
+        raise SizeError(f"a TYPE size {result.reason}", result.token or tokens[0])
+    if result.value < 0:
         raise SizeError(f"a {what} cannot be negative", tokens[0])
-    return value
+    return static_convert(result.value, Type("scalar", "size_t"), program.abi)
 
 
 def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None) -> Type:
@@ -335,7 +316,7 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
 
     def size(part: list[Token], what: str) -> int:
         try:
-            return _integer(part, what)
+            return _size(part, what, scope, program)
         except SizeError as error:
             deferred.append(error)
             return 1
@@ -771,8 +752,9 @@ def select_os(statements: list[Statement], target_os: str | None, source: str) -
     return selected
 
 
-def analyze(sources: list[tuple[str, str]], *, entry: str | None = None, target_os: str | None = None) -> Program:
-    program = Program()
+def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | None = None,
+            target_os: str | None = None) -> Program:
+    program = Program(abi)
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
         path = str(path)

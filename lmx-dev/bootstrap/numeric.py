@@ -8,10 +8,11 @@ the type of an unrelated operand or to an assumed universal integer.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import operator
 import re
 
 from model import Type
-from syntax import BootstrapError, Number, read_number
+from syntax import BootstrapError, Number
 
 
 @dataclass(frozen=True)
@@ -157,9 +158,80 @@ def arithmetic_type(op: str, left: Type, right: Type | None,
     return result
 
 
-def literal_type(spelling: "str | Number", abi: NumericABI) -> Type:
-    """Choose the first C99 candidate type that represents a numeric literal."""
-    number = spelling if isinstance(spelling, Number) else read_number(spelling)
+# Static values of integer constant expressions, by the machine contract of the emitted C: a TYPE size and the same
+# expression in CODE have one value and one TYPE.  (The interpreter's refusal of an inexact result is L3's contract.)
+_STATIC_COMPARISONS = {"=": operator.eq, "==": operator.eq, "!=": operator.ne, "<": operator.lt, ">": operator.gt,
+                       "<=": operator.le, ">=": operator.ge}
+_STATIC_ARITHMETIC = {"+": operator.add, "-": operator.sub, "*": operator.mul, "&": operator.and_,
+                      "|": operator.or_, "^": operator.xor}
+# the binary operators static_binary evaluates; && and || are evaluated where the operand order is known
+STATIC_OPERATORS = frozenset(_STATIC_COMPARISONS) | frozenset(_STATIC_ARITHMETIC) | {"/", "%", "<<", ">>"}
+
+
+class StaticError(ValueError):
+    """An operation that C does not define for these values; the message completes "a TYPE size ..."."""
+
+
+def static_convert(value: int, type_: Type, abi: NumericABI) -> int:
+    """`value` converted to an integer TYPE as the emitted C converts it: modulo 2**width, two's complement for a
+    signed TYPE (the implementation-defined conversion of gcc and MSVC)."""
+    _, _, bits, signed = _integer_info(type_.name, abi)
+    value &= (1 << bits) - 1
+    return value - (1 << bits) if signed and value >> (bits - 1) else value
+
+
+def _representable(value: int, type_: Type, abi: NumericABI) -> int:
+    """Unsigned arithmetic wraps; a signed result outside its TYPE is undefined in C and has no static value."""
+    _, _, bits, signed = _integer_info(type_.name, abi)
+    if signed and not -(1 << (bits - 1)) <= value < 1 << (bits - 1):
+        raise StaticError("overflows a signed C integer")
+    return static_convert(value, type_, abi)
+
+
+def static_unary(op: str, value: int, type_: Type, abi: NumericABI) -> tuple[int, Type]:
+    """The value and TYPE of a unary operation on a static integer, by C99 promotion."""
+    if op == "!":
+        return int(value == 0), INT
+    result = arithmetic_type(op, type_, None, abi)
+    value = static_convert(value, result, abi)
+    if op == "~":
+        value = static_convert(~value, result, abi)
+    elif op == "-":
+        value = _representable(-value, result, abi)
+    return value, result
+
+
+def static_binary(op: str, left: tuple[int, Type], right: tuple[int, Type], abi: NumericABI) -> tuple[int, Type]:
+    """The value and TYPE of a binary operation on static integers, by the usual arithmetic conversions."""
+    (a, a_type), (b, b_type) = left, right
+    if op in ("<<", ">>"):
+        result = arithmetic_type(op, a_type, b_type, abi)
+        a, b = static_convert(a, result, abi), static_convert(b, promote(b_type, abi), abi)
+        if b < 0:
+            raise StaticError("shifts by a negative count")
+        if b >= _integer_info(result.name, abi)[2]:
+            raise StaticError("shifts by its TYPE width or more")
+        if op == ">>":
+            return a >> b, result
+        if a < 0:
+            raise StaticError("left-shifts a negative value")
+        return _representable(a << b, result, abi), result
+    common = _usual(a_type, b_type, abi)
+    a, b = static_convert(a, common, abi), static_convert(b, common, abi)
+    if op in _STATIC_COMPARISONS:
+        return int(_STATIC_COMPARISONS[op](a, b)), INT
+    if op in ("/", "%"):
+        if b == 0:
+            raise StaticError("divides by zero")
+        quotient = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1)
+        # C99 6.5.5: when the quotient is not representable, both operations are undefined
+        _representable(quotient, common, abi)
+        return static_convert(quotient if op == "/" else a - quotient * b, common, abi), common
+    return _representable(_STATIC_ARITHMETIC[op](a, b), common, abi), common
+
+
+def literal_type(number: Number, abi: NumericABI) -> Type:
+    """Choose the first C99 candidate type that represents a numeric literal the lexer read."""
     if number.floating:
         return _scalar({"f": "float", "l": "ldouble", "": "double"}[number.float_suffix])
     value, suffix, hexadecimal, octal = number.value, number.suffix, number.hexadecimal, number.octal

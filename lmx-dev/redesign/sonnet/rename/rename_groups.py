@@ -180,6 +180,8 @@ def find_resolving_ancestor(scope, first):
 def run(args):
     setup_paths(args.boot)
     from compiler import analyze
+    from numeric import NumericABI
+    ABI = NumericABI.for_model("lp64")
     from model import Scope, Field, Signature, resolve, _top_index, CONTROL
     from syntax import BootstrapError
 
@@ -191,7 +193,7 @@ def run(args):
     programs = {}
     scopes_by_path = {}
     for target in ("linux", "win"):
-        program = analyze(sources, entry="DraftAcceptance\\run", target_os=target)
+        program = analyze(sources, abi=ABI, entry="DraftAcceptance\\run", target_os=target)
         programs[target] = program
         for scope in program.scopes:
             scopes_by_path.setdefault(scope.path, scope)
@@ -486,11 +488,13 @@ def merge_pass(new_texts, plan, program):
 
 def validate(root, plan, old_scope_paths):
     from compiler import analyze
+    from numeric import NumericABI
+    ABI = NumericABI.for_model("lp64")
     common, files = load_sources(root)
     sources = [(p.relative_to(common).as_posix(), p.read_text(encoding="utf-8-sig")) for p in files]
     result = {}
     for target in ("linux", "win"):
-        program = analyze(sources, entry="DraftAcceptance\\run", target_os=target)
+        program = analyze(sources, abi=ABI, entry="DraftAcceptance\\run", target_os=target)
         result[target] = {s.path for s in program.scopes}
     expected = {plan.rename(p) for p in old_scope_paths if p not in plan.merged_into}
     now = result["linux"] | result["win"]

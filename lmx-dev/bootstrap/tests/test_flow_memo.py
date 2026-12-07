@@ -15,6 +15,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import flow  # noqa: E402
 from model import analyze, resolve  # noqa: E402
 from syntax import BootstrapError  # noqa: E402
+from numeric import NumericABI
+
+ABI = NumericABI.for_model("lp64")
+
 
 REPEATED = """Probe:
     cell:
@@ -64,7 +68,7 @@ class FlowMemo(unittest.TestCase):
         saved = {name: os.environ.get(name) for name in env}
         os.environ.update(env)
         try:
-            program = analyze([("probe.lm2", source)], entry="Probe\\run")
+            program = analyze([("probe.lm2", source)], abi=ABI, entry="Probe\\run")
             entry = resolve(program.roots[0], "Probe\\run", program)
             try:
                 flow.validate_entry(program, entry)

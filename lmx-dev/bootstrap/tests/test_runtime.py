@@ -300,7 +300,7 @@ Data: # group
     method:
         return: 0 # code
 # tail'''
-        program = analyze([('comments.lm2', source)])
+        program = analyze([('comments.lm2', source)], abi=ABI)
         backend = Backend(program, ABI)
         sections = backend.requirement_graph() + '\n' + GraphEmitter(program, backend).emit()
         generated = backend.statics() + '\n' + sections
@@ -394,7 +394,7 @@ class RuntimeRequirements(unittest.TestCase):
     return: int
     run:
         return: 0
-''')], entry='P\\run')
+''')], abi=ABI, entry='P\\run')
         backend = Backend(program, ABI)
         package = program.roots[0]
         children = package.children

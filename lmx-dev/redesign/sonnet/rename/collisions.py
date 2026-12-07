@@ -10,13 +10,16 @@ sys.path.insert(0, str(HERE.parents[3] / "lmx-dev/bootstrap"))
 sys.setrecursionlimit(100000)
 import rename_groups as rg
 from compiler import analyze
+from numeric import NumericABI
+
+ABI = NumericABI.for_model("lp64")
 
 root = Path(sys.argv[1]) if len(sys.argv) > 1 else rg.DEFAULT_ROOT
 common, files = rg.load_sources(root)
 sources = [(p.relative_to(common).as_posix(), p.read_text(encoding="utf-8-sig")) for p in files]
 scopes = {}
 for target in ("linux", "win"):
-    program = analyze(sources, entry="DraftAcceptance\\run", target_os=target)
+    program = analyze(sources, abi=ABI, entry="DraftAcceptance\\run", target_os=target)
     for s in program.scopes:
         scopes.setdefault(s.path, s)
 notes = []

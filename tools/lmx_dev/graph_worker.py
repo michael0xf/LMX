@@ -25,7 +25,8 @@ def build(request):
             from flow import validate_entry
             from model import Scope,analyze,resolve
             from numeric import NumericABI
-            program=analyze(sources,entry=request['entry'],target_os=request['target_os'])
+            abi=NumericABI.for_model(request['data_model'])
+            program=analyze(sources,abi=abi,entry=request['entry'],target_os=request['target_os'])
             entries=[]
             for root in program.roots:
                 try:
@@ -34,7 +35,7 @@ def build(request):
                 except BootstrapError:pass
             if len(entries)!=1:raise ValueError('The explicit entry must identify exactly one supported method body')
             validate_entry(program,entries[0])
-            backend=Backend(program,NumericABI.for_model(request['data_model']))
+            backend=Backend(program,abi)
             backend.compile(entries[0],[])
         except (BootstrapError,ValueError) as error:
             errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))

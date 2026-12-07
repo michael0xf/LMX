@@ -11,11 +11,14 @@ from numeric import NumericABI, literal_type
 from syntax import BootstrapError, Number, lex, read_number
 
 
+ABI = NumericABI.for_model("lp64")
+
+
 WRAPPER = "P:\n    {}\n    return: int\n    run:\n        return: 0\n"
 
 
 def declared_type(declaration: str):
-    program = analyze([("t.lm2", WRAPPER.format(declaration))])
+    program = analyze([("t.lm2", WRAPPER.format(declaration))], abi=ABI)
     return program.roots[0].fields["a"].type
 
 
@@ -34,13 +37,43 @@ class StaticSizes(unittest.TestCase):
 
     def test_a_size_that_depends_on_a_run_time_value_is_refused_explicitly(self):
         with self.assertRaisesRegex(BootstrapError, "static integer expression"):
-            analyze([("t.lm2", WRAPPER.format("int: n 3\n    [n + 1]int: a"))])
+            analyze([("t.lm2", WRAPPER.format("int: n 3\n    [n + 1]int: a"))], abi=ABI)
 
     def test_a_negative_or_floating_size_is_refused(self):
         with self.assertRaises(BootstrapError):
             declared_type("[1 - 2]int: a")
         with self.assertRaises(BootstrapError):
             declared_type("[2.5]int: a")
+
+    def test_a_size_has_the_value_and_type_of_the_target_arithmetic(self):
+        llp64 = NumericABI.for_model("llp64")
+
+        def size(expression, abi=ABI):
+            program = analyze([("t.lm2", WRAPPER.format(f"[{expression}]int: a"))], abi=abi)
+            return program.roots[0].fields["a"].type.extent[0]
+
+        self.assertEqual(size("4294967295U + 2U"), 1)
+        self.assertEqual(size("4294967295UL + 2UL"), 4294967297)
+        self.assertEqual(size("4294967295UL + 2UL", llp64), 1)
+        self.assertEqual(size("4294967295LL + 2", llp64), 4294967297)
+        self.assertEqual(size("(cast: (uint) 4294967297ULL) + 1"), 2)
+        self.assertEqual(size("(2 = 2) + (3 < 2) + 3"), 4)
+        self.assertEqual(size("3 > 2 ? 4U : 8"), 4)
+        self.assertEqual(size("(0 && 1 / 0) + (1 || 1 / 0)"), 1)
+        for expression in ("0U - 1U", "~0U", "-1U"):
+            self.assertEqual(size(expression), 4294967295, expression)
+
+    def test_an_operation_c_does_not_define_has_no_size(self):
+        for expression, reason in (("2147483647 + 1", "overflows a signed C integer"),
+                                   ("100000 * 100000", "overflows a signed C integer"),
+                                   ("1 << 31", "overflows a signed C integer"),
+                                   ("1 << 32", "shifts by its TYPE width or more"),
+                                   ("1 >> 40", "shifts by its TYPE width or more"),
+                                   ("(-1) << 2", "left-shifts a negative value"),
+                                   ("99999999999999999999", "outside the selected C99 data model"),
+                                   ("1 || n", "static integer expression")):
+            with self.subTest(expression), self.assertRaisesRegex(BootstrapError, reason):
+                declared_type(f"[{expression}]int: a")
 
     def test_division_by_zero_in_a_size_is_refused(self):
         with self.assertRaises(BootstrapError):
@@ -68,7 +101,6 @@ class NumberReadOnce(unittest.TestCase):
         number = read_number("3000000000")
         self.assertEqual(literal_type(number, lp64).name, "long")
         self.assertEqual(literal_type(number, llp64).name, "longlong")
-        self.assertEqual(literal_type("3000000000", lp64), literal_type(number, lp64))
         with self.assertRaises(BootstrapError):
             literal_type(read_number("99999999999999999999"), lp64)
 

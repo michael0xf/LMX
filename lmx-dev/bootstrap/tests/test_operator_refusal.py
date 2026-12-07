@@ -13,6 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import analyze  # noqa: E402
 from syntax import BootstrapError  # noqa: E402
+from numeric import NumericABI
+
+ABI = NumericABI.for_model("lp64")
+
 
 TEMPLATE = "probe:\n    run:\n        {form}\n"
 
@@ -49,7 +53,7 @@ class OperatorRefusals(unittest.TestCase):
 def _refusal_test(path: str, form: str):
     def test(self):
         with self.assertRaises(BootstrapError) as caught:
-            analyze([("probe.lm2", TEMPLATE.format(form=form))], entry="probe\\run", target_os="linux")
+            analyze([("probe.lm2", TEMPLATE.format(form=form))], abi=ABI, entry="probe\\run", target_os="linux")
         self.assertEqual(caught.exception.message, path + " is outside the bootstrap subset")
         self.assertNotIn("unknown name", caught.exception.message)
     return test

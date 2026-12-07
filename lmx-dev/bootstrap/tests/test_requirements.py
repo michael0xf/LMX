@@ -9,10 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from model import Type, analyze
 from requirements import Requirements, validate_construction
 from syntax import BootstrapError
+from numeric import NumericABI
+
+
+ABI = NumericABI.for_model("lp64")
 
 
 def program(text):
-    return analyze([("requirements.lm2", text)])
+    return analyze([("requirements.lm2", text)], abi=ABI)
 
 
 def record(scope):

@@ -20,6 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "lmx-dev/bootstrap"
 from compiler import analyze
 from model import Scope, Field, Signature, resolve, _top_index, SCALARS, CONTROL
 from syntax import BootstrapError
+from numeric import NumericABI
+
+ABI = NumericABI.for_model("lp64")
 
 
 def tup(path):
@@ -211,8 +214,8 @@ def main():
     problems = []
     compared = 0
     for target in ("linux", "win"):
-        old = analyze(old_sources, entry="DraftAcceptance\\run", target_os=target)
-        new = analyze(new_sources, entry="DraftAcceptance\\run", target_os=target)
+        old = analyze(old_sources, abi=ABI, entry="DraftAcceptance\\run", target_os=target)
+        new = analyze(new_sources, abi=ABI, entry="DraftAcceptance\\run", target_os=target)
         old_rows, new_rows = collect(old), collect(new)
         old_paths = {s.path for s in old.scopes}
         for path, statements in old_rows.items():

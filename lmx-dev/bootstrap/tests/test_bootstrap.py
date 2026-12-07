@@ -158,6 +158,9 @@ class BootstrapTests(unittest.TestCase):
         )
         return output.read_bytes()
 
+    def test_a_type_size_and_the_same_code_expression_have_one_value(self):
+        self.native([FIXTURES / "static_size_code.lm2"], {"from_size": 1, "from_code": 1, "from_type": 1})
+
     def assert_rejected(self, source):
         output = self.work / "rejected.c"
         rejected = self.translate([source], output)

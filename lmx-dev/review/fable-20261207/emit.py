@@ -21,12 +21,13 @@ import runtime  # noqa: E402
 text = Path(source).read_text(encoding="utf-8")
 phase = "analyze"
 try:
-    program = analyze([(Path(source).name, text)], entry=entry_path, target_os=target_os)
+    abi = NumericABI.for_model(model_name)
+    program = analyze([(Path(source).name, text)], abi=abi, entry=entry_path, target_os=target_os)
     entry = resolve(program.roots[0], entry_path, program)
     phase = "validate_entry"
     validate_entry(program, entry)
     phase = "Backend.compile"
-    output = Backend(program, NumericABI.for_model(model_name)).compile(entry, [])
+    output = Backend(program, abi).compile(entry, [])
 except BootstrapError as error:
     print("REJECTED", phase, str(error))
     sys.exit(2)

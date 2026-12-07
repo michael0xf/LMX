@@ -329,8 +329,6 @@ class Backend:
         if expr is None:
             return None
         if expr.kind in ("number", "string", "char"):
-            if expr.kind == "number" and expr.value.lower().startswith("0b"):
-                return str(int(expr.value[2:].rstrip("uUlL"), 2))
             return expr.value
         if expr.kind in ("unary", "binary"):
             return self.static_number(expr)
@@ -934,7 +932,7 @@ class Body:
     def type_of(self, expr: Expr) -> Type:
         """Description inspection: never append evaluation code to self.lines."""
         if expr.kind == "number":
-            return literal_type(expr.value, self.b.abi)
+            return literal_type(expr.token.number, self.b.abi)
         if expr.kind == "string":
             return self.string_type(expr)
         if expr.kind == "char":
@@ -1002,7 +1000,7 @@ class Body:
 
     def expression(self, expr: Expr, expected: Type | None = None) -> Value:
         if expr.kind == "number":
-            typ = literal_type(expr.value, self.b.abi)
+            typ = literal_type(expr.token.number, self.b.abi)
             return Value(self.b.literal_expr(expr), typ)
         if expr.kind == "string":
             element = Type("scalar", "wchar_t") if expr.value.startswith("L") else CHAR

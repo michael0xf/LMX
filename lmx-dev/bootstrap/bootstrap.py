@@ -74,7 +74,8 @@ def main(argv=None) -> int:
             raise ValueError("Outputs must have distinct paths and must not replace inputs")
         common_parent = Path(os.path.commonpath([path.parent for path in files]))
         sources = [(path.relative_to(common_parent).as_posix(), path.read_text(encoding="utf-8-sig")) for path in files]
-        program = analyze(sources, entry=args.entry, target_os=args.target_os)
+        abi = NumericABI.for_model(args.data_model)
+        program = analyze(sources, abi=abi, entry=args.entry, target_os=args.target_os)
         entries = []
         for root in program.roots:
             try:
@@ -90,7 +91,6 @@ def main(argv=None) -> int:
         entry = entries[0]
         from flow import validate_entry
         validate_entry(program, entry)
-        abi = NumericABI.for_model(args.data_model)
         backend = Backend(program, abi)
         result = backend.compile(entry, args.observe)
         manifest = {

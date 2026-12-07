@@ -14,6 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from flow import Context, State, _Analysis
 from model import analyze, resolve
+from numeric import NumericABI
+
+ABI = NumericABI.for_model("lp64")
+
 
 TWO_LOOPS = """Loops:
     span:
@@ -45,7 +49,7 @@ TWO_LOOPS = """Loops:
 
 
 def setup(text):
-    program = analyze([("loops.lm2", text)], entry="Loops\\top\\run", target_os="linux")
+    program = analyze([("loops.lm2", text)], abi=ABI, entry="Loops\\top\\run", target_os="linux")
     root = program.roots[0]
     scopes = {name: resolve(root, "Loops\\" + name, program) for name in ("span\\sum", "wrap\\twice", "top\\run")}
     return program, scopes

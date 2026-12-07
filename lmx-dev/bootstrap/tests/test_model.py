@@ -16,7 +16,7 @@ ABI = NumericABI.for_model("llp64" if sys.platform == "win32" else "lp64")  # th
 
 class LexicalVisibility(unittest.TestCase):
     def test_future_data_field_is_not_a_bare_lexical_source(self):
-        program = analyze([("data.lm2", "P:\n    int: a b\n    int: b 7\n")])
+        program = analyze([("data.lm2", "P:\n    int: a b\n    int: b 7\n")], abi=ABI)
         scope = program.roots[0]
         occurrence = scope.fields["a"].init.token
         self.assertIs(resolve(scope, "b"), scope.fields["b"])
@@ -24,7 +24,7 @@ class LexicalVisibility(unittest.TestCase):
             resolve(scope, "b", token=occurrence)
 
     def test_explicit_path_can_select_a_later_graph_record(self):
-        program = analyze([("data.lm2", "P:\n    int: a P\\b\n    int: b 7\n")])
+        program = analyze([("data.lm2", "P:\n    int: a P\\b\n    int: b 7\n")], abi=ABI)
         scope = program.roots[0]
         self.assertIs(resolve(scope, "P\\b", token=scope.fields["a"].init.token),
                       scope.fields["b"])
@@ -38,7 +38,7 @@ class LexicalVisibility(unittest.TestCase):
         int: x 7
         int: later x
         return: first + later
-""")])
+""")], abi=ABI)
         scope = program.roots[0]
         method = scope.children["run"]
         self.assertIs(resolve(method, "x", token=method.fields["first"].init.token),
@@ -54,7 +54,7 @@ class LexicalVisibility(unittest.TestCase):
         int: first Choice\\value
         Choice:
             int: value 7
-""")])
+""")], abi=ABI)
         scope = program.roots[0]
         inner = scope.children["Inner"]
         self.assertIs(resolve(inner, "Choice\\value", token=inner.fields["first"].init.token),
@@ -67,7 +67,7 @@ class LexicalVisibility(unittest.TestCase):
         int: x 0
     Sig :: @Data
     int: after 1
-""")])
+""")], abi=ABI)
         scope = program.roots[0]
         with self.assertRaises(BootstrapError):
             resolve(scope, "Sig", token=scope.fields["before"].init.token)
@@ -79,14 +79,14 @@ class LexicalVisibility(unittest.TestCase):
     return: int
     run:
         return: run()
-""")])
+""")], abi=ABI)
         method = program.roots[0].children["run"]
         self.assertIs(resolve(method, "run", token=method.statements[0].tokens[-2]),
                       method)
 
     def test_code_sees_later_sibling_after_data_is_complete(self):
         probe = Path(__file__).resolve().parents[2] / "redesign/fable/bootstrap-probe/p02_nested_subgroup.lm2"
-        program = analyze([(str(probe), probe.read_text(encoding="utf-8"))], entry="probe\\run")
+        program = analyze([(str(probe), probe.read_text(encoding="utf-8"))], abi=ABI, entry="probe\\run")
         owner = program.roots[0].children["buffer"].children["limit_used"]
         method = owner.children["take_before"]
         self.assertIs(resolve(method, "space\\short", token=method.statements[0].tokens[2]),
@@ -96,7 +96,7 @@ class LexicalVisibility(unittest.TestCase):
         program = analyze([
             ("early.lm2", "P:\n    int: first Other\\value\n"),
             ("later.lm2", "\n\n\nOther:\n    int: value 9\n"),
-        ])
+        ], abi=ABI)
         scope, other = program.roots
         self.assertIs(resolve(scope, "Other\\value", token=scope.fields["first"].init.token),
                       other.fields["value"])
@@ -112,7 +112,7 @@ class CompletionContracts(unittest.TestCase):
         int: end 7
     end: missing
     return: 0
-""")])
+""")], abi=ABI)
         owner = program.roots[0]
         self.assertEqual([stmt.tokens[0].text for stmt in owner.node.children],
                          ["Deep", "Shallow", "end", "return"])
@@ -126,7 +126,7 @@ class CompletionContracts(unittest.TestCase):
     run:
         int: local 4
     return: local
-""")], entry="P\\run")
+""")], abi=ABI, entry="P\\run")
         owner = program.roots[0]
         method = owner.children["run"]
         self.assertEqual([stmt.tokens[0].text for stmt in owner.statements], ["return", "run", "return"])
@@ -145,7 +145,7 @@ class CompletionContracts(unittest.TestCase):
         else:
             value := 22
         return: value
-""")], entry="P\\run")
+""")], abi=ABI, entry="P\\run")
         method = program.roots[0].children["run"]
         self.assertEqual([stmt.tokens[0].text for stmt in method.statements],
                          ["int", "if", "else", "return"])
@@ -163,7 +163,7 @@ class CompletionContracts(unittest.TestCase):
 """
         for ending in ("        return: 0", "        ---\n        return: 0", "        end: if\n        return: 0"):
             with self.subTest(ending=ending):
-                program = analyze([("compiled.lm2", source.replace("        return: 0", ending))], entry="P\\run")
+                program = analyze([("compiled.lm2", source.replace("        return: 0", ending))], abi=ABI, entry="P\\run")
                 self.assertEqual(len(program.methods), 1)
                 method = program.roots[0].children["run"]
                 self.assertEqual(method.node.children[-1].tokens[0].text, "return")
@@ -174,9 +174,9 @@ class CompletionContracts(unittest.TestCase):
         # `end: missing` does not name the preceding Frame, so the translation refuses with or without an entry.
         source = "P:\n    return: int\n    run:\n        if: 1\n            return: 1\n        end: missing\n        return: 0\n"
         with self.assertRaisesRegex(BootstrapError, "semantic end: head"):
-            analyze([("compiled.lm2", source)])
+            analyze([("compiled.lm2", source)], abi=ABI)
         with self.assertRaisesRegex(BootstrapError, "semantic end: head"):
-            analyze([("compiled.lm2", source)], entry="P\\run")
+            analyze([("compiled.lm2", source)], abi=ABI, entry="P\\run")
 
     def test_code_frames_are_calls_not_nested_method_declarations(self):
         source = """P:
@@ -188,7 +188,7 @@ class CompletionContracts(unittest.TestCase):
         tick:
         return: 9
 """
-        program = analyze([("calls.lm2", source)], entry="P\\run")
+        program = analyze([("calls.lm2", source)], abi=ABI, entry="P\\run")
         owner = program.roots[0]
         method = owner.children["run"]
         self.assertFalse(method.children)
@@ -208,7 +208,7 @@ class CompletionContracts(unittest.TestCase):
         return: 0
 """
         with self.assertRaisesRegex(BootstrapError, "vertical call actuals are outside the bootstrap subset"):
-            analyze([("calls.lm2", source)], entry="P\\run")
+            analyze([("calls.lm2", source)], abi=ABI, entry="P\\run")
 
     def test_repeated_checks_keep_one_resolution_fact_per_occurrence(self):
         from flow import validate_entry
@@ -223,7 +223,7 @@ class CompletionContracts(unittest.TestCase):
         int: first shared\read(1)
         return: shared\read(2) + first
 """
-        program = analyze([("references.lm2", source)], entry="P\\run")
+        program = analyze([("references.lm2", source)], abi=ABI, entry="P\\run")
         entry = resolve(program.roots[0], "P\\run", program)
         validate_entry(program, entry)
         first_c = Backend(program, ABI).compile(entry, [])

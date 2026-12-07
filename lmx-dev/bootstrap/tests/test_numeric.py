@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import Type
 from numeric import NumericABI, arithmetic_type, guard_c, literal_type
-from syntax import BootstrapError
+from syntax import BootstrapError, read_number
 
 
 def scalar(name):
@@ -51,20 +51,20 @@ class NumericTypes(unittest.TestCase):
         for spelling, expected in (("0x1p-1", "double"), ("0x1p2f", "float"),
                                    ("1.0L", "ldouble"), ("1e3f", "float"),
                                    ("0xdead", "int")):
-            self.assertEqual(literal_type(spelling, self.lp64).name, expected)
+            self.assertEqual(literal_type(read_number(spelling), self.lp64).name, expected)
 
     def test_decimal_candidates_depend_on_data_model(self):
-        self.assertEqual(literal_type("2147483648", self.lp64).name, "long")
-        self.assertEqual(literal_type("2147483648", self.llp64).name, "longlong")
-        self.assertEqual(literal_type("4294967295U", self.ilp32).name, "uint")
-        self.assertEqual(literal_type("4294967296U", self.lp64).name, "ulong")
-        self.assertEqual(literal_type("4294967296U", self.llp64).name, "ulonglong")
+        self.assertEqual(literal_type(read_number("2147483648"), self.lp64).name, "long")
+        self.assertEqual(literal_type(read_number("2147483648"), self.llp64).name, "longlong")
+        self.assertEqual(literal_type(read_number("4294967295U"), self.ilp32).name, "uint")
+        self.assertEqual(literal_type(read_number("4294967296U"), self.lp64).name, "ulong")
+        self.assertEqual(literal_type(read_number("4294967296U"), self.llp64).name, "ulonglong")
 
     def test_nondecimal_candidates_include_unsigned(self):
-        self.assertEqual(literal_type("0xffffffff", self.lp64).name, "uint")
-        self.assertEqual(literal_type("0xffffffffffffffff", self.lp64).name, "ulong")
-        self.assertEqual(literal_type("0xffffffffffffffff", self.llp64).name, "ulonglong")
-        self.assertEqual(literal_type("017777777777", self.lp64).name, "int")
+        self.assertEqual(literal_type(read_number("0xffffffff"), self.lp64).name, "uint")
+        self.assertEqual(literal_type(read_number("0xffffffffffffffff"), self.lp64).name, "ulong")
+        self.assertEqual(literal_type(read_number("0xffffffffffffffff"), self.llp64).name, "ulonglong")
+        self.assertEqual(literal_type(read_number("017777777777"), self.lp64).name, "int")
 
     def test_aliases_use_target_integer_rank(self):
         self.assertEqual(self.result("+", "size_t", "int"), "ulong")
@@ -75,7 +75,7 @@ class NumericTypes(unittest.TestCase):
     def test_invalid_literals_and_integer_operators_fail(self):
         for spelling in ("1f", "09", "1uu", "18446744073709551616ULL"):
             with self.assertRaises(BootstrapError):
-                literal_type(spelling, self.lp64)
+                literal_type(read_number(spelling), self.lp64)
         with self.assertRaises(BootstrapError):
             self.result("%", "double", "int")
         with self.assertRaises(BootstrapError):

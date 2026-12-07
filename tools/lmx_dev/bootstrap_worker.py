@@ -106,7 +106,8 @@ def check_static(request, sources, report):
     from numeric import NumericABI
     from syntax import BootstrapError
 
-    program = analyze(sources, entry=request["entry"], target_os=request["target_os"])
+    abi = NumericABI.for_model(request["data_model"])
+    program = analyze(sources, abi=abi, entry=request["entry"], target_os=request["target_os"])
     entries = []
     for root in program.roots:
         try:
@@ -121,7 +122,7 @@ def check_static(request, sources, report):
     validate_entry(program, entries[0])
     # Some subset/admission checks live in lowering. Exercise them without
     # publishing C, invoking a compiler or running the body.
-    backend = Backend(program, NumericABI.for_model(request["data_model"]))
+    backend = Backend(program, abi)
     backend.compile(entries[0], [])
     save_catalogue(request, sources, program=program, backend=backend)
     report["coverage"] = "Complete bootstrap subset analysis and C lowering in memory, including " \

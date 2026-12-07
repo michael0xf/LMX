@@ -17,6 +17,9 @@ from model import analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError
 
+ABI = NumericABI.for_model("lp64")
+
+
 BOOTSTRAP = Path(__file__).resolve().parents[1] / "bootstrap.py"
 
 TWO_BRANCHES = """include: "<stdio.h>"
@@ -43,19 +46,19 @@ def run_statements(program):
 
 class PlatformBranch(unittest.TestCase):
     def test_default_branch_is_used_when_no_branch_has_the_target_name(self):
-        program = analyze([("p.lm2", TWO_BRANCHES)], target_os="linux")
+        program = analyze([("p.lm2", TWO_BRANCHES)], abi=ABI, target_os="linux")
         self.assertEqual(program.includes, ["<stdio.h>", "<time.h>"])
         self.assertEqual(run_statements(program), ["return : 7"])
 
     def test_branch_named_like_the_target_wins(self):
-        program = analyze([("p.lm2", TWO_BRANCHES)], target_os="win")
+        program = analyze([("p.lm2", TWO_BRANCHES)], abi=ABI, target_os="win")
         self.assertEqual(program.includes, ["<stdio.h>", "<windows.h>"])
         self.assertEqual(run_statements(program), ["return : 11"])
 
     def test_target_branch_is_taken_before_default(self):
         text = TWO_BRANCHES.replace("    default:\n", "    linux:\n        include: \"<unistd.h>\"\n        P:\n"
                                     "            return: int\n            run:\n                return: 5\n    default:\n")
-        program = analyze([("p.lm2", text)], target_os="linux")
+        program = analyze([("p.lm2", text)], abi=ABI, target_os="linux")
         self.assertEqual(program.includes, ["<stdio.h>", "<unistd.h>"])
         self.assertEqual(run_statements(program), ["return : 5"])
 
@@ -74,7 +77,7 @@ os:
             run:
                 return: 7
 """
-        program = analyze([("p.lm2", text)], entry="P\\run", target_os="linux")
+        program = analyze([("p.lm2", text)], abi=ABI, entry="P\\run", target_os="linux")
         entry = resolve(program.roots[0], "P\\run", program)
         translated = Backend(program, NumericABI.for_model("lp64")).compile(entry, [])
         self.assertNotIn("NoSuchWin32Call", translated)
@@ -92,31 +95,31 @@ os:
             run:
                 return: 7
 """
-        program = analyze([("p.lm2", text)], target_os="linux")
+        program = analyze([("p.lm2", text)], abi=ABI, target_os="linux")
         self.assertEqual(run_statements(program), ["return : 7"])
 
     def test_the_target_is_never_taken_from_the_host(self):
         with self.assertRaisesRegex(BootstrapError, "targetOs"):
-            analyze([("p.lm2", TWO_BRANCHES)])
+            analyze([("p.lm2", TWO_BRANCHES)], abi=ABI)
 
     def test_a_source_without_os_needs_no_target(self):
-        program = analyze([("p.lm2", "P:\n    return: int\n    run:\n        return: 3\n")])
+        program = analyze([("p.lm2", "P:\n    return: int\n    run:\n        return: 3\n")], abi=ABI)
         self.assertEqual(run_statements(program), ["return : 3"])
 
     def test_duplicate_branch_is_refused(self):
         text = TWO_BRANCHES + "    win:\n        P:\n            return: int\n"
         with self.assertRaises(BootstrapError):
-            analyze([("p.lm2", text)], target_os="linux")
+            analyze([("p.lm2", text)], abi=ABI, target_os="linux")
 
     def test_branch_with_an_argument_is_refused(self):
         text = TWO_BRANCHES.replace("    win:", "    win: 1")
         with self.assertRaises(BootstrapError):
-            analyze([("p.lm2", text)], target_os="linux")
+            analyze([("p.lm2", text)], abi=ABI, target_os="linux")
 
     def test_no_branch_for_the_target_and_no_default_leaves_no_package(self):
         text = "os:\n    win:\n        P:\n            return: int\n"
         with self.assertRaises(BootstrapError):
-            analyze([("p.lm2", text)], target_os="linux")
+            analyze([("p.lm2", text)], abi=ABI, target_os="linux")
 
 
 class PlatformDriver(unittest.TestCase):

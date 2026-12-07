@@ -1,8 +1,9 @@
 """Typing rules of expression nodes that every pass of the bootstrap shares (D1).
 
 The compiler, the flow analysis and DATA completion each have to know what an expression node denotes.  A rule that
-two of them would write twice lives here, once.  These functions only read types: they emit nothing, evaluate nothing,
-and raise nothing for an unknown operand; the pass that calls them decides whether an unknown is a refusal.
+two of them would write twice lives here, once.  These functions emit nothing and run no program code, and raise
+nothing for an unknown operand; the pass that calls them decides whether an unknown is a refusal.  A static expression
+(literals and operators) gets the value of the target's arithmetic (`static_value`).
 
 Step 1 (this module) holds the rules that take types and need no environment: `binary_result`, `element_type`.
 Used by: compiler.type_of and compiler.expression (binary), compiler.type_of (index), flow.native_type (index).
@@ -19,15 +20,17 @@ whether that refuses (the compiler) or goes on (flow, completion).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable
 
 from ctables import INT
 from model import Type
-from numeric import NumericABI, arithmetic_type
-from syntax import Expr
+from numeric import (STATIC_OPERATORS, NumericABI, StaticError, arithmetic_type, literal_type, static_binary,
+                     static_convert, static_unary)
+from syntax import Expr, Token
 
 PTRDIFF = Type("scalar", "ptrdiff_t")
+FLOATING = frozenset(("float", "double", "ldouble"))
 
 # LMX writes equality as `=`; the logical operators are lazy in the compiler but give an int like the comparisons
 COMPARISONS = frozenset(("=", "==", "!=", "<", ">", "<=", ">="))
@@ -57,6 +60,94 @@ def element_type(base: Type | None) -> Type | None:
     if base.kind == "pointer" and isinstance(base.target, Type):
         return base.target.target if base.target.kind == "array" else base.target
     return None
+
+
+# why an expression has no static value; the text completes "a TYPE size ..."
+NOT_STATIC = ("must be a static integer expression in the bootstrap set; a size that depends on a run-time value is "
+              "outside it")
+NOT_INTEGER = "is an integer expression"
+
+
+@dataclass(frozen=True)
+class Static:
+    """The value of a static expression by the target's arithmetic, or why it has none (`reason`, arising at `token`).
+
+    Only NOT_STATIC means that the expression is not static; any other reason keeps the TYPE the expression has.
+    """
+    type: Type | None = None
+    value: int | None = None
+    reason: str | None = None
+    token: Token | None = None
+
+
+def static_value(expr: Expr, abi: NumericABI, type_from: Callable) -> Static:
+    """The static part of the analysis: literals, groups, casts and every operator on static operands.
+
+    A static expression is evaluated with the TYPEs and arithmetic of the target, so it has the value and the TYPE that
+    the same expression has in the emitted C.
+    """
+    def operand(node: Expr) -> Static:
+        return static_value(node, abi, type_from)
+
+    if expr.kind == "number":
+        number = expr.token.number
+        if number.floating:
+            return Static(literal_type(number, abi), reason=NOT_INTEGER, token=expr.token)
+        return Static(literal_type(number, abi), number.value)
+    if expr.kind == "group" and len(expr.args) == 1:
+        return operand(expr.args[0])
+    if expr.kind == "cast":
+        inner = operand(expr.args[0])
+        target = type_from(expr.value)
+        if inner.reason == NOT_STATIC or target.kind != "scalar" or target.name in FLOATING:
+            return Static(reason=NOT_STATIC, token=expr.token)
+        if inner.reason is not None:
+            return replace(inner, type=target)
+        return Static(target, static_convert(inner.value, target, abi))
+    if expr.kind == "unary" and expr.value in ("+", "-", "~", "!"):
+        inner = operand(expr.args[0])
+        if inner.reason is not None:
+            return inner
+        return _evaluated(expr, arithmetic_type(expr.value, inner.type, None, abi),
+                          lambda: static_unary(expr.value, inner.value, inner.type, abi))
+    if expr.kind == "binary" and (expr.value in STATIC_OPERATORS or expr.value in LOGICAL):
+        left, right = operand(expr.args[0]), operand(expr.args[1])
+        for side in (left, right):
+            if side.reason == NOT_STATIC:
+                return side
+        # every side is analysed; its value is demanded only where the operator needs it: && and || retain the right one
+        decided = expr.value in LOGICAL and left.reason is None and bool(left.value) == (expr.value == "||")
+        needed = (left,) if decided else (left, right)
+        failed = next((side for side in needed if side.reason is not None), None)
+        if expr.value in LOGICAL:
+            return replace(failed, type=INT) if failed else Static(INT, int(bool(needed[-1].value)))
+        if failed:
+            return failed
+        return _evaluated(expr, arithmetic_type(expr.value, left.type, right.type, abi),
+                          lambda: static_binary(expr.value, (left.value, left.type), (right.value, right.type), abi))
+    if expr.kind == "conditional":
+        condition, yes, no = (operand(node) for node in expr.args)
+        for part in (condition, yes, no):
+            if part.reason == NOT_STATIC:
+                return part
+        if condition.reason is not None:
+            return condition
+        chosen = yes if condition.value else no
+        if chosen.reason is not None:
+            return chosen
+        result = arithmetic_type("?:", yes.type, no.type, abi)
+        if result.name in FLOATING:
+            return Static(result, reason=NOT_INTEGER, token=expr.token)
+        return Static(result, static_convert(chosen.value, result, abi))
+    return Static(reason=NOT_STATIC, token=expr.token)
+
+
+def _evaluated(expr: Expr, result: Type, compute: Callable) -> Static:
+    try:
+        value, _ = compute()
+    except StaticError as error:
+        return Static(result, reason=str(error), token=expr.token)
+    return Static(result, value)
 
 
 @dataclass(frozen=True)

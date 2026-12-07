@@ -1,0 +1,446 @@
+{
+  "revision": "691552c04024947243bdf5efb0ebebfd2ad86e9e",
+  "producer": "d1da669cb08b35edc8e97f03ce56ad89bc0abc60ff3f8bce7d618417ea99d17c",
+  "p0": [
+    {
+      "file": "lmx-dev/kernel-draft/kernel/arena.lm2",
+      "closers": 3,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/arrays.lm2",
+      "closers": 1,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/calls.lm2",
+      "closers": 4,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/checkpoint.lm2",
+      "closers": 1,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/child.lm2",
+      "closers": 5,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/clock.lm2",
+      "closers": 7,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/collection.lm2",
+      "closers": 28,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/deliver.lm2",
+      "closers": 13,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/execution_roots.lm2",
+      "closers": 1,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/executor.lm2",
+      "closers": 13,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/executor_mail.lm2",
+      "closers": 16,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/graph.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/graph_transfer.lm2",
+      "closers": 19,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/layout.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/manager.lm2",
+      "closers": 8,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/manager_running.lm2",
+      "closers": 5,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/message.lm2",
+      "closers": 7,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/names.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/orphan.lm2",
+      "closers": 11,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/ownership.lm2",
+      "closers": 6,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/platform.lm2",
+      "closers": 15,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/post.lm2",
+      "closers": 22,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/process_deadline.lm2",
+      "closers": 4,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/records.lm2",
+      "closers": 12,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/reparent.lm2",
+      "closers": 20,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/retention.lm2",
+      "closers": 20,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/running_lane.lm2",
+      "closers": 2,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/running_work.lm2",
+      "closers": 4,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/runtime_records.lm2",
+      "closers": 6,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/schedule.lm2",
+      "closers": 4,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/service.lm2",
+      "closers": 13,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/settle.lm2",
+      "closers": 10,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/tables.lm2",
+      "closers": 3,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread.lm2",
+      "closers": 25,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread_mail.lm2",
+      "closers": 7,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread_tls.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/turn.lm2",
+      "closers": 5,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/types.lm2",
+      "closers": 13,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/acceptance.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/arrays.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/base.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/executor.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/executor_mail.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/graph_tables.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/mail.lm2",
+      "closers": 4,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/memory.lm2",
+      "closers": 3,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/names.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/ownership.lm2",
+      "closers": 6,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/physical.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/places.lm2",
+      "closers": 0,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/running.lm2",
+      "closers": 2,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/thread.lm2",
+      "closers": 3,
+      "accepted": true,
+      "checkedWhole": true,
+      "bootstrapTreeSame": true,
+      "refusal": null
+    }
+  ],
+  "bootstrap": [
+    {
+      "entry": "checks",
+      "target": "linux",
+      "cIdentical": false,
+      "manifestIdentical": false,
+      "cBytes": 25353850,
+      "seconds": [
+        7.8,
+        9.3
+      ]
+    },
+    {
+      "entry": "checks",
+      "target": "win",
+      "cIdentical": false,
+      "manifestIdentical": false,
+      "cBytes": 25352833,
+      "seconds": [
+        8.2,
+        8.3
+      ]
+    }
+  ]
+}

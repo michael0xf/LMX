@@ -74,8 +74,9 @@ counts are the H15 notes' grep counts, not recounted here.
 
 ## Not done
 
-- `check_file` (static) on these probes is not in this report yet; it needs the probes in the main checkout and
-  the service's permission. See the note at the end of this section once it is run.
-- Rows 04, 05, 33, 34, 38 need the kernel-context probes above.
+- check_file (static) column: not needed: same bootstrap (Opus, 7 Dec). For new sources, static and translate run the
+  same bootstrap, so the translator verdicts above are the result.
+- Rows 04, 05, 33, 34, 38: no more probes. The kernel draft's own translation covers these forms in their real
+  context (Opus, 7 Dec).
 - The norm was not re-read for each anchor in this pass; the anchors come from the H15 notes.
 - The kernel counts (06, 07, 09, 10, 19, 23 and the others marked "H15 notes") were not recounted.

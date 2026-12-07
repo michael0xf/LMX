@@ -53,13 +53,15 @@ typedef struct LmChunk {
 typedef struct LmMessage { LmChunk *first; LmChunk *last; } LmMessage;
 typedef struct LmActivation {
     const Lmx *owner;
-    struct LmActivation *previous;
 } LmActivation;
 typedef struct LmBinding {
     const Lmx *owner;
     LmActivation *frame;
     struct LmBinding *previous;
 } LmBinding;
+#ifndef LM_CELLS
+#define LM_CELLS 1      /* a program writes the number of its DATA owners before this */
+#endif
 typedef struct LmContext {
     LmMessage message;
     struct LmContext *canonical;
@@ -76,7 +78,7 @@ typedef struct LmContext {
     size_t *reserve_count;
     size_t *string_count;
     size_t *type_count;
-    LmActivation *active;
+    LmActivation *cells[LM_CELLS];   /* the running DATA frame of each owner, or none */
     LmBinding *bindings;
     TypeRef meta;
     TypeRef structure_type;
@@ -610,7 +612,7 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
     context->names->length = 0;
     context->comments->storage = NULL;
     context->comments->length = 0;
-    context->active = NULL;
+    memset(context->cells, 0, sizeof context->cells);
     context->bindings = NULL;
 }
 
@@ -671,13 +673,6 @@ static void lmx_callback_release(LmxCallback *packet) {
     free(packet);
 }
 #endif
-
-static LmActivation *lm_find(LmContext *context, const Lmx *owner) {
-    LmActivation *frame;
-    for (frame = context->active; frame; frame = frame->previous)
-        if (frame->owner == owner) return frame;
-    return NULL;
-}
 
 static LmActivation *lm_bound(LmContext *context, const Lmx *owner) {
     LmBinding *binding;

@@ -122,6 +122,7 @@ class Backend:
         owners.update(self.record_models)
         self.groups = [scope for scope in program.scopes
                        if scope in owners and not scope.is_method and scope not in program.c_registry_scopes]
+        self.cells = {scope: index for index, scope in enumerate(self.groups)}
         self.requirements = Requirements(program)
         # TYPE descriptions and canonical strings of the closure: construction -> C static, filled once at the start.
         self.static_types: dict[str, str] = {}
@@ -138,6 +139,10 @@ class Backend:
 
     def method_shape(self, method: Scope) -> tuple:
         return tuple(field.type for field in method_parameters(method)), self.method_result(method)
+
+    def cell(self, scope: Scope) -> str:
+        """The cell of the activation context that holds the running DATA frame of `scope`."""
+        return f"e->cells[{self.cells[scope]}]"
 
     def entry_of(self, target: str) -> str:
         """The entry of the method at `target`: one hash access."""
@@ -476,7 +481,7 @@ class Backend:
             name = self.name(scope)
             lines.append(f"static Frame_{name} *frame_{name}(LmContext *e) {{")
             lines.append(f"    LmActivation *p = lm_bound(e, {self.scope_ref(scope)});")
-            lines.append(f"    if (!p) p = lm_find(e, {self.scope_ref(scope)});")
+            lines.append(f"    if (!p) p = {self.cell(scope)};")
             lines.append('    if (!p) lm_fail("inactive lexical DATA");')
             lines.append(f"    return (Frame_{name} *)p;\n}}")
             for field in scope.fields.values():
@@ -498,6 +503,7 @@ class Backend:
             lines.append(f"typedef struct LmShape_{index} {{")
             lines.append(f"    {self.ctype(result)} (*entry)({arguments});")
             lines.append("    void (*open)(LmContext *e, void *storage);")
+            lines.append("    unsigned cell;")
             for position, typ in enumerate(parameters):
                 lines.append(f"    void (*receive_{position})(LmContext *e, {self.ctype(typ)} value);")
                 lines.append(f"    {self.ctype(typ)} *(*place_{position})(LmContext *e);")
@@ -524,20 +530,18 @@ class Backend:
             lines.append("}")
         return "\n".join(lines)
 
-    def acquire(self, emitter, owner):
-        emitter.line("LmActivation *saved = e->active;")
-        for scope in (owner,):
-            name = self.name(scope)
-            emitter.line(f"Frame_{name} local_{name};")
-            emitter.line(f"Frame_{name} *f_{name} = (Frame_{name} *)lm_find(e, {self.scope_ref(scope)});")
-            emitter.line(f"if (!f_{name}) {{")
-            emitter.indent += 1
-            self.initialize_frame(emitter, scope, f"&local_{name}")
-            emitter.line(f"f_{name} = &local_{name};")
-            emitter.line(f"f_{name}->base.previous = e->active;")
-            emitter.line(f"e->active = &f_{name}->base;")
-            emitter.indent -= 1
-            emitter.line("}")
+    def acquire(self, emitter, owner) -> str:
+        """Put a DATA frame of `owner` into its cell unless one is there; the statement returned restores the cell."""
+        name, cell = self.name(owner), self.cell(owner)
+        emitter.line(f"LmActivation *saved = {cell};")
+        emitter.line(f"Frame_{name} local_{name};")
+        emitter.line("if (!saved) {")
+        emitter.indent += 1
+        self.initialize_frame(emitter, owner, f"&local_{name}")
+        emitter.line(f"{cell} = &local_{name}.base;")
+        emitter.indent -= 1
+        emitter.line("}")
+        return f"{cell} = saved;"
 
     def alias_readers(self):
         output = []
@@ -550,9 +554,9 @@ class Backend:
                 emitter = Body(self, scope)
                 emitter.line(f"static Lmx *read_{name}_{fname}(LmContext *e) {{")
                 emitter.indent += 1
-                self.acquire(emitter, scope)
+                restore = self.acquire(emitter, scope)
                 emitter.line(f"Lmx *target = get_{name}_{fname}(e);")
-                emitter.line("e->active = saved;")
+                emitter.line(restore)
                 emitter.line("return target;")
                 emitter.indent -= 1
                 emitter.line("}")
@@ -572,17 +576,16 @@ class Backend:
                 emitter.line(f"static void lm_open_{name}(LmContext *e, void *storage) {{")
                 emitter.indent += 1
                 emitter.line(f"Frame_{name} *local = (Frame_{name} *)storage;")
-                emitter.line(f"if (!lm_find(e, {self.scope_ref(owner)})) {{")
+                emitter.line(f"if (!{self.cell(owner)}) {{")
                 emitter.indent += 1
                 self.initialize_frame(emitter, owner, "local")
-                emitter.line("local->base.previous = e->active;")
-                emitter.line("e->active = &local->base;")
+                emitter.line(f"{self.cell(owner)} = &local->base;")
                 emitter.indent -= 1
                 emitter.line("}")
                 emitter.indent -= 1
                 emitter.line("}")
                 output.extend(emitter.lines)
-            members = [f"call_{self.name(method)}", f"lm_open_{name}"]
+            members = [f"call_{self.name(method)}", f"lm_open_{name}", str(self.cells[owner])]
             for field in method_parameters(method):
                 fname = self.field_name(field)
                 members += [f"lm_receive_{name}_{fname}", f"lm_place_{name}_{fname}"]
@@ -602,7 +605,7 @@ class Backend:
                 emitter.line("}")
                 emitter.line(f"static {native} *lm_place_{name}_{fname}(LmContext *e) {{")
                 emitter.indent += 1
-                emitter.line(f"Frame_{name} *f = (Frame_{name} *)lm_find(e, {self.scope_ref(owner)});")
+                emitter.line(f"Frame_{name} *f = (Frame_{name} *){self.cell(owner)};")
                 emitter.obtain(field, "f")
                 emitter.line(f"return &f->{fname};")
                 emitter.indent -= 1
@@ -703,23 +706,17 @@ class Backend:
             result = self.method_result(method)
             emitter.line(f"static {self.ctype(result)} call_{self.name(method)}({self.parameters(method)}) {{")
             emitter.indent += 1
-            emitter.line("LmActivation *saved = e->active;")
-            ancestors = []
-            scope = method.parent
-            ancestors.append(scope)
-            for scope in reversed(ancestors):
-                name = self.name(scope)
-                emitter.line(f"Frame_{name} local_{name};")
-                emitter.line(f"Frame_{name} *f_{name} = (Frame_{name} *)lm_find(e, {self.scope_ref(scope)});")
-                emitter.line(f"if (!f_{name}) {{")
-                emitter.indent += 1
-                self.initialize_frame(emitter, scope, f"&local_{name}")
-                emitter.line(f"f_{name} = &local_{name};")
-                emitter.line(f"f_{name}->base.previous = e->active;")
-                emitter.line(f"e->active = &f_{name}->base;")
-                emitter.indent -= 1
-                emitter.line("}")
-            parent_name = self.name(method.parent)
+            parent_name, cell = self.name(method.parent), self.cell(method.parent)
+            emitter.line(f"LmActivation *saved = {cell};")
+            emitter.line(f"Frame_{parent_name} local_{parent_name};")
+            emitter.line(f"Frame_{parent_name} *f_{parent_name} = (Frame_{parent_name} *)saved;")
+            emitter.line(f"if (!f_{parent_name}) {{")
+            emitter.indent += 1
+            self.initialize_frame(emitter, method.parent, f"&local_{parent_name}")
+            emitter.line(f"f_{parent_name} = &local_{parent_name};")
+            emitter.line(f"{cell} = &f_{parent_name}->base;")
+            emitter.indent -= 1
+            emitter.line("}")
             for field in method_parameters(method):
                 fname = self.field_name(field)
                 emitter.line(f"if (has_{fname}) {{")
@@ -744,10 +741,10 @@ class Backend:
                 emitter.line("}")
             if result.kind == "void":
                 emitter.line(f"body_{self.name(method)}(e);")
-                emitter.line("e->active = saved;")
+                emitter.line(f"{cell} = saved;")
             else:
                 emitter.line(f"{self.ctype(result)} result = body_{self.name(method)}(e);")
-                emitter.line("e->active = saved;")
+                emitter.line(f"{cell} = saved;")
                 emitter.line("return result;")
             emitter.indent -= 1
             emitter.line("}")
@@ -835,7 +832,8 @@ class Backend:
         instances = self.instances()
         wrappers = self.wrappers()
         generated = ["/* Generated by the temporary LMX bootstrap; C99. */",
-                     ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + PRELUDE, guard_c(self.abi)]
+                     f"#define LM_CELLS {max(1, len(self.groups))}\n"
+                     + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + PRELUDE, guard_c(self.abi)]
         for header in sorted(set(self.program.includes)):
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
@@ -1125,7 +1123,7 @@ class Body:
         for owner in reversed(ancestors):
             name = self.b.name(owner)
             self.line(f"Frame_{name} fallback_{name};")
-            self.line(f"Frame_{name} *lexical_{name} = (Frame_{name} *)lm_find(e, {self.b.scope_ref(owner)});")
+            self.line(f"Frame_{name} *lexical_{name} = (Frame_{name} *){self.b.cell(owner)};")
             self.line(f"if (!lexical_{name}) {{")
             self.indent += 1
             self.b.initialize_frame(self, owner, f"&fallback_{name}")
@@ -1472,8 +1470,9 @@ class Body:
             if candidate in self.b.program.formed
             and [field.type for field in method_parameters(candidate)] == [field.type for field in fields]
             and self.b.method_result(candidate) == result_type]
+        restore = None
         if method is not None:
-            self.b.acquire(self, method.parent)
+            restore = self.b.acquire(self, method.parent)
             receivers = {field.name: Receiver(field.type, field=field) for field in fields}
         else:
             # one hash access finds the referenced method's entry, which opens its frame and receives into it
@@ -1481,12 +1480,13 @@ class Body:
             self.b.sequence += 1
             call = f"call_entry_{self.b.sequence}"
             self.line(f"const LmShape_{shape} *{call} = (const LmShape_{shape} *){self.b.entry_of(dynamic_target)};")
-            self.line("LmActivation *saved = e->active;")
             owners = list(dict.fromkeys(candidate.parent for candidate in candidates))
             if owners:
                 members = " ".join(f"Frame_{self.b.name(owner)} f{position};" for position, owner in enumerate(owners))
                 self.line(f"union {{ {members} }} storage_{self.b.sequence};")
+                self.line(f"LmActivation *saved = e->cells[{call}->cell];")
                 self.line(f"{call}->open(e, &storage_{self.b.sequence});")
+                restore = f"e->cells[{call}->cell] = saved;"
             receivers = {field.name: Receiver(field.type, call=call if owners else None, position=position)
                          for position, field in enumerate(fields)}
         for index, value_expr, token in analysis.actuals:
@@ -1507,7 +1507,8 @@ class Body:
             arguments.extend(("0", f"({self.b.ctype(field.type)})0"))
         invocation = (f"{call}->entry" if method is None else f"call_{self.b.name(method)}") + f"({', '.join(arguments)})"
         self.line((f"{result} = " if result is not None else "") + invocation + ";")
-        self.line("e->active = saved;")
+        if restore is not None:
+            self.line(restore)
         self.indent -= 1
         self.line("}")
         return Value(result if result is not None else "((void)0)", result_type)
@@ -1517,7 +1518,7 @@ class Body:
         field = receiver.field
         if field is not None:
             owner, name = self.b.name(field.scope), self.b.field_name(field)
-            frame = f"((Frame_{owner} *)lm_find(e, {self.b.scope_ref(field.scope)}))"
+            frame = f"((Frame_{owner} *){self.b.cell(field.scope)})"
             self.obtain(field, frame)
             return Value(f"{frame}->{name}", field.type, f"&{frame}->{name}")
         if receiver.call is None:
@@ -1560,7 +1561,7 @@ class Body:
     def receive(self, field: Field, value: Value, token: Token):
         owner = self.b.name(field.scope)
         name = self.b.field_name(field)
-        frame = f"((Frame_{owner} *)lm_find(e, {self.b.scope_ref(field.scope)}))"
+        frame = f"((Frame_{owner} *){self.b.cell(field.scope)})"
         if field.type.kind == "array":
             self.line(f"if ({frame}->ready_{name}) {{")
             self.indent += 1

@@ -232,7 +232,7 @@ int main(int argc, char **argv) {
     if (argc != 2) return 2;
     lm_context_init(&owner);
     root = owner.root = lm_structure(&owner, owner.structure_type, NULL, 0);
-    owner.active = &active;
+    owner.cells[0] = &active;
     owner.bindings = &binding;
     /* the start makes every TYPE and string, then seals the canonical tables */
     for (i = 0; i < 128; ++i) {
@@ -247,7 +247,7 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "new_string")) { lm_intern(&a.context, "late-string"); return 3; }
     lm_context_fork(&b.context, &owner);
     REQUIRE(a.context.root == root && b.context.root == root && !root->parent);
-    REQUIRE(!a.context.active && !b.context.active && !a.context.bindings && !b.context.bindings);
+    REQUIRE(!a.context.cells[0] && !b.context.cells[0] && !a.context.bindings && !b.context.bindings);
     REQUIRE(a.context.reserves != b.context.reserves && a.context.reserves != owner.reserves);
     REQUIRE(a.context.message.first != b.context.message.first && a.context.message.first != owner.message.first);
     REQUIRE(a.context.types == b.context.types && a.context.types == owner.types);
@@ -261,7 +261,7 @@ int main(int argc, char **argv) {
     REQUIRE(a.local != b.local);
     lm_context_destroy(&a.context);
     lm_context_destroy(&b.context);
-    REQUIRE(owner.active == &active && owner.bindings == &binding);
+    REQUIRE(owner.cells[0] == &active && owner.bindings == &binding);
     REQUIRE(keep == lm_type(&owner, "concurrent-type-127", 128, 1));
     REQUIRE(!strcmp((char *)keep->storage[0], "concurrent-type-127"));
     REQUIRE(inspect_type_index(*(Lmx **)owner.type_index->storage[0]) == 0);
@@ -303,7 +303,7 @@ Data: # group
         program = analyze([('comments.lm2', source)], abi=ABI)
         backend = Backend(program, ABI)
         sections = backend.requirement_graph() + '\n' + GraphEmitter(program, backend).emit()
-        generated = backend.statics() + '\n' + sections
+        generated = backend.owners() + '\n' + backend.statics() + '\n' + sections
         driver = r'''
 int main(void) {
     const char *expected[] = { "# header", "# group", "# inline", "# label", "# nested",

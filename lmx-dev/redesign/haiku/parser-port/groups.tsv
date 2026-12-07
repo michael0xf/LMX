@@ -1,0 +1,260 @@
+group_id	group_name	inputs	result	methods	rule_name	resolved_by	open	method_names
+G166	base_level	size_t base_level	c.LmP0DisabledState@	1	2	-	-	lm_p0_disabled_state_new
+G014	column	size_t column	size_t	1	2	-	-	lm_p0_indent_tab_column
+G115	destination_source	c.LmP0Structure@ destination, c.LmP0Structure@ source	-	1	2	-	-	lm_p0_append_field_chain
+G003	document	c.LmP0Document@ document	-	3	2	-	-	lm_p0_document_destroy_owners, lm_p0_document_freeze_tree, lm_p0_document_destroy
+G217	document_anchor_pointer	c.LmP0Document@ document, const: char@ anchor_pointer	-	1	2	-	-	lm_p0_probe_anchor
+G108	document_atom_node_text_byte_count_start_end_index	c.LmP0Document@ document, c.LmP0Node@ atom_node, const: char@ text, size_t byte_count, size_t start, size_t end_index	int	1	2	-	-	lm_p0_scan_quoted_atom_marks
+G107	document_atom_node_text_content_start_content_end_atom_start_atom_line_atom_column	c.LmP0Document@ document, c.LmP0Node@ atom_node, const: char@ text, size_t content_start, size_t content_end, size_t atom_start, size_t atom_line, size_t atom_column	int	1	2	-	-	lm_p0_scan_string_marks
+G105	document_atom_node_text_start_limit_index_span_line_span_column_atom_char	c.LmP0Document@ document, c.LmP0Node@ atom_node, const: char@ text, size_t start, size_t limit_index, size_t span_line, size_t span_column, size_t atom_char	int	1	2	-	-	lm_p0_record_string_mark
+G241	document_body	c.LmP0Document@ document, c.LmP0Structure@ body	int	1	2	-	-	lm_p0_lower_cast_pointer
+G101	document_bracket_out_indent_out_dots	c.LmP0Document@ document, const: char@ bracket, size_t@ out_indent, size_t@ out_dots	-	1	2	-	-	lm_p0_group_open_prefix
+G223	document_bytes_count_complete	c.LmP0Document@ document, const: char@ bytes, size_t count, int complete	int	1	2	-	-	lm_p0_parse_append
+G067	document_code_line_column_message	c.LmP0Document@ document, int code, size_t line, size_t column, const: char@ message	-	1	2	-	-	lm_p0_set_diagnostic
+G148	document_dots_line_source_column_out_level	c.LmP0Document@ document, size_t dots, size_t line, size_t source_column, size_t@ out_level	int	1	2	-	-	lm_p0_stream_dot_level
+G149	document_indent_stack_group_tail_base_set_indent_column_line_source_column_out_level	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, int group_tail, int@ base_set, size_t indent_column, size_t line, size_t source_column, size_t@ out_level	int	1	2	-	-	lm_p0_stream_indent_level
+G123	document_indent_stack_structure_text_byte_count_index_line_column_flags_short_source_level_layout_base_level_current_source_level_stopped_by_source_level	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column, unsigned flags, size_t short_source_level, size_t layout_base_level, size_t@ current_source_level, int@ stopped_by_source_level	int	1	2	-	-	lm_p0_skip_field_space
+G144	document_indent_stack_structure_text_byte_count_line_column_offset_flags_short_source_level_initial_source_level_layout_base_level_index	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, size_t short_source_level, size_t initial_source_level, size_t layout_base_level, size_t@ index	int	1	2	-	-	lm_p0_parse_fields_until_with_layout
+G122	document_indent_stack_text_byte_count_index_line_column_base_level_content_index_out_level	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column, size_t base_level, size_t@ content_index, size_t@ out_level	int	1	2	-	-	lm_p0_source_level_after_line_break
+G088	document_kind	c.LmP0Document@ document, c.LmP0NodeKind kind	c.LmP0Node@	1	2	-	-	lm_p0_new_node
+G209	document_kind_route_how_open_at_close_at_token_at	c.LmP0Document@ document, int kind, int route, int how, size_t open_at, size_t close_at, size_t token_at	size_t	1	2	-	-	lm_p0_probe_row
+G211	document_kind_route_open_pointer_close_pointer_token_pointer	c.LmP0Document@ document, int kind, int route, const: char@ open_pointer, const: char@ close_pointer, const: char@ token_pointer	size_t	1	2	-	-	lm_p0_probe_form
+G212	document_kind_spans_lines_open_pointer_close_pointer	c.LmP0Document@ document, int kind, int spans_lines, const: char@ open_pointer, const: char@ close_pointer	size_t	1	2	-	-	lm_p0_probe_body
+G138	document_line_column_to_ref_LmOwnPtrStack	c.LmP0Document@ document, size_t line, size_t column	c.LmOwnPtrStack@	1	2	4a	-	lm_p0_field_parse_loop_stack_new
+G065	document_line_column_to_ref_LmP0Frame	c.LmP0Document@ document, size_t line, size_t column	c.LmP0Frame@	1	2	4a	-	lm_p0_new_frame
+G064	document_line_column_to_ref_LmP0Structure	c.LmP0Document@ document, size_t line, size_t column	c.LmP0Structure@	1	2	4a	-	lm_p0_new_structure
+G182	document_m	c.LmP0Document@ document, c.LmP0DisabledScan@ m	int	1	2	-	-	lm_p0_disabled_scan_run
+G180	document_m_has_event	c.LmP0Document@ document, c.LmP0DisabledScan@ m, int@ has_event	int	1	2	-	-	lm_p0_disabled_scan_next
+G183	document_m_indent_stack_group_base_set_first_next_offset_first_next_line_base_level_header_line_header_column_header_offset_header_length_node_flags_layout_fence	c.LmP0Document@ document, c.LmP0DisabledScan@ m, c.LmP0IndentStack@ indent_stack, int group_base_set, size_t first_next_offset, size_t first_next_line, size_t base_level, size_t header_line, size_t header_column, size_t header_offset, size_t header_length, unsigned node_flags, c.LmP0LayoutScan@ layout, c.LmP0FenceScan@ fence	int	1	2	-	-	lm_p0_disabled_scan_open
+G099	document_nested_base_offset_base_line_base_column_quiet_out_structure	c.LmP0Document@ document, c.LmP0Document@ nested, size_t base_offset, size_t base_line, size_t base_column, int quiet, c.LmP0Structure@@ out_structure	int	1	2	-	-	lm_p0_nested_chain
+G225	document_offset_line_phase	c.LmP0Document@ document, size_t@ offset, size_t@ line, int@ phase	int	1	2	-	-	lm_p0_stream_wait_place
+G216	document_open_pointer_after_pointer_route	c.LmP0Document@ document, const: char@ open_pointer, const: char@ after_pointer, int route	-	1	2	-	-	lm_p0_probe_mark
+G202	document_p0_node	c.LmP0Document@ document, c.LmP0Node@ p0_node	int	5	2	-	-	lm_p0_postprocess_node, lm_p0_check_conditionals_node, lm_p0_lower_types_bare, lm_p0_lower_types_frame, lm_p0_lower_types_node
+G096	document_p0_node_base_offset_at_offset_at_line_at_column	c.LmP0Document@ document, c.LmP0Node@ p0_node, size_t base_offset, size_t@ at_offset, size_t@ at_line, size_t@ at_column	-	1	2	-	-	lm_p0_adjust_node_span_to_document
+G173	document_p0_node_spelling_spelling_length_flags_line_column	c.LmP0Document@ document, c.LmP0Node@ p0_node, const: char@ spelling, size_t spelling_length, unsigned flags, size_t line, size_t column	c.LmP0Trailer@	1	2	-	-	lm_p0_attach_trailer
+G095	document_payload_document_payload_offset	c.LmP0Document@ document, const: c.LmP0Document@ payload_document, size_t payload_offset	-	1	2	-	-	lm_p0_copy_payload_diagnostic
+G162	document_pending_event_ref_LmP0PendingDelimiter_to_int	c.LmP0Document@ document, c.LmP0PendingDelimiter@ pending, const: c.LmP0StreamEvent@ event	int	1	2	4a,4b	-	lm_p0_pending_delimiter_set
+G165	document_pending_event_ref_LmP0PendingMix_to_int	c.LmP0Document@ document, c.LmP0PendingMix@ pending, const: c.LmP0StreamEvent@ event	int	1	2	4a,4b	-	lm_p0_pending_mix_push
+G208	document_pointer	c.LmP0Document@ document, const: char@ pointer	size_t	1	2	-	-	lm_p0_probe_root_offset
+G093	document_pointer_out_offset	const: c.LmP0Document@ document, const: char@ pointer, size_t@ out_offset	int	1	2	-	-	lm_p0_pointer_source_offset
+G215	document_probe_row_close_pointer_token_pointer_next_pointer	c.LmP0Document@ document, size_t probe_row, const: char@ close_pointer, const: char@ token_pointer, const: char@ next_pointer	-	1	2	-	-	lm_p0_probe_returned
+G219	document_read	c.LmP0Document@ document, int read	int	1	2	-	-	lm_p0_parse_end
+G214	document_route_open_pointer	c.LmP0Document@ document, int route, const: char@ open_pointer	size_t	1	2	-	-	lm_p0_probe_returned_open
+G236	document_run_run_size_operand_at_span_length	c.LmP0Document@ document, const: char@ run, size_t run_size, c.LmP0Node@ operand, const: c.LmP0Node@ at, size_t span_length	c.LmP0Node@	1	2	-	-	lm_p0_lower_types_reference
+G063	document_source_byte_count_line_column	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line, size_t column	c.LmP0Text@	1	2	-	-	lm_p0_new_text
+G186	document_source_byte_count_line_line_start_line_end	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line, size_t line_start, size_t line_end	-	1	2	-	-	lm_p0_blank_after_open_pair
+G087	document_source_byte_count_line_start_line_event_next_offset_next_line	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line_start, size_t line, c.LmP0StreamEvent@ event, size_t@ next_offset, size_t@ next_line	int	1	2	-	-	lm_p0_scan_block_string_event
+G086	document_source_byte_count_line_start_line_next_offset_next_line	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line_start, size_t line, size_t@ next_offset, size_t@ next_line	int	1	2	-	-	lm_p0_scan_raw_comment_block
+G062	document_source_byte_count_patch_slot_line_column	c.LmP0Document@ document, const: char@ source, size_t byte_count, const: char@@ patch_slot, size_t line, size_t column	int	1	2	-	-	lm_p0_document_register_lazy_text
+G073	document_source_byte_count_scan	c.LmP0Document@ document, const: char@ source, size_t byte_count, c.LmP0LayoutScan@ scan	int	1	2	-	-	lm_p0_layout_scan_run
+G085	document_source_byte_count_scan_next_offset_next_line_event	c.LmP0Document@ document, const: char@ source, size_t byte_count, c.LmP0FenceScan@ scan, size_t@ next_offset, size_t@ next_line, c.LmP0StreamEvent@ event	int	1	2	-	-	lm_p0_fence_scan_run
+G235	document_source_count_at	c.LmP0Document@ document, const: char@ source, size_t count, const: c.LmP0Node@ at	c.LmP0Node@	1	2	-	-	lm_p0_lower_types_atom
+G013	document_source_line_column	c.LmP0Document@ document, const: c.LmP0IndentStack@ source, size_t line, size_t column	c.LmP0IndentStack@	1	2	-	-	lm_p0_indent_stack_clone
+G066	document_spelling_spelling_length_line_column	c.LmP0Document@ document, const: char@ spelling, size_t spelling_length, size_t line, size_t column	c.LmP0Trailer@	1	2	-	-	lm_p0_new_trailer
+G170	document_stack_base_level_p0_node	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t base_level, c.LmP0Node@ p0_node	int	1	2	-	-	lm_p0_stack_install_node_lineage
+G121	document_stack_column_base_level_line_source_column_out_level	c.LmP0Document@ document, c.LmP0IndentStack@ stack, size_t column, size_t base_level, size_t line, size_t source_column, size_t@ out_level	int	1	2	-	-	lm_p0_relaxed_level_from_column
+G008	document_stack_column_line_source_column	c.LmP0Document@ document, c.LmP0IndentStack@ stack, size_t column, size_t line, size_t source_column	int	1	2	-	-	lm_p0_indent_stack_push
+G069	document_stack_column_line_source_column_out_level	c.LmP0Document@ document, c.LmP0IndentStack@ stack, size_t column, size_t line, size_t source_column, size_t@ out_level	int	1	2	-	-	lm_p0_indent_level_from_column
+G176	document_stack_event	c.LmP0Document@ document, c.LmP0Stack@ stack, const: c.LmP0StreamEvent@ event	int	2	2	-	-	lm_p0_stream_apply_item_event, lm_p0_stream_apply_mix_event
+G140	document_stack_indent_stack_indent_stack_owned_structure_text_byte_count_line_column_offset_flags_short_source_level_layout_base_level_i_current_source_level_allow_empty_fields_expect_field_headless_group_after_separator_continuation_p0_node_start_close_index_single_line_from_probe_row	c.LmP0Document@ document, c.LmOwnPtrStack@ stack, c.LmP0IndentStack@ indent_stack, int indent_stack_owned, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, size_t short_source_level, size_t layout_base_level, size_t i, size_t current_source_level, int allow_empty_fields, int expect_field, int headless_group_after_separator, c.LmP0FieldParseLoopContinuation continuation, c.LmP0Node@ p0_node, size_t start, size_t close_index, size_t single_line_from, size_t probe_row	int	1	2	-	-	lm_p0_field_parse_loop_push
+G150	document_stack_level	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t level	int	2	2	-	-	lm_p0_stack_ensure, lm_p0_stack_ensure_root_level_alias
+G171	document_stack_parent_level_line_column_offset	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t parent_level, size_t line, size_t column, size_t offset	int	1	2	-	-	lm_p0_stack_open_implicit_anonymous
+G178	document_stack_pending_delimiter_pending_mix_level	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending_delimiter, c.LmP0PendingMix@ pending_mix, size_t level	int	1	2	-	-	lm_p0_pending_mix_flush
+G177	document_stack_pending_event	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, const: c.LmP0StreamEvent@ event	int	1	2	-	-	lm_p0_stream_apply_event
+G175	document_stack_pending_next_level	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, size_t next_level	int	1	2	-	-	lm_p0_stream_resolve_pending_delimiter
+G185	document_stack_pending_pending_mix_indent_stack	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0IndentStack@ indent_stack	int	1	2	-	-	lm_p0_stream_apply_blank
+G201	document_stack_ref_LmOwnPtrStack_to_int	c.LmP0Document@ document, c.LmOwnPtrStack@ stack	int	1	2	4a,4b	-	lm_p0_postprocess_run
+G009	document_stack_ref_LmP0IndentStack_to_int	c.LmP0Document@ document, c.LmP0IndentStack@ stack	int	1	2	4a,4b	-	lm_p0_indent_stack_init
+G193	document_state	c.LmP0Document@ document, c.LmP0StreamState@ state	int	2	2	-	-	lm_p0_parse_stream_step, lm_p0_parse_stream_state
+G181	document_state_event_done_after_event_done_before_event	c.LmP0Document@ document, c.LmP0DisabledState@ state, c.LmP0StreamEvent@ event, int@ done_after_event, int@ done_before_event	int	1	2	-	-	lm_p0_disabled_state_accept_event
+G192	document_state_indent_stack_group_base_set_first_next_offset_first_next_line_base_level_header_line_header_column_header_offset_header_length_node_flags	c.LmP0Document@ document, c.LmP0StreamState@ state, c.LmP0IndentStack@ indent_stack, int group_base_set, size_t first_next_offset, size_t first_next_line, size_t base_level, size_t header_line, size_t header_column, size_t header_offset, size_t header_length, unsigned node_flags	int	1	2	-	-	lm_p0_stream_disabled_open
+G191	document_state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level	c.LmP0Document@ document, c.LmP0StreamState@ state, size_t offset, size_t line, c.LmP0IndentStack@ indent_stack, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0StreamEvent@ event, int has_last_physical_level, int group_base_set, size_t last_physical_level	int	2	2	-	-	lm_p0_stream_fence_finish, lm_p0_stream_disabled_finish
+G224	document_status	c.LmP0Document@ document, int status	int	1	2	-	-	lm_p0_parse_finish
+G092	document_structure	c.LmP0Document@ document, c.LmP0Structure@ structure	int	3	2	-	-	lm_p0_group_segments, lm_p0_check_conditionals_structure, lm_p0_lower_types_structure
+G237	document_structure_after_made	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Field@ after, c.LmP0Node@ made	int	1	2	-	-	lm_p0_lower_types_insert
+G239	document_structure_after_text_size_at_base_offset	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Field@ after, const: char@ text, size_t size, const: c.LmP0Node@ at, size_t base_offset	int	1	2	-	-	lm_p0_lower_types_base
+G097	document_structure_base_offset_at_offset_at_line_at_column	c.LmP0Document@ document, c.LmP0Structure@ structure, size_t base_offset, size_t@ at_offset, size_t@ at_line, size_t@ at_column	-	1	2	-	-	lm_p0_adjust_structure_spans_to_document
+G203	document_structure_head_line_inline_event_end_offset	c.LmP0Document@ document, c.LmP0Structure@ structure, size_t head_line, size_t inline_event_end_offset	int	1	2	-	-	lm_p0_wrap_fields_from_line
+G090	document_structure_p0_node	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Node@ p0_node	int	1	2	-	-	lm_p0_append_field
+G142	document_structure_p0_node_flags_allow_empty_fields_expect_field_headless_group_after_separator	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Node@ p0_node, unsigned flags, int allow_empty_fields, int@ expect_field, int@ headless_group_after_separator	int	1	2	-	-	lm_p0_parse_append_node_and_update
+G116	document_structure_separators	c.LmP0Document@ document, c.LmP0Structure@ structure, size_t separators	int	1	2	-	-	lm_p0_group_index_fields
+G079	document_structure_text_byte_count_index_line_column	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column	int	1	2	-	-	lm_p0_consume_brace_mark
+G077	document_structure_text_byte_count_index_line_column_record	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column, int record	int	1	2	-	-	lm_p0_skip_brace_mark_ex
+G146	document_structure_text_byte_count_line_column_offset	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset	int	1	2	-	-	lm_p0_parse_fields_into
+G145	document_structure_text_byte_count_line_column_offset_flags_short_source_level_initial_source_level_index	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, size_t short_source_level, size_t initial_source_level, size_t@ index	int	1	2	-	-	lm_p0_parse_fields_until
+G111	document_structure_text_byte_count_line_column_offset_index	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t index	int	1	2	-	-	lm_p0_append_positional_skip
+G147	document_structure_text_byte_count_line_column_offset_level	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t level	int	1	2	-	-	lm_p0_parse_item_fields_into
+G117	document_structure_text_byte_count_line_column_offset_open_index_close_index	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t open_index, size_t close_index	int	2	2	-	-	lm_p0_index_content, lm_p0_append_prefix_group
+G110	document_structure_text_byte_count_line_column_offset_start_end_index	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t start, size_t end_index	int	1	2	-	-	lm_p0_append_atom_slice
+G119	document_structure_text_byte_count_line_column_offset_start_end_index_implicit_address_base	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t start, size_t end_index, int implicit_address_base	int	1	2	-	-	lm_p0_append_compact_atom_pieces
+G103	document_structure_text_byte_count_line_column_start_limit_index	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t start, size_t limit_index	int	1	2	-	-	lm_p0_record_mix_mark
+G012	document_target_source_line_column	c.LmP0Document@ document, c.LmP0IndentStack@ target, const: c.LmP0IndentStack@ source, size_t line, size_t column	int	1	2	-	-	lm_p0_indent_stack_copy
+G174	document_target_text_byte_count_line_column_offset_flags_out_body	c.LmP0Document@ document, c.LmP0Node@ target, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, c.LmP0Structure@@ out_body	int	1	2	-	-	lm_p0_parse_trailer_item
+G100	document_text_byte_count_base_line_base_column_group_group_item_flags_group_indent_group_dots_quiet_out_structure	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t base_line, size_t base_column, int group, unsigned group_item_flags, size_t group_indent, size_t group_dots, int quiet, c.LmP0Structure@@ out_structure	int	1	2	-	-	lm_p0_parse_nested
+G109	document_text_byte_count_index_line_base_column	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t base_column	int	3	2	-	-	lm_p0_scan_c_char, lm_p0_scan_c_prefixed_quote, lm_p0_scan_python_string
+G137	document_text_byte_count_index_line_column_include_implicit_type	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column, int include_implicit_type	int	1	2	-	-	lm_p0_field_start_looks_explicit_frame
+G134	document_text_byte_count_index_line_column_out_end_out_canonical	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column, size_t@ out_end, int@ out_canonical	int	1	2	-	-	lm_p0_depth_designator
+G136	document_text_byte_count_index_line_column_quoted_head_implicit_address_base	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column, int@ quoted_head, int@ implicit_address_base	int	1	2	-	-	lm_p0_scan_head
+G078	document_text_byte_count_index_line_column_ref_size_t_to_int	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column	int	1	2	4a,4b	-	lm_p0_skip_brace_mark
+G125	document_text_byte_count_index_line_column_size_t_to_int	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column	int	1	2	4a,4b	-	lm_p0_require_quoted_token_boundary
+G124	document_text_byte_count_index_quote_line_base_column	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, char quote, size_t line, size_t base_column	int	1	2	-	-	lm_p0_scan_quoted
+G055	document_text_byte_count_line_column	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column	int	2	2	-	-	lm_p0_validate_dash_fence_line, lm_p0_validate_disabled_item_text
+G127	document_text_byte_count_line_column_colon_index	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ colon_index	int	1	2	-	-	lm_p0_find_colon
+G081	document_text_byte_count_line_column_index	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ index	int	1	2	-	-	lm_p0_skip_leading_brace_marks
+G080	document_text_byte_count_line_column_index_record	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ index, int record	int	1	2	-	-	lm_p0_skip_leading_brace_marks_ex
+G102	document_text_byte_count_line_column_open_index_close_index_item_flags_out_structure	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t open_index, size_t close_index, unsigned item_flags, c.LmP0Structure@@ out_structure	int	1	2	-	-	lm_p0_parse_group
+G082	document_text_byte_count_line_column_out_is_mix	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, int@ out_is_mix	int	1	2	-	-	lm_p0_line_is_standalone_mix_run
+G083	document_text_byte_count_line_column_out_prefix_start_out_prefix_end_out_anchor	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ out_prefix_start, size_t@ out_prefix_end, size_t@ out_anchor	int	1	2	-	-	lm_p0_scan_leading_mix_prefix
+G126	document_text_byte_count_open_index_line_base_column_close_index	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t open_index, size_t line, size_t base_column, size_t@ close_index	int	2	2	-	-	lm_p0_find_matching_paren, lm_p0_find_matching_bracket
+G135	document_text_byte_count_open_index_line_column_after_close_out	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t open_index, size_t line, size_t column, size_t@ after, size_t@ close_out	int	1	2	-	-	lm_p0_counter_after
+G133	document_text_byte_count_start_index_line_column	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t start, size_t index, size_t line, size_t column	int	1	2	-	-	lm_p0_joined_dot_refused
+G112	document_text_byte_count_start_line_column	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t start, size_t line, size_t column	int	1	2	-	-	lm_p0_surface_tail_refused
+G113	document_text_end_index_start_allow_signed_number_line_column_piece_end	c.LmP0Document@ document, const: char@ text, size_t end_index, size_t start, int allow_signed_number, size_t line, size_t column, size_t@ piece_end	int	1	2	-	-	lm_p0_compact_piece
+G001	document_to_int	c.LmP0Document@ document	int	5	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_document_init_owners, lm_p0_parse_stream, lm_p0_parse_read, lm_p0_parse_continue, lm_p0_lower_types
+G002	document_to_int	const: c.LmP0Document@ document	int	1	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_document_owners_belong_to_actor
+G242	document_to_ref_LmP0Diagnostic	const: c.LmP0Document@ document	const: c.LmP0Diagnostic@	1	2	4a	-	lm_p0_document_diagnostic
+G011	document_to_ref_LmP0IndentStack	c.LmP0Document@ document	c.LmP0IndentStack@	1	2	4a	-	lm_p0_indent_stack_new
+G230	document_to_ref_LmP0Node	const: c.LmP0Document@ document	const: c.LmP0Node@	1	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_document_root
+G231	document_to_ref_LmP0Node	c.LmP0Document@ document	c.LmP0Node@	1	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_document_mutable_root
+G189	document_to_ref_LmP0StreamState	c.LmP0Document@ document	c.LmP0StreamState@	1	2	4a	-	lm_p0_stream_state_new
+G259	document_to_ref_char	const: c.LmP0Document@ document	char@	1	2	4a	-	lm_p0_dump_alloc
+G210	document_token_at_next_at	c.LmP0Document@ document, size_t token_at, size_t next_at	-	1	2	-	-	lm_p0_probe_resume
+G213	document_token_pointer_next_pointer	c.LmP0Document@ document, const: char@ token_pointer, const: char@ next_pointer	-	1	2	-	-	lm_p0_probe_return
+G258	dump	c.LmP0Dump@ dump	-	1	2	-	-	lm_p0_dump_delete
+G244	dump_extra	c.LmP0Dump@ dump, size_t extra	int	1	2	-	-	lm_p0_dump_reserve
+G059	dump_field_count	c.LmP0Dump@ dump, size_t field_count	-	1	2	-	-	lm_p0_dump_append_field_count_line
+G247	dump_indent	c.LmP0Dump@ dump, size_t indent	-	1	2	-	-	lm_p0_dump_indent
+G255	dump_p0_node_indent	c.LmP0Dump@ dump, const: c.LmP0Node@ p0_node, size_t indent	-	1	2	-	-	lm_p0_dump_node
+G254	dump_stack	c.LmP0Dump@ dump, c.LmOwnPtrStack@ stack	-	1	2	-	-	lm_p0_dump_run
+G245	dump_text_byte_count	c.LmP0Dump@ dump, const: char@ text, size_t byte_count	-	1	2	-	-	lm_p0_dump_append
+G248	dump_text_ref_LmP0Text	c.LmP0Dump@ dump, const: c.LmP0Text@ text	-	1	2	4b	-	lm_p0_dump_text
+G246	dump_text_ref_char	c.LmP0Dump@ dump, const: char@ text	-	1	2	4b	-	lm_p0_dump_append_cstr
+G257	dump_to_ref_char	c.LmP0Dump@ dump	char@	1	2	4a	-	lm_p0_dump_take_data
+G058	dump_value	c.LmP0Dump@ dump, size_t value	-	1	2	-	-	lm_p0_dump_append_size
+G160	event	c.LmP0StreamEvent@ event	-	1	2	-	-	lm_p0_stream_event_delete
+G045	event_to_int	const: c.LmP0StreamEvent@ event	int	2	2	4a	-	lm_p0_stream_event_is_tail_cutter, lm_p0_disabled_event_is_tail_cutter
+G159	event_to_ref_LmP0StreamEvent	const: c.LmP0StreamEvent@ event	c.LmP0StreamEvent@	1	2	4a	-	lm_p0_stream_event_new_copy
+G232	field_to_int	const: c.LmP0Field@ field	int	1	2	4a	-	lm_p0_lower_types_field_live
+G233	field_to_ref_LmP0Field	c.LmP0Field@ field	c.LmP0Field@	1	2	4a	-	lm_p0_lower_types_first_live
+G204	frame_to_int	const: c.LmP0Frame@ frame	int	2	2	4a	-	lm_p0_colon_frame_empty, lm_p0_end_closes_empty_colon
+G041	frame_to_ref_LmP0Structure	const: c.LmP0Frame@ frame	const: c.LmP0Structure@	1	2	4a	-	lm_p0_frame_body
+G040	frame_to_ref_LmP0Text	const: c.LmP0Frame@ frame	const: c.LmP0Text@	1	2	4a	-	lm_p0_frame_head
+G042	frame_to_ref_LmP0Trailer	const: c.LmP0Frame@ frame	const: c.LmP0Trailer@	1	2	4a	-	lm_p0_frame_trailer
+G053	indent_column_dot_level_base_indent_column_base_dot_level	size_t indent_column, size_t dot_level, size_t base_indent_column, size_t base_dot_level	int	1	2	-	-	lm_p0_layout_prefix_is_deeper
+G005	kind	c.LmP0NodeKind kind	const: char@	1	2	-	-	lm_p0_node_kind_class_name
+G184	m	c.LmP0DisabledScan@ m	-	1	2	-	-	lm_p0_disabled_scan_close
+G007	object	@ object	-	4	2	-	-	lm_p0_indent_stack_free_any, lm_p0_field_parse_loop_frame_delete_any, lm_p0_stack_free_any, lm_p0_pending_mix_free_any
+G120	p0_node	c.LmP0Node@ p0_node	-	2	2	-	-	lm_p0_free_node, lm_p0_close_empty_by_end_in_node
+G206	p0_node_name_ref_LmP0Text_to_int	const: c.LmP0Node@ p0_node, const: c.LmP0Text@ name	int	1	2	4a,4b	-	lm_p0_atom_names
+G027	p0_node_name_ref_char_to_int	const: c.LmP0Node@ p0_node, const: char@ name	int	1	2	4a,4b	-	lm_p0_node_head_is
+G129	p0_node_to_int	c.LmP0Node@ p0_node	int	2	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_active_node, lm_p0_node_keeps_source_child_level
+G143	p0_node_to_int	const: c.LmP0Node@ p0_node	int	3	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_field_expects_next, lm_p0_lower_types_live, lm_p0_lower_types_part
+G240	p0_node_to_ref_LmP0Field	const: c.LmP0Node@ p0_node	c.LmP0Field@	1	2	4a	-	lm_p0_lower_types_slot
+G037	p0_node_to_ref_LmP0Frame	const: c.LmP0Node@ p0_node	const: c.LmP0Frame@	1	2	4a	-	lm_p0_node_frame
+G036	p0_node_to_ref_LmP0Structure	const: c.LmP0Node@ p0_node	const: c.LmP0Structure@	1	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_node_structure
+G168	p0_node_to_ref_LmP0Structure	c.LmP0Node@ p0_node	c.LmP0Structure@	1	2	4a	same name as another group of the parent after rule 4 (the groups differ only by a qualifier)	lm_p0_node_child_structure
+G038	p0_node_to_ref_LmP0Text	const: c.LmP0Node@ p0_node	const: c.LmP0Text@	1	2	4a	-	lm_p0_node_atom
+G172	p0_node_to_ref_ref_LmP0Trailer	c.LmP0Node@ p0_node	c.LmP0Trailer@@	1	2	4a	-	lm_p0_node_trailer_slot
+G130	p0_node_wanted	c.LmP0Node@ p0_node, char wanted	int	1	2	-	-	lm_p0_node_is_mark
+G141	parse_stack_indent_stack_indent_stack_owned	c.LmOwnPtrStack@@ parse_stack, c.LmP0IndentStack@@ indent_stack, int@ indent_stack_owned	int	1	2	-	-	lm_p0_field_parse_fail
+G229	path_extension	const: char@ path, const: char@ extension	int	1	2	-	-	lm_p0_path_has_extension
+G227	path_out_document	const: char@ path, c.LmP0Document@@ out_document	int	1	2	-	-	lm_p0_parse_file
+G228	path_probe_out_document	const: char@ path, c.LmP0BoundaryProbe@ probe, c.LmP0Document@@ out_document	int	1	2	-	-	lm_p0_parse_file_observed
+G161	pending_ref_LmP0PendingDelimiter	c.LmP0PendingDelimiter@ pending	-	2	2	4b	-	lm_p0_pending_delimiter_clear, lm_p0_pending_delimiter_delete
+G164	pending_ref_LmP0PendingMix	c.LmP0PendingMix@ pending	-	2	2	4b	-	lm_p0_pending_mix_free, lm_p0_pending_mix_delete
+G194	phase	int phase	c.LmP0PostprocessFrame@	1	2	-	-	lm_p0_postprocess_frame_new
+G249	phase_indent	int phase, size_t indent	c.LmP0DumpFrame@	1	2	-	-	lm_p0_dump_frame_new
+G106	positions_value	c.LmP0IndentStack@ positions, size_t value	int	1	2	-	-	lm_p0_positions_push
+G218	probe	c.LmP0BoundaryProbe@ probe	c.LmP0Document@	1	2	-	-	lm_p0_document_new
+G222	probe_out_document	c.LmP0BoundaryProbe@ probe, c.LmP0Document@@ out_document	int	1	2	-	-	lm_p0_parse_begin
+G243	ptr	@ ptr	-	1	2	-	-	lm_p0_free
+G199	ref_LmOwnPtrStack	-	c.LmOwnPtrStack@	2	5	-	-	lm_p0_postprocess_stack_new, lm_p0_dump_stack_new
+G256	ref_LmP0Dump	-	c.LmP0Dump@	1	5	-	-	lm_p0_dump_new
+G010	ref_LmP0IndentStack	-	c.LmP0IndentStack@	1	5	-	-	lm_p0_indent_stack_new_empty
+G157	ref_LmP0PendingDelimiter	-	c.LmP0PendingDelimiter@	1	5	-	-	lm_p0_pending_delimiter_new
+G163	ref_LmP0PendingMix	-	c.LmP0PendingMix@	1	5	-	-	lm_p0_pending_mix_new
+G156	ref_LmP0Stack	-	c.LmP0Stack@	1	5	-	-	lm_p0_stack_new
+G158	ref_LmP0StreamEvent	-	c.LmP0StreamEvent@	1	5	-	-	lm_p0_stream_event_new
+G060	ref_LmP0Text	-	c.LmP0Text@	1	5	-	-	lm_p0_text_ref_new_empty
+G026	role	c.LmP0TrailerRole role	int	1	2	-	-	lm_p0_trailer_role_is_tail_cutter
+G035	role_target	c.LmP0TrailerRole role, const: c.LmP0Node@ target	int	1	2	-	-	lm_p0_trailer_role_accepts_target
+G072	scan	c.LmP0LayoutScan@ scan	-	1	2	-	-	lm_p0_layout_c_quoted_ends
+G084	scan_kind_line_start_line	c.LmP0FenceScan@ scan, int kind, size_t line_start, size_t line	-	1	2	-	-	lm_p0_fence_scan_start
+G017	source_byte_count	const: char@ source, size_t byte_count	size_t	1	2	-	-	lm_p0_single_line_from
+G049	source_byte_count_incomplete_scan	const: char@ source, size_t byte_count, int incomplete, c.LmP0LayoutScan@ scan	int	1	2	-	-	lm_p0_prefix_scan_step
+G050	source_byte_count_incomplete_scan_from	const: char@ source, size_t byte_count, int incomplete, c.LmP0LayoutScan@ scan, size_t from	int	1	2	-	-	lm_p0_layout_scan_prefix
+G052	source_byte_count_index_incomplete	const: char@ source, size_t byte_count, size_t index, int incomplete	int	1	2	-	-	lm_p0_break_provisional
+G021	source_byte_count_line_start_line_end_offset_line	const: char@ source, size_t byte_count, size_t line_start, size_t line_end, size_t@ offset, size_t@ line	-	1	2	-	-	lm_p0_advance_layout_line
+G071	source_byte_count_scan_start_has_prefix_prefix_indent_prefix_dots	const: char@ source, size_t byte_count, c.LmP0LayoutScan@ scan, size_t start, int has_prefix, size_t prefix_indent, size_t prefix_dots	-	1	2	-	-	lm_p0_layout_scan_start
+G024	source_byte_count_start	const: char@ source, size_t byte_count, size_t start	size_t	2	2	-	-	lm_p0_find_physical_line_end, lm_p0_find_layout_line_end
+G074	source_byte_count_start_has_prefix_prefix_indent_prefix_dots	const: char@ source, size_t byte_count, size_t start, int has_prefix, size_t prefix_indent, size_t prefix_dots	size_t	1	2	-	-	lm_p0_find_layout_line_end_from
+G051	source_byte_count_start_out_offset_out_indent_column_out_dot_level	const: char@ source, size_t byte_count, size_t start, size_t@ out_offset, size_t@ out_indent_column, size_t@ out_dot_level	-	1	2	-	-	lm_p0_scan_layout_prefix
+G056	source_line_start_line_end_eq_count	const: char@ source, size_t line_start, size_t line_end, size_t eq_count	int	1	2	-	-	lm_p0_match_block_string_fence_line
+G057	source_line_start_line_end_star_count	const: char@ source, size_t line_start, size_t line_end, size_t star_count	int	1	2	-	-	lm_p0_match_raw_comment_fence_line
+G226	source_out_document	const: char@ source, c.LmP0Document@@ out_document	int	1	2	-	-	lm_p0_parse_string
+G207	source_source_length	const: char@ source, size_t source_length	int	1	2	-	-	lm_p0_source_has_question
+G220	source_source_length_out_document	const: char@ source, size_t source_length, c.LmP0Document@@ out_document	int	1	2	-	-	lm_p0_parse_bytes
+G221	source_source_length_probe_out_document	const: char@ source, size_t source_length, c.LmP0BoundaryProbe@ probe, c.LmP0Document@@ out_document	int	1	2	-	-	lm_p0_parse_bytes_observed
+G015	source_start_limit_index_out_offset_out_column	const: char@ source, size_t start, size_t limit_index, size_t@ out_offset, size_t@ out_column	-	1	2	-	-	lm_p0_scan_indent_column
+G023	source_start_limit_index_to_int	const: char@ source, size_t start, size_t limit_index	int	1	2	4a	-	lm_p0_line_rest_is_horizontal_space
+G016	source_start_limit_index_to_size_t	const: char@ source, size_t start, size_t limit_index	size_t	2	2	4a	-	lm_p0_visual_column_between, lm_p0_count_line_breaks
+G154	stack_event_level	c.LmP0Stack@ stack, size_t event_level	size_t	1	2	-	-	lm_p0_stack_collapse_soft_to_event
+G250	stack_frame_ref_LmP0DumpFrame_to_int	c.LmOwnPtrStack@ stack, c.LmP0DumpFrame@ frame	int	1	2	4a,4b	-	lm_p0_dump_push_frame
+G195	stack_frame_ref_LmP0PostprocessFrame_to_int	c.LmOwnPtrStack@ stack, c.LmP0PostprocessFrame@ frame	int	1	2	4a,4b	-	lm_p0_postprocess_push_frame
+G151	stack_level	c.LmP0Stack@ stack, size_t level	-	1	2	-	-	lm_p0_stack_truncate_deeper
+G153	stack_level_to_int	const: c.LmP0Stack@ stack, size_t level	int	1	2	4a	-	lm_p0_stack_level_is_trailer_body
+G196	stack_p0_node	c.LmOwnPtrStack@ stack, c.LmP0Node@ p0_node	int	2	2	-	-	lm_p0_postprocess_push_node, lm_p0_postprocess_push_frame_wrap
+G251	stack_p0_node_indent	c.LmOwnPtrStack@ stack, const: c.LmP0Node@ p0_node, size_t indent	int	1	2	-	-	lm_p0_dump_push_node
+G179	stack_pending	const: c.LmP0Stack@ stack, const: c.LmP0PendingDelimiter@ pending	size_t	1	2	-	-	lm_p0_stream_block_string_level
+G139	stack_ref_LmOwnPtrStack	c.LmOwnPtrStack@ stack	-	1	2	4b	-	lm_p0_field_parse_loop_stack_delete
+G006	stack_ref_LmP0IndentStack	c.LmP0IndentStack@ stack	-	2	2	4b	-	lm_p0_indent_stack_free, lm_p0_indent_stack_delete
+G155	stack_ref_LmP0Stack	c.LmP0Stack@ stack	-	2	2	4b	-	lm_p0_stack_free, lm_p0_stack_delete
+G152	stack_ref_LmP0Stack_to_size_t	const: c.LmP0Stack@ stack	size_t	1	2	4a,4b	-	lm_p0_stack_top_level
+G200	stack_ref_ref_LmOwnPtrStack	c.LmOwnPtrStack@@ stack	-	2	2	4b	-	lm_p0_postprocess_stack_delete, lm_p0_dump_stack_delete
+G197	stack_structure	c.LmOwnPtrStack@ stack, c.LmP0Structure@ structure	int	1	2	-	-	lm_p0_postprocess_push_structure
+G252	stack_structure_indent	c.LmOwnPtrStack@ stack, const: c.LmP0Structure@ structure, size_t indent	int	1	2	-	-	lm_p0_dump_push_structure
+G198	stack_trailer	c.LmOwnPtrStack@ stack, c.LmP0Trailer@ trailer	int	1	2	-	-	lm_p0_postprocess_push_trailer
+G253	stack_trailer_indent	c.LmOwnPtrStack@ stack, const: c.LmP0Trailer@ trailer, size_t indent	int	1	2	-	-	lm_p0_dump_push_trailer
+G187	state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level	c.LmP0StreamState@ state, size_t@ offset, size_t@ line, c.LmP0IndentStack@@ indent_stack, c.LmP0Stack@@ stack, c.LmP0PendingDelimiter@@ pending, c.LmP0PendingMix@@ pending_mix, c.LmP0StreamEvent@@ event, int@ has_last_physical_level, int@ group_base_set, size_t@ last_physical_level	-	1	2	-	-	lm_p0_parse_stream_load
+G188	state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level_answer	c.LmP0StreamState@ state, size_t offset, size_t line, c.LmP0IndentStack@ indent_stack, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0StreamEvent@ event, int has_last_physical_level, int group_base_set, size_t last_physical_level, int answer	int	1	2	-	-	lm_p0_parse_stream_leave
+G167	state_ref_LmP0DisabledState	c.LmP0DisabledState@ state	-	1	2	4b	-	lm_p0_disabled_state_delete
+G190	state_ref_LmP0StreamState	c.LmP0StreamState@ state	-	1	2	4b	-	lm_p0_stream_state_delete
+G098	structure	c.LmP0Structure@ structure	-	3	2	-	-	lm_p0_mark_document_fields, lm_p0_structure_recount, lm_p0_close_empty_by_end_in_structure
+G238	structure_after_read	c.LmP0Structure@ structure, c.LmP0Field@ after, c.LmP0Structure@ read	int	1	2	-	-	lm_p0_lower_types_splice
+G089	structure_field	c.LmP0Structure@ structure, c.LmP0Field@ field	-	1	2	-	-	lm_p0_link_field
+G131	structure_to_int	c.LmP0Structure@ structure	int	1	2	4a	-	lm_p0_pending_conditionals
+G169	structure_to_ref_LmP0Node	c.LmP0Structure@ structure	c.LmP0Node@	1	2	4a	-	lm_p0_structure_last_colon_frame
+G039	structure_to_ref_LmP0Trailer	const: c.LmP0Structure@ structure	const: c.LmP0Trailer@	1	2	4a	-	lm_p0_structure_trailer
+G034	target	const: c.LmP0Node@ target	int	2	2	-	-	lm_p0_head_is_call, lm_p0_return_closes_declaration
+G061	text	c.LmP0Text@ text	-	1	2	-	-	lm_p0_text_ref_delete
+G068	text_byte_count	const: char@@ text, size_t@ byte_count	-	2	2	-	-	lm_p0_trim_right, lm_p0_trim_trailing_line_comment
+G020	text_byte_count_index_base_line_base_column_out_line_out_column	const: char@ text, size_t byte_count, size_t index, size_t base_line, size_t base_column, size_t@ out_line, size_t@ out_column	-	1	2	-	-	lm_p0_position_in_slice
+G128	text_byte_count_index_to_int	const: char@ text, size_t byte_count, size_t index	int	2	2	4a	-	lm_p0_dot_operator_at, lm_p0_dot_boundary_at
+G075	text_byte_count_index_to_size_t	const: char@ text, size_t byte_count, size_t index	size_t	1	2	4a	-	lm_p0_mark_skip_protected
+G018	text_byte_count_known	const: char@ text, size_t byte_count, size_t known	size_t	1	2	-	-	lm_p0_single_line_known
+G094	text_byte_count_line_column	const: char@ text, size_t byte_count, size_t line, size_t column	size_t	1	2	-	-	lm_p0_offset_from_line_column
+G025	text_byte_count_name_allow_bare	const: char@ text, size_t byte_count, const: char@ name, int allow_bare	int	1	2	-	-	lm_p0_text_has_prefix_name
+G019	text_byte_count_open_index_close_index_single_line_from	const: char@ text, size_t byte_count, size_t open_index, size_t close_index, size_t@ single_line_from	int	1	2	-	-	lm_p0_body_spans_lines
+G054	text_byte_count_out_dash_count	const: char@ text, size_t byte_count, size_t@ out_dash_count	c.LmP0DashFenceStatus	2	2	-	-	lm_p0_dash_fence_status, lm_p0_dash_fence_status_after_comment_trim
+G047	text_byte_count_start	const: char@ text, size_t byte_count, size_t start	size_t	1	2	-	-	lm_p0_skip_python_string_unchecked
+G076	text_byte_count_start_closed	const: char@ text, size_t byte_count, size_t start, int@ closed	size_t	1	2	-	-	lm_p0_scan_brace_mark_unchecked
+G070	text_byte_count_start_fence_char	const: char@ text, size_t byte_count, size_t start, char fence_char	size_t	1	2	-	-	lm_p0_skip_fence_block_unchecked
+G132	text_byte_count_start_index	const: char@ text, size_t byte_count, size_t start, size_t index	int	2	2	-	-	lm_p0_dot_ends_piece, lm_p0_depth_stop_at
+G046	text_byte_count_start_out_end	const: char@ text, size_t byte_count, size_t start, size_t@ out_end	int	1	2	-	-	lm_p0_find_python_string_end
+G004	text_byte_count_to_LmP0TrailerRole	const: char@ text, size_t byte_count	c.LmP0TrailerRole	2	2	4a	-	lm_p0_trailer_role, lm_p0_legacy_trailer_role
+G104	text_byte_count_to_size_t	const: char@ text, size_t byte_count	size_t	1	2	4a	-	lm_p0_count_characters
+G048	text_end_index_index	const: char@ text, size_t end_index, size_t index	int	1	2	-	-	lm_p0_level_dot_at
+G118	text_end_index_pos	const: char@ text, size_t end_index, size_t pos	int	1	2	-	-	lm_p0_type_base_follows
+G029	text_end_index_start_after	const: char@ text, size_t end_index, size_t start, size_t@ after	int	3	2	-	-	lm_p0_skip_exact, lm_p0_skip_bounded, lm_p0_empty_square_at
+G030	text_end_index_start_count	const: char@ text, size_t end_index, size_t start, size_t@ count	size_t	1	2	-	-	lm_p0_scan_suffix_run
+G033	text_head_size	const: char@ text, size_t head_size	int	1	2	-	-	lm_p0_head_is_simple_word
+G234	text_head_size_base_end_base_kind	const: char@ text, size_t head_size, size_t@ base_end, int@ base_kind	int	1	2	-	-	lm_p0_lower_types_head
+G032	text_head_size_base_end_count_kind	const: char@ text, size_t head_size, size_t@ base_end, size_t@ count, int@ kind	int	1	2	-	-	lm_p0_head_split
+G031	text_head_size_base_end_kind	const: char@ text, size_t head_size, size_t@ base_end, int@ kind	int	1	2	-	-	lm_p0_split_base
+G022	text_index	const: char@ text, size_t index	int	1	2	-	-	lm_p0_index_is_line_start
+G114	text_open_index_close_index	const: char@ text, size_t open_index, size_t close_index	int	1	2	-	-	lm_p0_index_has_deeper_event
+G205	trailer_to_int	const: c.LmP0Trailer@ trailer	int	1	2	4a	-	lm_p0_colon_trailer_empty
+G044	trailer_to_ref_LmP0Structure	const: c.LmP0Trailer@ trailer	const: c.LmP0Structure@	1	2	4a	-	lm_p0_trailer_body
+G043	trailer_to_ref_LmP0Text	const: c.LmP0Trailer@ trailer	const: c.LmP0Text@	1	2	4a	-	lm_p0_trailer_spelling
+G028	value_char_to_int	char value	int	4	2	4a,4b	-	lm_p0_is_word_byte, lm_p0_byte_ends_operand, lm_p0_is_depth_operator_byte, lm_p0_is_word_start_byte
+G091	value_ref_LmP0Node_to_int	c.LmP0Node@ value	int	1	2	4a,4b	-	lm_p0_segment_standalone

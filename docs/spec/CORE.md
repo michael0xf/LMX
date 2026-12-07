@@ -698,6 +698,18 @@ preserve the required ownership ancestry; a refused adoption preserves the
 hierarchy. The explicit preparation operation for an adoption copies obstructing
 branches into the adopting Message's arena without itself changing supervision.
 
+<a id="running-check"></a>
+**The `running` check in translated code.** The translator puts the check into program code itself, at two kinds
+of places only: the back edge of a loop and the entry of a method that lies on a cycle of the call graph.
+Execution that does not end passes one of them without end; straight-line code and non-recursive calls end by
+themselves, so a call, an ordinary method entry and a return carry no check. The checks are spaced evenly by
+work: the translator weighs the loop body and reads the flag once per fixed amount of work. A loop runs in two
+levels: the outer level reads the flag when the work budget of the activation is spent, the inner level runs a
+span of turns without a read. The read is a direct relaxed load of `running` of the current Thread, not a call.
+When the flag is 0 the method leaves by its failure path, so registered `finally` actions run; the check is not
+a turn boundary. Machine modules of the kernel carry no check
+([decision](../../design/plan-first-item/REVIEW-FIXES.md#p6)).
+
 ## 8. Native execution, editing, and explicit compilation
 
 Methods and ordinary Structures use the same execution machinery. Known

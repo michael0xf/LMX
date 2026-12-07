@@ -135,6 +135,9 @@ class Backend:
         self.groups = [scope for scope in program.scopes
                        if scope in owners and not scope.is_method and scope not in program.c_registry_scopes]
         self.requirements = Requirements(program)
+        # TYPE descriptions and canonical strings of the closure: construction -> C static, filled once at the start.
+        self.static_types: dict[str, str] = {}
+        self.static_names: dict[str, str] = {}
         for method in program.methods:
             result = self.method_result(method)
             if result.kind == "c" and result.name in program.c_layouts:
@@ -238,24 +241,49 @@ class Backend:
     def alignof_type(self, typ: Type) -> str:
         return "LM_ALIGN(Lmx)" if typ.kind in ("record", "array") else f"LM_ALIGN({self.ctype(typ)})"
 
+    def static_type(self, construction: str) -> str:
+        """The C static holding the TYPE description that `construction` makes; the inner types are made before it."""
+        name = self.static_types.get(construction)
+        if name is None:
+            name = self.static_types[construction] = f"lm_t_{len(self.static_types)}"
+        return name
+
+    def static_name(self, text: str) -> str:
+        """The C static holding the canonical string `text`."""
+        name = self.static_names.get(text)
+        if name is None:
+            name = self.static_names[text] = f"lm_n_{len(self.static_names)}"
+        return name
+
+    def statics(self) -> str:
+        """The statics and their one filling: names before the graph, TYPEs once the requirement Structures exist."""
+        lines = [f"static TypeRef {name};" for name in self.static_types.values()]
+        lines += [f"static char *{name};" for name in self.static_names.values()]
+        lines += ["static void lm_names_init(LmContext *e) {", "    (void)e;"]
+        lines += [f"    {name} = lm_intern(e, {quote(text)});" for text, name in self.static_names.items()]
+        lines += ["}", "static void lm_types_init(LmContext *e) {", "    (void)e;"]
+        lines += [f"    {name} = {construction};" for construction, name in self.static_types.items()]
+        lines.append("}")
+        return "\n".join(lines)
+
     def type_ref(self, typ: Type) -> str:
         spelling = self.type_name(typ)
         if typ.kind == "void":
-            return f"lm_type(e, {quote(spelling)}, 0, 1)"
-        native = self.ctype(typ)
+            return self.static_type(f"lm_type(e, {quote(spelling)}, 0, 1)")
         if typ.kind == "array":
             extents = typ.extent or (None,)
             shape = ", ".join("SIZE_MAX" if n is None else str(n) for n in extents)
-            return f"lm_array_type(e, {self.type_ref(typ.target)}, {len(extents)}, (const size_t[]){{{shape}}})"
+            element = self.type_ref(typ.target)
+            return self.static_type(f"lm_array_type(e, {element}, {len(extents)}, (const size_t[]){{{shape}}})")
         size = self.sizeof_type(typ)
         alignment = self.alignof_type(typ)
         if typ.kind == "pointer":
-            target = typ.target if isinstance(typ.target, Type) else VOID
-            return f"lm_type_target(e, \"pointer\", {size}, {alignment}, {self.type_ref(target)})"
+            target = self.type_ref(typ.target if isinstance(typ.target, Type) else VOID)
+            return self.static_type(f"lm_type_target(e, \"pointer\", {size}, {alignment}, {target})")
         if typ.kind in ("record", "signature") and isinstance(typ.target, Scope):
             index = self.requirements.index(typ)
-            return f"lm_type_target(e, {quote(typ.kind)}, {size}, {alignment}, (Lmx *)e->requirements->storage[{index}])"
-        return f"lm_type(e, {quote(spelling)}, {size}, {alignment})"
+            return self.static_type(f"lm_type_target(e, {quote(typ.kind)}, {size}, {alignment}, (Lmx *)e->requirements->storage[{index}])")
+        return self.static_type(f"lm_type(e, {quote(spelling)}, {size}, {alignment})")
 
     def requirement_graph(self) -> str:
         lines = ["static void lm_prepare_requirements(LmContext *e) {"]
@@ -266,6 +294,7 @@ class Backend:
         for index, (kind, scope) in enumerate(entries):
             count = len(scope.fields) + int(kind == "signature")
             lines.append(f"    e->requirements->storage[{index}] = lm_structure(e, e->structure_type, e->requirements, {count});")
+        lines.append("    lm_types_init(e);")
         for index, (kind, scope) in enumerate(entries):
             fields = list(scope.fields.values())
             if kind == "record":
@@ -274,10 +303,10 @@ class Backend:
             for position, field in enumerate(fields):
                 lines.append(f"        description->storage[{position}] = (void *){self.type_ref(field.type)};")
                 if kind == "record":
-                    lines.append(f"        lm_name(e, &description->storage[{position}], {quote(field.name)});")
+                    lines.append(f"        lm_name_at(e, &description->storage[{position}], {self.static_name(field.name)});")
             if kind == "signature":
                 lines.append(f"        description->storage[{len(fields)}] = (void *){self.type_ref(scope.result or VOID)};")
-                lines.append(f"        lm_name(e, &description->storage[{len(fields)}], \"return\");")
+                lines.append(f"        lm_name_at(e, &description->storage[{len(fields)}], {self.static_name('return')});")
             lines.append("    }")
         lines.append("}")
         return "\n".join(lines)
@@ -613,14 +642,15 @@ class Backend:
                 elif field.type.kind == "record":
                     emitter.line(f"object->storage[{field.index}] = instance_{self.name(field.type.target)}(e, object);")
                 elif field.init is None:
-                    emitter.line(f"object->storage[{field.index}] = lm_record(e, lm_absent_type(e, {self.type_ref(field.type)}), 0, 1, NULL);")
+                    absent = self.static_type(f"lm_absent_type(e, {self.type_ref(field.type)})")
+                    emitter.line(f"object->storage[{field.index}] = lm_record(e, {absent}, 0, 1, NULL);")
                 else:
                     target = self.static_pointer_target(field)
                     value = Value(self.scope_ref(target), field.type) if target is not None else emitter.expression(field.init, field.type)
                     temp = emitter.temp(field.type, self.convert(field.type, value, token))
                     native = self.ctype(field.type)
                     emitter.line(f"object->storage[{field.index}] = lm_record(e, {self.type_ref(field.type)}, sizeof({native}), LM_ALIGN({native}), &{temp});")
-                emitter.line(f"lm_name(e, &object->storage[{field.index}], {quote(field.name)});")
+                emitter.line(f"lm_name_at(e, &object->storage[{field.index}], {self.static_name(field.name)});")
             emitter.line("return object;")
             emitter.indent -= 1
             emitter.line("}")
@@ -713,6 +743,7 @@ class Backend:
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
         generated.append(self.frames())
+        statics_at = len(generated)
         generated.append(self.requirement_graph())
         generated.append(GraphEmitter(self.program, self).emit())
         generated.append(getters)
@@ -729,6 +760,8 @@ class Backend:
         emitter.line("lm_context_init(e);")
         emitter.line("lm_build_graph(e);")
         emitter.line("lm_register_methods(e);")
+        # the start is over: the canonical TYPE and string tables are only read from here on
+        emitter.line("e->sealed = 1;")
         invocation = self.empty_call(entry)
         if self.method_result(entry).kind == "void":
             emitter.line(invocation + ";")
@@ -754,6 +787,8 @@ class Backend:
         emitter.line("}")
         emitter.line("int main(void) { return lm_R0(); }")
         generated.append("\n".join(emitter.lines))
+        # every section has registered the statics it reads; their declarations and filling stand before the first of them
+        generated.insert(statics_at, self.statics())
         return "\n\n".join(generated) + "\n"
 
     def empty_call(self, method: Scope) -> str:

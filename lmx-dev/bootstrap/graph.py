@@ -241,14 +241,17 @@ class GraphEmitter:
     def structure(self, target: str, parent: str, count: int, kind: str = 'Structure') -> str:
         var = self.temp()
         type_ref = 'e->structure_type' if kind == 'Structure' else (
-            f'lm_type(e, {_quote(kind)}, sizeof(Lmx), LM_ALIGN(Lmx))')
+            self.backend.static_type(f'lm_type(e, {_quote(kind)}, sizeof(Lmx), LM_ALIGN(Lmx))'))
         self.line(f'Lmx *{var} = lm_structure(e, {type_ref}, {parent}, {count});')
         self.line(f'{target} = {var};')
         return var
 
     def word(self, token: Token, target: str) -> None:
         self.line(f'{target} = lm_record(e, e->name_type, 0, 1, NULL);')
-        self.line(f'lm_name(e, &{target}, {_quote(token.text)});')
+        self.name(target, token.text)
+
+    def name(self, target: str, text: str) -> None:
+        self.line(f'lm_name_at(e, &{target}, {self.backend.static_name(text)});')
 
     def number(self, token: Token, target: str) -> None:
         text = token.text
@@ -276,7 +279,7 @@ class GraphEmitter:
                      'long long': 'longlong', 'unsigned long long': 'ulonglong',
                      'long double': 'ldouble'}.get(native, native)
         base = self.backend.type_ref(Type('scalar', primitive))
-        descriptor = f'lm_type_target(e, {_quote(family)}, sizeof({native}), LM_ALIGN({native}), {base})'
+        descriptor = self.backend.static_type(f'lm_type_target(e, {_quote(family)}, sizeof({native}), LM_ALIGN({native}), {base})')
         self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
 
     def item(self, item: _Item, target: str, parent: str) -> None:
@@ -296,7 +299,10 @@ class GraphEmitter:
             var = self.temp('text')
             self.line(f'{native} {var}[] = {token.text};')
             length = f'(sizeof({var}) / sizeof({native}) - 1)'
-            descriptor = f'lm_array_type(e, lm_type(e, {_quote(native)}, sizeof({native}), LM_ALIGN({native})), 1, (const size_t[]){{{length}}})'
+            element = self.backend.static_type(f'lm_type(e, {_quote(native)}, sizeof({native}), LM_ALIGN({native}))')
+            # the extent of the literal as a constant, for the TYPE made at the start
+            extent = f'(sizeof({token.text}) / sizeof({native}) - 1)'
+            descriptor = self.backend.static_type(f'lm_array_type(e, {element}, 1, (const size_t[]){{{extent}}})')
             self.line(f'{target} = lm_array(e, {descriptor}, {parent}, {length}, sizeof({native}), LM_ALIGN({native}), {var}, 0);')
         else:
             raise BootstrapError('unsupported graph atom', token)
@@ -306,7 +312,8 @@ class GraphEmitter:
         if self.backend.terminal(field):
             descriptor = self.backend.type_ref(typ)
             if field.init is None:
-                self.line(f'{target} = lm_record(e, lm_absent_type(e, {descriptor}), 0, 1, NULL);')
+                absent = self.backend.static_type(f'lm_absent_type(e, {descriptor})')
+                self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
             else:
                 native = self.backend.ctype(typ)
                 static_target = self.backend.static_pointer_target(field)
@@ -319,7 +326,7 @@ class GraphEmitter:
                         else f'({native})')
                 self.line(f'{native} {var} = {cast}({value});')
                 self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
-            self.line(f'lm_name(e, &{target}, {_quote(field.name)});')
+            self.name(target, field.name)
             return True
         if typ.kind != 'array':
             return False
@@ -337,7 +344,7 @@ class GraphEmitter:
                 data = self.temp('text')
                 self.line(f'{native} {data}[] = {field.init.value};')
                 self.line(f'{target} = lm_array(e, {self.backend.type_ref(typ)}, {parent}, {count}, sizeof({native}), LM_ALIGN({native}), {data}, {int(any(axis is None for axis in typ.extent))});')
-                self.line(f'lm_name(e, &{target}, {_quote(field.name)});')
+                self.name(target, field.name)
                 return True
             if field.init.kind not in ('array', 'group'):
                 return False
@@ -352,7 +359,7 @@ class GraphEmitter:
             data = self.temp('elements')
             self.line(f'{native} {data}[] = {{{", ".join(values)}}};')
         self.line(f'{target} = lm_array(e, {self.backend.type_ref(typ)}, {parent}, {count}, sizeof({native}), LM_ALIGN({native}), {data}, {int(any(axis is None for axis in typ.extent))});')
-        self.line(f'lm_name(e, &{target}, {_quote(field.name)});')
+        self.name(target, field.name)
         return True
 
     def statement(self, stmt: Statement, target: str, parent: str) -> None:
@@ -395,13 +402,14 @@ class GraphEmitter:
                     self.statement(statement, f'scope->storage[{ordinal}]', 'scope')
             output.append(f'static void {name}(LmContext *e) {{\n' + '\n'.join(self.lines) + '\n}')
         self.lines = []
+        self.line('lm_names_init(e);')
         self.line(f'e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});')
         for scope in self.program.scopes:
             parent = self.backend.scope_ref(scope.parent) if scope.parent else 'e->root'
             index = scope.index if scope.parent else self.backend.root_indices[id(scope)]
             target = f'{parent}->storage[{index}]'
             self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(scope.node.children)});')
-            self.line(f'lm_name(e, &{target}, {_quote(scope.name)});')
+            self.name(target, scope.name)
         self.line('lm_prepare_requirements(e);')
         for scope in self.program.scopes:
             parent = self.backend.scope_ref(scope.parent) if scope.parent else 'e->root'

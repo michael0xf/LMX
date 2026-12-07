@@ -195,12 +195,18 @@ class CallbackContexts(unittest.TestCase):
     def test_forks_share_canonical_records_and_keep_private_allocations(self):
         self.check_contexts('canonical', 0)
 
-    def test_source_owner_cannot_be_released_before_callbacks(self):
-        self.assertIn('still has native callback borrowers', self.check_contexts('lifetime', 70).stderr)
+    def test_a_new_type_or_string_after_the_start_is_outside_the_set(self):
+        refusal = "' is outside the set the translation created at the start"
+        self.assertIn("LMX: the TYPE 'late-type" + refusal, self.check_contexts('new_type', 70).stderr)
+        self.assertIn("LMX: the TYPE 'pointer' of 'concurrent-type-0" + refusal,
+                      self.check_contexts('new_pointer', 70).stderr)
+        self.assertIn("LMX: the string 'late-string" + refusal, self.check_contexts('new_string', 70).stderr)
 
     def check_contexts(self, case, status):
         driver = r'''
 typedef struct Probe { LmContext context; TypeRef types[128]; char *names[128]; Lmx *local; } Probe;
+static TypeRef made[128];
+static char *spelled[128];
 static void *fill(void *argument) {
     Probe *probe = (Probe *)argument;
     size_t i;
@@ -221,31 +227,41 @@ int main(int argc, char **argv) {
     LmBinding binding;
     Lmx *root;
     TypeRef keep;
+    char spelling[64];
     size_t i;
     if (argc != 2) return 2;
     lm_context_init(&owner);
     root = owner.root = lm_structure(&owner, owner.structure_type, NULL, 0);
     owner.active = &active;
     owner.bindings = &binding;
+    /* the start makes every TYPE and string, then seals the canonical tables */
+    for (i = 0; i < 128; ++i) {
+        snprintf(spelling, sizeof spelling, "concurrent-type-%zu", i);
+        made[i] = lm_type(&owner, spelling, i + 1, 1);
+        spelled[i] = lm_intern(&owner, spelling);
+    }
+    owner.sealed = 1;
     lm_context_fork(&a.context, &owner);
-    if (!strcmp(argv[1], "lifetime")) { lm_context_destroy(&owner); return 3; }
+    if (!strcmp(argv[1], "new_type")) { lm_type(&a.context, "late-type", 1, 1); return 3; }
+    if (!strcmp(argv[1], "new_pointer")) { lm_type_target(&a.context, "pointer", 8, 8, made[0]); return 3; }
+    if (!strcmp(argv[1], "new_string")) { lm_intern(&a.context, "late-string"); return 3; }
     lm_context_fork(&b.context, &owner);
     REQUIRE(a.context.root == root && b.context.root == root && !root->parent);
     REQUIRE(!a.context.active && !b.context.active && !a.context.bindings && !b.context.bindings);
     REQUIRE(a.context.reserves != b.context.reserves && a.context.reserves != owner.reserves);
     REQUIRE(a.context.message.first != b.context.message.first && a.context.message.first != owner.message.first);
     REQUIRE(a.context.types == b.context.types && a.context.types == owner.types);
-    REQUIRE(a.context.strings == owner.strings && owner.borrowers == 2);
+    REQUIRE(a.context.strings == owner.strings);
     REQUIRE(!pthread_create(&one, NULL, fill, &a) && !pthread_create(&two, NULL, fill, &b));
     REQUIRE(!pthread_join(one, NULL) && !pthread_join(two, NULL));
     for (i = 0; i < 128; ++i) {
-        REQUIRE(a.types[i] == b.types[i] && a.names[i] == b.names[i]);
+        REQUIRE(a.types[i] == made[i] && b.types[i] == made[i] && a.names[i] == spelled[i] && b.names[i] == spelled[i]);
     }
     keep = a.types[127];
     REQUIRE(a.local != b.local);
     lm_context_destroy(&a.context);
     lm_context_destroy(&b.context);
-    REQUIRE(!owner.borrowers && owner.active == &active && owner.bindings == &binding);
+    REQUIRE(owner.active == &active && owner.bindings == &binding);
     REQUIRE(keep == lm_type(&owner, "concurrent-type-127", 128, 1));
     REQUIRE(!strcmp((char *)keep->storage[0], "concurrent-type-127"));
     REQUIRE(inspect_type_index(*(Lmx **)owner.type_index->storage[0]) == 0);
@@ -258,7 +274,7 @@ int main(int argc, char **argv) {
             executable = Path(directory) / 'context'
             compiled = subprocess.run(['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function',
                                        '-pthread', '-x', 'c', '-', '-o', str(executable)],
-                                      input='#define LMX_CALLBACKS 1\n' + PRELUDE + helpers + driver,
+                                      input='#define LMX_CALLBACKS 1\n' + PRELUDE + '#include <pthread.h>\n' + helpers + driver,
                                       text=True, capture_output=True, timeout=30)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             result = subprocess.run([str(executable), case], text=True, capture_output=True, timeout=30)
@@ -286,7 +302,8 @@ Data: # group
 # tail'''
         program = analyze([('comments.lm2', source)])
         backend = Backend(program, ABI)
-        generated = backend.requirement_graph() + '\n' + GraphEmitter(program, backend).emit()
+        sections = backend.requirement_graph() + '\n' + GraphEmitter(program, backend).emit()
+        generated = backend.statics() + '\n' + sections
         driver = r'''
 int main(void) {
     const char *expected[] = { "# header", "# group", "# inline", "# label", "# nested",

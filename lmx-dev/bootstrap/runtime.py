@@ -17,16 +17,8 @@ PRELUDE = r'''
 #include <limits.h>
 #include <math.h>
 
-#ifdef LMX_CALLBACKS
-#ifdef _WIN32
+#if defined(LMX_CALLBACKS) && defined(_WIN32)
 #include <windows.h>
-typedef CRITICAL_SECTION LmGate;
-#else
-#include <pthread.h>
-typedef pthread_mutex_t LmGate;
-#endif
-#else
-typedef int LmGate;
 #endif
 
 typedef struct Lmx Lmx;
@@ -53,8 +45,7 @@ typedef struct LmBinding {
 typedef struct LmContext {
     LmMessage message;
     struct LmContext *canonical;
-    LmGate gate;
-    size_t borrowers;
+    int sealed;
     Lmx *root;
     Lmx *types;
     Lmx *names;
@@ -83,56 +74,12 @@ static void lm_fail(const char *message) {
     exit(70);
 }
 
-static void lm_gate_init(LmContext *context) {
-#ifdef LMX_CALLBACKS
-#ifdef _WIN32
-    InitializeCriticalSection(&context->gate);
-#else
-    pthread_mutexattr_t attributes;
-    if (pthread_mutexattr_init(&attributes) ||
-        pthread_mutexattr_settype(&attributes, PTHREAD_MUTEX_RECURSIVE) ||
-        pthread_mutex_init(&context->gate, &attributes)) lm_fail("canonical mutex initialization failed");
-    pthread_mutexattr_destroy(&attributes);
-#endif
-#else
-    (void)context;
-#endif
-}
-
-static void lm_gate_enter(LmContext *context) {
-#ifdef LMX_CALLBACKS
-#ifdef _WIN32
-    EnterCriticalSection(&context->canonical->gate);
-#else
-    if (pthread_mutex_lock(&context->canonical->gate)) lm_fail("canonical mutex lock failed");
-#endif
-#else
-    (void)context;
-#endif
-}
-
-static void lm_gate_leave(LmContext *context) {
-#ifdef LMX_CALLBACKS
-#ifdef _WIN32
-    LeaveCriticalSection(&context->canonical->gate);
-#else
-    if (pthread_mutex_unlock(&context->canonical->gate)) lm_fail("canonical mutex unlock failed");
-#endif
-#else
-    (void)context;
-#endif
-}
-
-static void lm_gate_destroy(LmContext *context) {
-#ifdef LMX_CALLBACKS
-#ifdef _WIN32
-    DeleteCriticalSection(&context->gate);
-#else
-    if (pthread_mutex_destroy(&context->gate)) lm_fail("canonical mutex destruction failed");
-#endif
-#else
-    (void)context;
-#endif
+/* No context shares mutable state with another: each owns its chunks, and the
+   canonical TYPE and string tables are only read once the start has sealed them. */
+static void lm_outside_set(const char *what, const char *name, const char *target) {
+    fprintf(stderr, "LMX: %s '%s'%s%s%s is outside the set the translation created at the start\n",
+            what, name, target ? " of '" : "", target ? target : "", target ? "'" : "");
+    exit(70);
 }
 
 static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignment, size_t prefix) {
@@ -140,7 +87,6 @@ static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignmen
     size_t offset, capacity;
     uintptr_t start;
     void *result;
-    lm_gate_enter(context);
     chunk = context->message.last;
     if (alignment < sizeof(TypeRef) && prefix) alignment = sizeof(TypeRef);
     if (!alignment || bytes > SIZE_MAX - alignment - prefix) lm_fail("record size overflow");
@@ -165,7 +111,6 @@ static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignmen
     }
     chunk->used = offset + bytes;
     result = chunk->bytes + offset;
-    lm_gate_leave(context);
     return result;
 }
 
@@ -216,16 +161,19 @@ static size_t lm_hash_address(const void *address) {
     return (size_t)value;
 }
 
-static char *lm_intern_owned(LmContext *context, const char *text) {
-    Lmx *table = context->strings;
+static char *lm_intern(LmContext *context, const char *text) {
+    Lmx *table;
     size_t index, i, capacity;
     void **slots;
+    context = context->canonical;
+    table = context->strings;
     index = lm_hash_text(text) % table->length;
     while (table->storage[index]) {
         if (strcmp((char *)table->storage[index], text) == 0)
             return (char *)table->storage[index];
         index = (index + 1) % table->length;
     }
+    if (context->sealed) lm_outside_set("the string", text, NULL);
     if ((*context->string_count + 1) > table->length / 2) {
         if (table->length > SIZE_MAX / 2 / sizeof(void *)) lm_fail("name table overflow");
         capacity = table->length * 2;
@@ -251,16 +199,7 @@ static char *lm_intern_owned(LmContext *context, const char *text) {
     return (char *)table->storage[index];
 }
 
-static char *lm_intern(LmContext *context, const char *text) {
-    char *result;
-    context = context->canonical;
-    lm_gate_enter(context);
-    result = lm_intern_owned(context, text);
-    lm_gate_leave(context);
-    return result;
-}
-
-static size_t *lm_reserve_slot_owned(LmContext *context, Lmx *owner, size_t initial) {
+static size_t *lm_reserve_slot(LmContext *context, Lmx *owner, size_t initial) {
     Lmx *table = context->reserves;
     Lmx *row;
     size_t index, i, capacity;
@@ -294,15 +233,7 @@ static size_t *lm_reserve_slot_owned(LmContext *context, Lmx *owner, size_t init
     return (size_t *)row->storage[1];
 }
 
-static size_t *lm_reserve_slot(LmContext *context, Lmx *owner, size_t initial) {
-    size_t *result;
-    lm_gate_enter(context);
-    result = lm_reserve_slot_owned(context, owner, initial);
-    lm_gate_leave(context);
-    return result;
-}
-
-static void lm_append_owned(LmContext *context, Lmx *list, void *value) {
+static void lm_append(LmContext *context, Lmx *list, void *value) {
     size_t old = list->length;
     size_t *reserve = lm_reserve_slot(context, list, old);
     size_t capacity;
@@ -319,12 +250,6 @@ static void lm_append_owned(LmContext *context, Lmx *list, void *value) {
     }
     list->storage[old] = value;
     list->length = old + 1;
-}
-
-static void lm_append(LmContext *context, Lmx *list, void *value) {
-    lm_gate_enter(context);
-    lm_append_owned(context, list, value);
-    lm_gate_leave(context);
 }
 
 /* The TYPE index is an AVL tree of ordinary Lmx records.  Its node storage
@@ -446,17 +371,23 @@ static void lm_type_publish_node(LmContext *context, Lmx *node) {
     ++*context->type_count;
 }
 
-static TypeRef lm_type_full_owned(LmContext *context, const char *name, size_t size, size_t alignment,
+static TypeRef lm_type_full(LmContext *context, const char *name, size_t size, size_t alignment,
                             TypeRef target, size_t rank, const size_t *shape) {
-    Lmx *node = *(Lmx **)context->type_index->storage[0];
-    Lmx *description, *dimensions, *empty = NULL;
+    Lmx *node, *description, *dimensions, *empty = NULL;
     size_t i, height = 1;
+    context = context->canonical;
+    node = *(Lmx **)context->type_index->storage[0];
     while (node) {
         int comparison;
         description = (Lmx *)node->storage[0];
         comparison = lm_type_compare(description, name, size, alignment, target, rank, shape);
         if (!comparison) return description;
         node = lm_type_child(node, comparison > 0 ? 1 : 2);
+    }
+    if (context->sealed) {
+        TypeRef kind = NULL;
+        if (target) memcpy(&kind, (const unsigned char *)target - sizeof(TypeRef), sizeof kind);
+        lm_outside_set("the TYPE", name, kind == context->meta ? (const char *)target->storage[0] : NULL);
     }
     description = lm_structure(context, context->meta, context->types, 6);
     description->storage[0] = lm_intern(context, name);
@@ -477,16 +408,6 @@ static TypeRef lm_type_full_owned(LmContext *context, const char *name, size_t s
     return description;
 }
 
-static TypeRef lm_type_full(LmContext *context, const char *name, size_t size, size_t alignment,
-                            TypeRef target, size_t rank, const size_t *shape) {
-    TypeRef result;
-    context = context->canonical;
-    lm_gate_enter(context);
-    result = lm_type_full_owned(context, name, size, alignment, target, rank, shape);
-    lm_gate_leave(context);
-    return result;
-}
-
 static TypeRef lm_type(LmContext *context, const char *name, size_t size, size_t alignment) {
     return lm_type_full(context, name, size, alignment, NULL, 0, NULL);
 }
@@ -504,13 +425,16 @@ static TypeRef lm_absent_type(LmContext *context, TypeRef target) {
     return lm_type_target(context, "uninit", 0, 1, target);
 }
 
-static void lm_name(LmContext *context, void **slot, const char *name) {
-    Lmx *row;
-    char *canonical = lm_intern(context, name);
-    row = lm_structure(context, context->structure_type, context->names, 2);
+/* Names a slot of this context by a canonical string made at the start. */
+static void lm_name_at(LmContext *context, void **slot, char *canonical) {
+    Lmx *row = lm_structure(context, context->structure_type, context->names, 2);
     row->storage[0] = lm_record(context, context->pointer_type, sizeof slot, LM_ALIGN(void *), &slot);
     row->storage[1] = canonical;
     lm_append(context, context->names, row);
+}
+
+static void lm_name(LmContext *context, void **slot, const char *name) {
+    lm_name_at(context, slot, lm_intern(context, name));
 }
 
 static void lm_boot_description(LmContext *context, Lmx *description, const char *name,
@@ -537,7 +461,6 @@ static void lm_context_init(LmContext *context) {
     size_t i, zero = 0, one = 1;
     memset(context, 0, sizeof *context);
     context->canonical = context;
-    lm_gate_init(context);
     for (i = 0; i < PRIMARY_COUNT; ++i)
         primary[i] = (Lmx *)lm_record(context, NULL, sizeof(Lmx), LM_ALIGN(Lmx), NULL);
     context->meta = primary[0];
@@ -571,10 +494,10 @@ static void lm_context_init(LmContext *context) {
 }
 
 #ifdef LMX_CALLBACKS
+/* The fork only reads the sealed canonical tables; the child allocates in its own chunks. */
 static void lm_context_fork(LmContext *child, LmContext *parent) {
     size_t zero = 0;
     LmContext *owner = parent->canonical;
-    lm_gate_enter(owner);
     memset(child, 0, sizeof *child);
     child->canonical = owner;
     child->root = parent->root;
@@ -594,22 +517,13 @@ static void lm_context_fork(LmContext *child, LmContext *parent) {
     child->reserve_count = (size_t *)lm_record(child, child->size_type, sizeof zero, LM_ALIGN(size_t), &zero);
     child->names = lm_structure(child, child->structure_type, NULL, 0);
     child->comments = lm_structure(child, child->structure_type, NULL, 0);
-    ++owner->borrowers;
-    lm_gate_leave(owner);
 }
 #endif
 
 static void lm_context_destroy(LmContext *context) {
-    LmContext *owner = context->canonical;
-    LmChunk *chunk;
-    lm_gate_enter(owner);
-    if (context == owner && owner->borrowers) lm_fail("source owner still has native callback borrowers");
-    chunk = context->message.first;
+    LmChunk *chunk = context->message.first;
     while (chunk) { LmChunk *next = chunk->next; free(chunk); chunk = next; }
     context->message.first = context->message.last = NULL;
-    if (context != owner) --owner->borrowers;
-    lm_gate_leave(owner);
-    if (context == owner) lm_gate_destroy(owner);
 }
 
 #ifdef LMX_CALLBACKS
@@ -625,7 +539,6 @@ struct LmxCallback {
     void *argument;
     void *result;
     int status;
-    int state;
     LmCallbackInvoke invoke;
 };
 
@@ -641,14 +554,7 @@ static LmxCallback *lm_callback_create(LmContext *parent, Lmx *target, void *arg
 
 static void lm_callback_run(LmxCallback *packet) {
     if (!packet) lm_fail("null native callback packet");
-    lm_gate_enter(&packet->context);
-    if (packet->state) lm_fail("native callback packet is single use");
-    packet->state = 1;
-    lm_gate_leave(&packet->context);
     packet->invoke(packet);
-    lm_gate_enter(&packet->context);
-    packet->state = 2;
-    lm_gate_leave(&packet->context);
 }
 
 static void *lmx_callback_posix(void *argument) {
@@ -673,18 +579,15 @@ static DWORD WINAPI lmx_callback_win32(LPVOID argument) {
 #endif
 
 static int lmx_callback_status(LmxCallback *packet) {
-    if (packet->state != 2) lm_fail("native callback status requires completion and join");
     return packet->status;
 }
 
 static void *lmx_callback_result(LmxCallback *packet) {
-    if (packet->state != 2) lm_fail("native callback result requires completion and join");
     return packet->result;
 }
 
 static void lmx_callback_release(LmxCallback *packet) {
     if (!packet) return;
-    if (packet->state == 1) lm_fail("native callback release requires completion and join");
     lm_context_destroy(&packet->context);
     free(packet);
 }

@@ -726,4 +726,31 @@ U3. Host take: retaining the token before the take (ruling G5 executor_mail:259-
 U4. `Executor\owner\close`: R0's arena `releasable` stands AFTER `terminal\finish`, because the finish releases the root token (an earlier step establishes it). If a foreign token is held in R0's arena, the close refuses after R0 has been closed and unregistered, and a second `close` refuses at the finish check (R0 is not registered): a stuck executor. Only a broken caller can do it (the host closes between steps; the tests release their tokens). A pure form "releasable if the executor's own token went" (the chain is exactly the root token) would remove it, but it is a second check form of the same operation (R7). Followed the ruling literally.
 U5. Two places where the brief asks for a check that I did not add because R7 exempts it, for confirmation: (i) `Manager\pair\add` / `Schedule\cycle\wait` in adopt (see C5); (ii) the "release possibilities" of the service and the token in finish (see C3).
 
+# Третий круг (S39): выделение памяти первым изменением, сброс списка после отказа, метка остановки
 
+Решения Opus — [RECONCILIATION-RULINGS.md](../../design/plan-first-item/RECONCILIATION-RULINGS.md#s39), уточнение R7: выделение памяти — первое
+изменение операции; резерв видимого состояния не меняет; где выделение не может идти первым, место перечислено ниже; отката нет.
+
+| Место | Решение | Что сделано |
+| --- | --- | --- |
+| Публикация ребёнка: рост массива членов и реестра | первое изменение — резерв ёмкости | `Child\publication\provide(parent; arena)` резервирует ёмкость массива членов (`Arrays\size\reserve`) и реестра (`Service\allocation\reserve`) на все строки. `publish` = `publishable` + `provide` + `commit`. `commit` не выделяет массивы: `Thread\membership\append` и `Service\registration\place` выделяют до видимой записи, их отказ ничего не меняет |
+| Перенос при усыновлении | то же | `Thread\adoption\move`: проверки (`Thread\membership\addable`), затем резерв `Arrays\size\reserve` у нового родителя, затем `Thread\pair\remove` и `Thread\membership\append`. `Orphan\adoption\adopt`: все проверки, затем резерв массива членов владельца и реестра (первое изменение), затем `Thread\pair\remove`, `append`, `place`, `Schedule\cycle\wait`, `Manager\pair\add`, метки сироты |
+| «`reserve` массивов» | в `arrays.lm2` метода, обеспечивающего ёмкость, не было: была только запись ёмкости `Arrays\reserve\put` | `Arrays\size\reserve(arena; item; count)` — ядерный аналог `sys\reserve(S, n)`: ёмкость динамического массива не меньше `count`, длина и элементы не меняются. Рост в `Arrays\size\resize` идёт через него. Внутри группы `size` имя `reserve` — этот метод, поэтому путь к группе записи ёмкости записан полностью (`Arrays\reserve\put`); проверено на маленькой программе: короткий путь перехватывался методом |
+| После отказа publish | сбрасывает turn | `Turn\boundary\finish`: при отказе `publishable` или `provide` вызывает `Child\owner\drop_prepared` и возвращает 1, как `executor.lm2`. Сам `publish` при отказе ничего не меняет. Провизия идёт до публикации ящика, поэтому письма не уходят в `outbox`, когда публикация детей отказала. Тест `refused_turn` (tests/ownership.lm2, коды 971–978) |
+| Удержание токена до взятия письма | без изменений | см. список ниже |
+| Метка остановки в `thread.lm2` | остаётся форма черновика (метка + 1), `changed` | остановка при показании 0 читается как «остановлен»; тест уже есть: `zero_time` (tests/thread.lm2, коды 70–77, проверка метки — код 74); тот же дефект, что в ASK-3 (`Clock\stamp_age\read`, тест tests/running.lm2 код 28) |
+| `Post\nodes\take` | без изменений | после отказа выделения поля остаётся запись без связей; на неё ничто не ссылается, сборщик её освобождает, видимое состояние не меняется |
+
+Тесты: `tests/arrays.lm2` (коды 26–30: резерв не меняет длину и элементы, рост внутри резерва ничего не выделяет), `tests/ownership.lm2`
+(`registered_publish`: `provide` ничего видимого не меняет, `commit` не перевыделяет массив членов и записи реестра, коды 945–946; `refused_turn`).
+
+## Выделение, которое не может идти первым (перечень по R7)
+
+- `ExecutorMail\host\take`: запись токена `ExecutionRoots\record\retain` создаётся после взятия письма, потому что токен требует письма, которым уже владеет арена
+  (`Arena\value\owns`); отказ возможен только из-за нехватки памяти на запись токена.
+- `Service\registration\place` внутри проходов `Child\publication\commit` и `Orphan\adoption\adopt`: запись о регистрации (`RuntimeRecords\shape\create`) создаётся
+  на каждую регистрацию; ёмкость массивов зарезервирована, сами записи — нет. Отказ из-за памяти посреди прохода оставляет ребёнка членом без регистрации;
+  повторный `publish` в этом случае отказывает (ребёнок уже член).
+- `Post\nodes\take`: запись без связей после отказа выделения поля (принято: её освобождает сборщик).
+- Остальные места, где отказ возможен только из-за памяти (`Thread\membership\append` без предшествующего резерва, `Service\registration\place` без резерва,
+  одношаговые формы), выделяют до видимой записи; их отказ ничего не меняет.

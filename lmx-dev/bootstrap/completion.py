@@ -45,7 +45,7 @@ class CompletionTyping:
         self.field_fact = field_fact
         self.scope = scope
 
-    def name(self, expr) -> Meaning:
+    def lookup(self, expr):
         owner, target = self.scope, None
         while owner is not None:
             item = self.field_fact(owner, str(expr.value))
@@ -60,7 +60,10 @@ class CompletionTyping:
             owner = owner.parent
         if target is None:
             target = next((root for root in self.program.roots if root.name == expr.value), None)
-        return _meaning_of(target)
+        return target
+
+    def name(self, expr) -> Meaning:
+        return _meaning_of(self.lookup(expr))
 
     def path(self, expr, base) -> Meaning:
         from model import member_owner
@@ -79,7 +82,7 @@ class CompletionTyping:
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
     from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
-                       _reject_receiver, _top_index, declaration, match_actuals, member_owner, parse_type, resolve)
+                       _reject_receiver, _top_index, declaration, match_actuals, mark_method, member_owner, parse_type, resolve)
 
     if entry is not None:
         for root in program.roots:
@@ -144,7 +147,7 @@ def prepare_roles(program, entry: str | None) -> None:
             except BootstrapError:
                 return
             if isinstance(target, Scope):
-                target.is_method = True
+                mark_method(scope, target, expr.token)
 
     def expression(expr, scope):
         _mark_calls(expr, scope)
@@ -251,6 +254,39 @@ def prepare_roles(program, entry: str | None) -> None:
             else:
                 note_initializer(declaration(stmt, scope, program), scope)
 
+    def code_statement(scope):
+        """Rule 9. A group (a block with child blocks) holds no CODE: its own lines are DATA, its return describes
+        the result. A leaf holds CODE when one of its lines is a control form, an assignment, an expression, or a
+        return whose argument is a place, an expression or a call (not a TYPE)."""
+        if scope.children:
+            return False
+        for stmt in scope.statements:
+            if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers or end_frame(stmt)
+                    or _top_index(stmt.tokens, "::") is not None):
+                continue
+            colon = _top_index(stmt.tokens, ":")
+            head = stmt.tokens[0].text
+            if colon == 1 and head == "return":
+                if len(stmt.tokens) == 2:
+                    continue
+                try:
+                    argument = parse_expression(stmt.tokens[2:])
+                except BootstrapError:
+                    argument = None
+                if (argument is not None and argument.kind == "name"
+                        and isinstance(CompletionTyping(program, field_fact, scope).lookup(argument), Field)):
+                    return True
+                try:
+                    parse_type(stmt.tokens[2:], scope, program)
+                except BootstrapError:
+                    return True
+                continue
+            if colon == 1 and head in CONTROL:
+                return True
+            if colon is None:
+                return True
+        return False
+
     while True:
         before = {scope for scope in program.scopes if scope.is_method}
         prune_code_declarations()
@@ -275,6 +311,20 @@ def prepare_roles(program, entry: str | None) -> None:
         if after == before:
             break
     prune_code_declarations()
+
+    # Rule 9 (H11c): every named block that holds CODE is a method, reached or not. Those the entry does not reach
+    # are analysed here, their calls may name only methods (mark_method), and they are never emitted.
+    unreached = [scope for scope in list(program.scopes)
+                 if not scope.is_method and scope.parent is not None and scope not in program.c_registry_scopes
+                 and code_statement(scope)]
+    for scope in unreached:
+        scope.is_method = True
+        program.code_only.add(scope)
+    if unreached:
+        prune_code_declarations()
+        for scope in list(program.scopes):
+            if scope in program.code_only and scope in program.scopes:
+                code(scope.statements, scope)
 
     def named_ends(statements):
         previous = None

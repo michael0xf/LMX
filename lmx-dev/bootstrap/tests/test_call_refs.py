@@ -1,9 +1,8 @@
 """Every resolved call in a method the bootstrap analyses is recorded as a catalogue reference (H11).
 
 Calls in a return expression, in an argument, nested in a call, and in a condition are recorded with the
-declaration they resolve to. A block whose body is code but which nothing calls is not a method for the
-bootstrap: its statements are not analysed, so its calls are not resolved and not recorded. The last test
-pins that current fact; it changes only when rule 9 is applied to the bootstrap.
+declaration they resolve to. A leaf block whose lines hold CODE is a method for the bootstrap even when nothing
+calls it (rule 9): its statements are analysed, so its calls are resolved and recorded. The last test pins that rule.
 """
 
 from pathlib import Path
@@ -87,11 +86,12 @@ class CallReferences(unittest.TestCase):
         self.assertEqual(self.expected("Probe\\report\\measure").name, "measure")
         self.assertTrue(self.program.roots)
 
-    def test_call_in_an_uncalled_block_is_not_resolved_by_the_bootstrap(self):
-        # Pinned current behaviour: `unreached` is never called, so the bootstrap treats it as a group and
-        # does not analyse its return expression. Its call is therefore absent, not recorded wrongly.
+    def test_call_in_an_uncalled_block_is_resolved_by_rule_nine(self):
+        # Rule 9: `unreached` holds CODE, so it is a method although nothing calls it. Its return expression is
+        # analysed, and its call to a method is recorded with that method as the target.
         line = self.line_of("return: clock\\read() + second")
-        self.assertEqual(self.recorded(line, "clock\\read"), [])
+        self.assertRecorded(line, "clock\\read", "Probe\\clock\\read")
+
 
 
 if __name__ == "__main__":

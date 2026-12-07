@@ -68,10 +68,10 @@
         <button type="button" data-next-page>⎘</button>
       </form></div>
       <div class="document-scroll">
-        <nav class="site-footer">${footerLinks}<span class="viewer-version">v44</span></nav>
+        <nav class="site-footer">${footerLinks}<span class="viewer-version">v45</span></nav>
         <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
-        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v44</span></nav>
+        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v45</span></nav>
       </div>
     </div>`);
   for (const link of document.querySelectorAll(".catalog-link")) {

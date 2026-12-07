@@ -1316,5 +1316,752 @@
       "runtime_execution": "NOT_RUN",
       "preserved_property": "The registry table retains every row, duplicate column/key and None cell; typed column requirements use complete prefix types."
     }
+  ],
+  "grammar_expectations_note": "H26 (decisions 6-9 of the lead on the H25 review): expectations derived from the grammar text and the 6 December rule, never from a run. Exact stdout trees are not derived for these files; the former P0 second check needs the compiler window and has not been run.",
+  "grammar_expectations": [
+    {
+      "case": "01-old-worked__tests__trans_anonymous_structure_quoted_names.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_anonymous_structure_quoted_names.lmx",
+      "current_source_sha256": "82909cf0b8338d4bc0c47b4ceb3ca22d50c10b6d1475f5bb018e57a92a68a850",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "undecided",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Undecided by the grammar text: line 14 has a backslash followed by a space before a backticked name. G 6.1 l.929-931 admits a name or a square region directly after a backslash, and G 3.2 l.637-653 lists no backslash operator, so the grammar text points to refusal. The former P0 verdict decides (H25 item 5). Not recorded in expectations.json until the verdict is compared and any disagreement with the grammar text is flagged."
+    },
+    {
+      "case": "01-old-worked__tests__trans_array_reference_quoted_formal.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_array_reference_quoted_formal.lmx",
+      "current_source_sha256": "96508db96728d7b2c7e67ed310d4ec7eeab79545397298f723ae8f0c9ea2050b",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_c_surface_call_parens.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_c_surface_call_parens.lmx",
+      "current_source_sha256": "40dbb03ba6827ad00574ae76c04f30156a3b16b87ec48aa5a8c5f070e22a282d",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_c_surface_compact.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_c_surface_compact.lmx",
+      "current_source_sha256": "dd5536683b26740711a82d3dbb193c76345b6de59f9d8e779f24bdd8e42e4633",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_c_surface_variable_expr.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_c_surface_variable_expr.lmx",
+      "current_source_sha256": "8136a5171c2b8118a42971e3bc2916216ceb470dd66fc08385112cf49e83553f",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_getenv_index_probe.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_getenv_index_probe.lmx",
+      "current_source_sha256": "b6b32640ef75ca787347240d03a6dc9272089da8c28a7903592d08e13a1acd20",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_index_bracket_spaces.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_index_bracket_spaces.lmx",
+      "current_source_sha256": "26e8f613c85fa2227413dc6c6c2ff4ef9cc88599f4e633f810b61a5005e933c6",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_index_semantic_nested.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_index_semantic_nested.lmx",
+      "current_source_sha256": "c86b1100df9f99aecbd1707c3b156fe305b78a7ccecfd3ccc2d864a0e5146b57",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_l2_table_module_c_surface_prefix_collision.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_l2_table_module_c_surface_prefix_collision.lmx",
+      "current_source_sha256": "ffaaa2428c608cb954e8b82979ff7e8cacff3e42e26c17622e2db78d07c6d03f",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_multiline_paren_expr.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_multiline_paren_expr.lmx",
+      "current_source_sha256": "0556ee467c6459512c1f83324e8820b27b5d70733ec6aa30034c714a376bb2a6",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_nested_call_namespace.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_nested_call_namespace.lmx",
+      "current_source_sha256": "e7673d03f81e577fafeb1e3a1c33ac6781594f7a1ff6c4e62221c5993fab8531",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_parser_managed_abi.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_parser_managed_abi.lmx",
+      "current_source_sha256": "4947b92deda932ee18313e5069467ff2b3ac1c16260dc8642f52288b35770db4",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_parser_thread_registry_isolation.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_parser_thread_registry_isolation.lmx",
+      "current_source_sha256": "5bdd6cfbaba105a379cf6d82f2f19c1ad9bb70d78e1819c6e4a30b133ef1e262",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "01-old-worked__tests__trans_value_field_dot.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_value_field_dot.lmx",
+      "current_source_sha256": "a93e4ede1ad41c96e4baef2bedcb864697ea007e7a2ee117732a69f813b60e51",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__l1src__make.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__l1src__make.lmx",
+      "current_source_sha256": "41bb3fd811ca1c105d5fbc3e99817fe304b0330685c89e7adfc42a34359fc40b",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_arg_segments.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_arg_segments.lmx",
+      "current_source_sha256": "aab96ef07ed26839e33fc4be3e0083a96ba294cac82c8e716c8cfd781193e870",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_binop_unary_arg.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_binop_unary_arg.lmx",
+      "current_source_sha256": "b0298e182068279fa00876d7aa21b32ba64912d2531f02cf5215e2d86fcdf11c",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_c_surface_reference.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_c_surface_reference.lmx",
+      "current_source_sha256": "48126a070be73ad038306e3fd5cd829c3cad32a86898e86bd931e0e185a477a7",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_cast.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_cast.lmx",
+      "current_source_sha256": "6501cf7c98f069930af752e945a87fe17e2ff50479218ac4bf92f0f54270108d",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_cast_bound.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_cast_bound.lmx",
+      "current_source_sha256": "31ee62b86d43ffe232f1409cb35eaf50ac71615176c0f15a34a5b07c2ed4d976",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_deref_arg.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_deref_arg.lmx",
+      "current_source_sha256": "69593551696ecdddfc007fe5038bb923c04054b30a3f39f86753cff7fb24d5a7",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_deref_assign.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_deref_assign.lmx",
+      "current_source_sha256": "31ec4bc22e84541d7fd40c02c2e1245eb1af09d158b418fd0415203264cad262",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_deref_call.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_deref_call.lmx",
+      "current_source_sha256": "5e3e713bd8f9367af538d2ba18d11c4f3fb90366d0e3ae5ebd87a61b825c9f34",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_deref_mix.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_deref_mix.lmx",
+      "current_source_sha256": "70d11821fefe4910839839d5082e95396dc835f3a52c1c7f533d6a20c4853423",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "undecided",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Undecided by the grammar text: lines 32, 34 and 36 have a backslash followed by a space before @. Same reading as the case above (G 6.1 l.929-931; G 3.2 l.637-653). The former P0 verdict decides (H25 item 5). Not recorded until compared, and any disagreement with the grammar text is flagged first."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_deref_read.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_deref_read.lmx",
+      "current_source_sha256": "cd26cb7ea94148008290206c87a31400c7125c0cb63d8f322bea529ee0c494ec",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_field_arg.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_field_arg.lmx",
+      "current_source_sha256": "8e775602112b37d13d7e10a0e9a2593b41feb38d5b66754d94474f040655372e",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_inc_arg.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_inc_arg.lmx",
+      "current_source_sha256": "b33bcf6831f45b1b7683fa3b5adcef1f44034355988c4cf34aec6a5e3f2dfcad",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_index_arg.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_index_arg.lmx",
+      "current_source_sha256": "d64cfaee7a9a9ab8290797510b91d05aea5a9ca871364532f74e390c1f8b2aa9",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_index_call.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_index_call.lmx",
+      "current_source_sha256": "f0320c6ddbd0651957268381958a09076b0f814ccbf6b5a86fad637076e7daa9",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_index_deref.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_index_deref.lmx",
+      "current_source_sha256": "da2638de8726ca5f7614a9222066f088bfd26ca5e46b56a99e925c2f18ea246d",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_index_inc.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_index_inc.lmx",
+      "current_source_sha256": "290910945508f4b1d1689d76171eb1a842420d4cb00d7dccfa4c97bb0b64c559",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_mix_anchor.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_mix_anchor.lmx",
+      "current_source_sha256": "32b252f8a77c9b738205db557584634424e80dad5b70b2ee850a57ed40ec1772",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_nested_call.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_nested_call.lmx",
+      "current_source_sha256": "e0f8a08b7951eab5c0e9527087366f2b18f206421cf3458dfb70cb15fd821692",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_parens.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_parens.lmx",
+      "current_source_sha256": "a6c1aa98c39cba85bbfc4cbe7df0cf44044b922facc4a81495bcd55340c7b800",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_str_fence.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx",
+      "current_source_sha256": "faef8a0dd52c567820fe081a17e56dc486fdf2bef1c60a5ec2c28a2de4241679",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.2 l.219-225 (N-quote blocks)",
+        "G 1.4.3 l.258 (= blocks)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "H26 decision 6: the structural fence at column 0 on line 34 opens an anonymous child section at level 0 (G 2.6.1 l.441); children at K+1 follow, including end: main at column 4 on line 91 (count reading of levels, G 2.4 l.360). No dedent is involved. Flagged: group_shallow_line_refused.lmx (case 32) has the same shape and is refused there (REJECT 13), so the two readings must be decided together. The tree is not derived (93 lines with block text)."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_str_quoted.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_quoted.lmx",
+      "current_source_sha256": "cfea10895b6a33c8992163c6584e49d98109a033fdce8d08a608ab61bb1dac15",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_str_triple_args.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_triple_args.lmx",
+      "current_source_sha256": "8de5e30203971cbee917025518c4c4232c42cdc5f15a1ebb68db26e382aba8a9",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.2 l.219-225 (N-quote blocks)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_str_triple_double.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_triple_double.lmx",
+      "current_source_sha256": "fb7070e9b3836d32bc7f0f7f42d47faec0b73ac75713bbacf9ecd2ce68af07dc",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.2 l.219-225 (N-quote blocks)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_str_triple_single.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_triple_single.lmx",
+      "current_source_sha256": "ef1c074ad6df71404e1d654038cb7c4c2d6452cabd97054e4fa0fde8f259dd98",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.2 l.219-225 (N-quote blocks)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__expr_strict_slash.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_strict_slash.lmx",
+      "current_source_sha256": "dff744a14b496c5bf82f6a4721828404ec5884c6ec9ad3c3ecdd7dbba46ecc51",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.6.1 l.441; R l.225 (fence)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__integer_add.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__integer_add.lmx",
+      "current_source_sha256": "a9e17d931af0df59b15860459c6719a89d59a3aeed09c61fca6495efb1ae9d0a",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__invalid_deref_target.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__invalid_deref_target.lmx",
+      "current_source_sha256": "88f4877bab531e6668eae93e626b9cba6aeec42e0b05b623e0e406dfe1599cf9",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "refuse",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "H26 decision 7, kept as a refusal case: the backslash followed by a colon on line 5 is not a path step (G 6.1 l.929-931), and a head has no bare backslash part (G 4.1 l.737-751). The diagnostic code is not assigned: the set has no REJECT code for a bare backslash. No expectations.json record is added until the code is decided."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__quote_run.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__quote_run.lmx",
+      "current_source_sha256": "66e4ab8708f4a3b64ea5a8fe0172dab198f35d347758720256af8c2955dfb1c4",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 1.4.2 l.219-225 (N-quote blocks)",
+        "G 1.4.1 l.187-203 (ordinary quotes)",
+        "G 6.1 l.929-931 (path steps)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    },
+    {
+      "case": "02-lingvamyxa__tests__l1__shift_ops.lmx",
+      "current_source": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__shift_ops.lmx",
+      "current_source_sha256": "b94abd58cb71902e216d5bb5fcc030ec42762239daa95932086add7add94b04a",
+      "status": "CURRENT_PENDING",
+      "grammar_expectation": "accept",
+      "anchors": [
+        "G 2.6.3 l.501; R l.226 (return)",
+        "G 2.6.2 l.472; R l.229 (end)",
+        "G 3.2 l.637-653 (operator tokens)",
+        "G 2.4 l.360 (levels by indentation)"
+      ],
+      "former_p0_check": "not run: needs the compiler window",
+      "note": "Accepted by the grammar text as a structural input (partial check: no unclosed bracket or quote, no blank line inside a bounded form, well-formed path steps, no dedent to an unopened level). Return, end and fence lines keep their written places."
+    }
   ]
 }

@@ -218,7 +218,7 @@
     "stdout_exact": "structure fields=1\n  frame head=\"c\" body=structure fields=2\n    frame head=\"ping\" body=structure fields=1\n      atom \"0\"\n    frame head=\"field\" body=structure fields=1\n      atom \"1\"\n"
   },
   {
-    "path": "tests/parser/current/nested_record_empty_ping_refused.lmx",
+    "path": "tests/parser/current/nested_record_empty_ping.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"c\" body=structure fields=2\n    frame head=\"ping\" body=structure fields=0\n    frame head=\"field\" body=structure fields=1\n      atom \"1\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
@@ -236,13 +236,13 @@
     "stdout_exact": "structure fields=1\n  frame head=\"outer\" body=structure fields=1\n    frame head=\"receiver\" body=structure fields=0\n"
   },
   {
-    "path": "tests/parser/current/empty_end_other_target_refused.lmx",
+    "path": "tests/parser/current/empty_end_other_target.lmx",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=0\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"h\"\n",
-    "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
+    "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=0\n  frame head=\"end\" body=structure fields=1\n    atom \"h\"\n",
+    "authority": "H26 (decision 4 of the lead on the H25 review): tree written by hand from grammar 2.6.2 (l.472: in end: head the parser retains an ordinary Frame at the level of that line) and the 6 December rule 4 (work_plan.md l.229: P0 keeps end as an ordinary node). The earlier tree showed a trailer role that rule 4 removes. Earlier authority: M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
   },
   {
-    "path": "tests/parser/current/empty_colon_then_statement_refused.lmx",
+    "path": "tests/parser/current/empty_colon_then_statement.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=0\n  frame head=\"g\" body=structure fields=1\n    atom \"1\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
@@ -938,10 +938,10 @@
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=0\n  frame head=\"D\" body=structure fields=1\n    atom \"2\"\n"
   },
   {
-    "path": "tests/parser/current/blank_16_level_jump_without_blank_refused.lmx",
-    "authority": "TZ 2026-11-20 blank line closes the whole block (check 16: the old error of a level jump stays)",
-    "exit": 1,
-    "diagnostic": "13@5:1"
+    "path": "tests/parser/current/blank_16_level_jump_without_blank.lmx",
+    "exit": 0,
+    "authority": "H26 (decision 1 of the lead on the H25 review): accepted. Grammar 2.4 (l.360: each new, deeper indentation opens one level regardless of the number of spaces; l.384 and l.387: a decrease through several levels completes the intervening blocks and follows an established level) and the 6 December rule 1 (work_plan.md l.223). The check 16 refusal below predates both. Earlier authority: TZ 2026-11-20 blank line closes the whole block (check 16: the old error of a level jump stays)",
+    "stdout_exact": "structure fields=2\n  frame head=\"A\" body=structure fields=1\n    frame head=\"b\" body=structure fields=1\n      frame head=\"c\" body=structure fields=1\n        frame head=\"d\" body=structure fields=1\n          atom \"1\"\n  frame head=\"E\" body=structure fields=1\n    atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/blank_17_dots_layout_then_blank.lmx",
@@ -3561,5 +3561,11 @@
     "exit": 1,
     "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. A dash fence of 81 refuses (diagnostic 25, dash delimiter fence length exceeds 80 characters, at the fence line and its first column).",
     "diagnostic": "25@2:1"
+  },
+  {
+    "path": "tests/parser/current/graph_refused_unclosed.lmx",
+    "exit": 1,
+    "authority": "H26 (decision 3 of the lead on the H25 review): whole-file refusal. The file has no blank line; the bracket ( opened at line 2 column 5 is still open at the end of input: grammar 2.6 l.443 (end of input: forms that need a closing bracket are not completed) and 7.2 l.999 (open brackets must still be closed at the document end). Code 5 is placed at the first opening bracket left without its pair, per the Slice 1a rule recorded in call_line_inner_unclosed_bracket_refused.lmx (5 at the first opening bracket left without its pair), as in call_line_unclosed_refused.lmx (5@1:5). The two graph records above are partial readings (need-more) and are kept.",
+    "diagnostic": "5@2:5"
   }
 ]

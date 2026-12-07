@@ -15,6 +15,7 @@ from threading import Event
 from .closures import (Refused, admit, key as same_path, listing, require, select, stage_inventory, validate,
                        verify_pins, verify_producer)
 from .diagnostics import check_evidence, collect, is_hosted_p0_rejection
+from .lock_owner import describe, holder_report, reclaim
 from .process import available_memory_mb, execute
 
 
@@ -146,7 +147,13 @@ def machine_lock(path: Path, markers: list[Path]):
     try:
         path.mkdir()
     except FileExistsError:
-        raise Unavailable(f"Pipeline busy: {path}") from None
+        report = holder_report(path)
+        if report["action"] != "reclaim" or not reclaim(path):
+            raise Unavailable(f"Pipeline busy: {path} ({describe(report)})") from None
+        try:
+            path.mkdir()
+        except FileExistsError:
+            raise Unavailable(f"Pipeline busy: {path}") from None
     owner = path / "lmx-dev-owner.json"
     try:
         write_json(owner, {"pid": os.getpid(), "created": time.time()})

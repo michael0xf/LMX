@@ -1,0 +1,68 @@
+# Пробы журнала приёмки первого пункта (H28)
+
+Все пробы переводят LMX в C и считают выдачу. C-компилятор и запуск программ в них не используются:
+нативные прогоны — это строки [VERIFICATION](../../../../kernel-draft/VERIFICATION.md), их выполняет WSL.
+
+Проба запускается из корня экспорта бутстрапа на нужной ревизии, поэтому результат относится к этой ревизии.
+
+## Экспорт ревизии
+
+```bash
+git archive --format=tar <commit> lmx-dev/bootstrap | tar -x -C <dir>
+```
+
+## Astra: основная проба («Одна команда», пробы 1–5)
+
+Скрипт — команда из [astra-reproductions](../../../../review/2026-12-07-astra-reproductions.md) (раздел «Одна команда»).
+Единственное отличие проверено построчным diff: `abi=` передаётся в `analyze` только тогда, когда функция его принимает
+(с `c8a6a37ba` `analyze` требует `abi`; раньше параметра не было).
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/astra_probe_abi.py
+```
+
+Вариант для второй модели ABI — `astra_probe_llp64.py` (единственное отличие — `llp64`):
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/astra_probe_llp64.py
+```
+
+Метки: `actuals_1`…`actuals_4`, `pointer_1`…`pointer_4`, `axis`, `callee_1`…`callee_5`, `lexical`, `callback`.
+
+## Astra: выдача callback и счёт
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/astra_callback_c.py
+python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/count_callback.py <dir>/callback_full.c
+```
+
+`astra_callback_c.py` — тот же скрипт, что и `astra_probe_abi.py`, но сохраняет полный C метки `callback`
+в `callback_full.c` в каталоге экспорта. `count_callback.py` считает вызовы имён, которые отслеживает Astra.
+
+## Fable: счётчики по коммитам
+
+Из корня репозитория:
+
+```bash
+bash lmx-dev/redesign/haiku/first-item/probes/counters.sh <OUTDIR> <commit> [<commit> ...]
+```
+
+Для каждого коммита скрипт экспортирует бутстрап, переводит `lmx-dev/review/fable-20261207/calls.lm2`
+через `probes/emit_abi.py` и считает `measure_c.py` (сам файл не изменён). `emit_abi.py` — `emit.py` из
+`lmx-dev/review/fable-20261207/` с тем же изменением `abi=`, что и у пробы Astra (проверено diff).
+
+## Фикстура с условным оператором (F5)
+
+```bash
+cd <dir> && python -B <repo>/lmx-dev/redesign/haiku/first-item/probes/fixture_translate.py \
+    'probe\run' lmx-dev/bootstrap/tests/fixtures/conditional_statements.lm2
+```
+
+Переводит фикстуру с точкой входа теста (`ENTRY` в `lmx-dev/bootstrap/tests/test_bootstrap.py`).
+До `32388f762` фикстуры в дереве нет: для сравнения её копируют из `HEAD` в каталог экспорта старой ревизии.
+Сам репозиторий при этом не меняется.
+
+## Что не делается здесь
+
+- Нативная компиляция и запуск C (WSL): только строки VERIFICATION.
+- Сверка по коммиту, которого нет в экспорте: экспорт делается отдельно для каждой ревизии.

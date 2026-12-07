@@ -5,6 +5,8 @@ The lock is reclaimed only when the recorded holder is gone or the pid was reuse
 after the lock was created). A lock directory without an owner file is reclaimed only when it is older
 than OWNERLESS_SECONDS (a writer died between mkdir and the owner write). Nothing else is removed, and
 the directory is never removed recursively: reclaiming removes the owner file and then calls rmdir.
+Known limit: two reclaimers that look at the same stale lock within a few milliseconds can both reclaim it; the
+first mkdir then wins and the second one reports busy, so no two holders run at once.
 
 Process checks never call os.kill on Windows: any signal other than the console events terminates the
 target process.

@@ -162,14 +162,34 @@ def check_examples_index(base):
                     for name in ("README.md", "run.py"))
     if missing := {path for path in expected if not (ROOT / path).is_file()}:
         raise ValueError(f"Source-example files are missing: {', '.join(map(str, sorted(missing)))}")
+    # Absolute blob links: source uses GitHub; sync rewrites html/ to GitLab or Bitbucket.
+    blob_prefixes = (
+        ("https://github.com/michael0xf/LMX/blob/main/", "/michael0xf/LMX/blob/main/"),
+        ("https://gitlab.com/michael0xf/lmx/-/blob/main/", "/michael0xf/lmx/-/blob/main/"),
+        ("https://bitbucket.org/mtkravchenko/lmx/src/main/", "/mtkravchenko/lmx/src/main/"),
+    )
     pages = [ROOT / f"html/examples.{lang}.md" for lang in ("en", "ru")]
     for page in pages:
+        page_rel = page.relative_to(ROOT)
         targets = list(markdown_targets(page.read_text(encoding="utf-8")))
-        linked = {local_document(href, page.relative_to(ROOT), base, reader=True)
-                  for href in targets}
-        repository = "https://github.com/michael0xf/LMX/blob/main/"
-        linked.update(Path(unquote(urlsplit(href).path.removeprefix("/michael0xf/LMX/blob/main/")))
-                      for href in targets if href.startswith(repository))
+        linked = {local_document(href, page_rel, base, reader=True) for href in targets}
+        linked.discard(None)
+        for href in targets:
+            for prefix, strip in blob_prefixes:
+                if href.startswith(prefix):
+                    linked.add(Path(unquote(urlsplit(href).path.removeprefix(strip))))
+                    break
+            else:
+                # Relative companions such as run.py are listed like sibling examples;
+                # local_document rejects .py because it is not a Pages-published suffix.
+                url = urlsplit(href)
+                if href.startswith("#") or url.scheme or url.netloc:
+                    continue
+                candidate = (ROOT / page_rel.parent / unquote(url.path)).resolve()
+                if candidate.is_file() and candidate.is_relative_to(ROOT):
+                    rel = candidate.relative_to(ROOT)
+                    if rel in expected:
+                        linked.add(rel)
         if missing := expected - linked:
             details = "\n".join(f"  {name}" for name in sorted(missing))
             raise ValueError(f"{page.relative_to(ROOT)} omits source examples:\n{details}")

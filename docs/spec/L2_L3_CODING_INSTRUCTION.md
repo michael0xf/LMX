@@ -340,7 +340,8 @@ actual, as in `f(a, 1 + 1, c)`. Without the commas that call is the same, becaus
 immediate neighbours; the comma is for reading and as a safeguard. A semicolon is written only to close a
 short form such as a named actual `x := 1`. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только поотому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в кодепиши нормально через пробелы (разрешена запятая для читаемости и длястраховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе --не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны соседей».
 
-**Closing several levels.** A dedent closes any number of levels, and no marker is required. Where a line
+**Closing several levels: a rule of coding style and of the current second check, not of the grammar.** A
+dedent closes any number of levels, and no marker is required; the kernel's own parser needs none. Where a line
 leaves more than one level at once, the former parser, still used as a second grammar check, needs a closer
 before it. A blank line closes every open level, to the document root
 ([blank-line boundary](../../html/LMX_grammar.en.md#blank-line-boundary)): it is the closer where the line

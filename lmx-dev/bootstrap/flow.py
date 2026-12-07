@@ -691,7 +691,8 @@ class _Analysis:
             target = (self.graph_place(item) if item.type.kind == "record"
                       and place.space in {"data", "fallback"} else place)
             cell = Cell(True, value=Value(target, item.type))
-        elif literal_value(item.init):
+        # a string taken by a pointer place is converted to an address: the written field holds no ready value
+        elif literal_value(item.init) and not (place.space == "graph" and bare(item.init).kind == "string"):
             cell = Cell(True, value=Value(type=item.type))
         elif item.init is not None and not graph:
             cell = Cell(False, item.init, item.scope, Value(type=item.type))

@@ -214,7 +214,8 @@ class RecordOrTree(unittest.TestCase):
     any other value keeps its tree (the author, 29 November)."""
 
     SOURCE = ("probe:\n    Keep:\n        int: minus -1\n        int: grouped (7)\n        int: sum 4 * 8\n"
-              "        int: plus +1\n    return: int\n    run:\n        {statement}\n")
+              "        int: plus +1\n        @char: text \"abc\"\n    Box:\n        @char: s \"xy\"\n"
+              "    return: int\n    run:\n        {statement}\n")
 
     def translated(self, statement):
         program = analyze([("t.lm2", self.SOURCE.format(statement=statement))], abi=ABI, entry="probe\\run",
@@ -228,11 +229,13 @@ class RecordOrTree(unittest.TestCase):
     def test_literal_values_are_records_and_expressions_are_trees_for_both_passes(self):
         backend, keep = self.translated("return: 0")
         self.assertEqual({name: backend.terminal(field) for name, field in keep.fields.items()},
-                         {"minus": True, "grouped": True, "sum": False, "plus": False})
+                         {"minus": True, "grouped": True, "sum": False, "plus": False, "text": False})
         for name in ("minus", "grouped"):
             with self.subTest(name):
                 self.translated(f"return: probe\\Keep\\{name}")
-        for name in ("sum", "plus"):
+        # a string taken by a pointer place is a tree for both; a record instance holds the address it was built with
+        self.translated("Box: b\n        return: b\\s[0]")
+        for name in ("sum", "plus", "text"):
             with self.subTest(name), self.assertRaises(BootstrapError) as raised:
                 self.translated(f"return: probe\\Keep\\{name}")
             self.assertEqual(raised.exception.message, f"read of uninitialized place {name!r}")

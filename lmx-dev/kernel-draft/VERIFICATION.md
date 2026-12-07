@@ -26,6 +26,7 @@
 | `a03355441` | задание автора: типы LMX без `c.`, `c.*` только в методах-обёртках (`Memory`, `Platform`), операторы `sizeof` и `offsetof`, `f(a b c)`, закрытия `---` по таблице прежнего P0; запоминание исходов вызова в затравке (H12) | PASS 14/14 (цель `linux`, `lp64`) | 708 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `ce8d44455` | П2 и П7 проекта исправлений: один шаг Thread, у каждого Thread свой менеджер и реестр своих детей; проверка описания вне пути записи, монитор почты уступает процессор | PASS 14/14 (цель `linux`, `lp64`) | 823 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `bb0b52d17` | операторы `sys\alignof` и `sys\offsetof`, `sys\alignof` во всех местах (82 приёма и 7 записей ушли); косвенный вызов только по взятой ссылке (H16) | PASS 14/14 (цель `linux`, `lp64`) | 1208 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
+| `b995ab85f` | П1 проекта исправлений (`efecf7341`): затравка без блокировки — описания типов и строки при старте, после старта таблицы только читаются; в C нет `lm_gate`, `pthread_mutex`, `CRITICAL_SECTION` | PASS 14/14 (цель `linux`, `lp64`) | 888 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 
 Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS),
@@ -35,7 +36,8 @@
 `build2/kernel-draft/verification-20261207-101547-77a0e998fbb6/` (PASS, имена групп),
 `build2/kernel-draft/verification-20261207-111958-eae9dedaccb3/` (PASS, задание автора о `c.*`),
 `build2/kernel-draft/verification-20261207-121723-2a1a6c342dbe/` (PASS, П2 и П7),
-`build2/kernel-draft/verification-20261207-123425-a5e6b785f548/` (PASS, `sys\alignof` и H16). Время 2358 и 1855 с
+`build2/kernel-draft/verification-20261207-123425-a5e6b785f548/` (PASS, `sys\alignof` и H16),
+`build2/kernel-draft/verification-20261207-125511-d5a350480420/` (PASS, П1). Время 2358 и 1855 с
 получено при параллельной нагрузке на машину. Во всех прогонах PASS входы
 до и после совпали, `stale=false`.
 

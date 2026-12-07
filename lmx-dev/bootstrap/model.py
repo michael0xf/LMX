@@ -625,12 +625,25 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
                 if path in UNSUPPORTED_RECEIVERS:
                     raise BootstrapError(f"{path} is outside the bootstrap subset", expr.token)
             else:
+                _record_call(scope, expr.args[0], path, target)
                 if isinstance(target, Scope):
                     if target.program is not None and target in target.program.c_registry_scopes:
                         raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)
                     target.is_method = True
     for arg in expr.args:
         _mark_calls(arg, scope)
+
+
+def _record_call(scope: Scope, callee: Expr, path: str, target) -> None:
+    """Record the callee occurrence of a call already resolved by _mark_calls (H11).
+
+    The same record_resolution call the lexical resolver makes for an occurrence, with the target this pass
+    just resolved: one resolution per call site, no second resolve. Recording changes nothing that is
+    accepted or emitted; the catalogue reads the records.
+    """
+    program = scope.program
+    if program is not None and callee.token is not None:
+        program.record_resolution(callee.token, path, target)
 
 
 def _validate_block(statements: list[Statement], scope: Scope, program: Program,

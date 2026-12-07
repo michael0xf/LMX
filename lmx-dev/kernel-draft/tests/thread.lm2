@@ -19,7 +19,7 @@ ThreadCheck:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: lexical != 0 || fields = 0
                 return: 1
-            c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
+            Memory\flag_value\store(fields\success; 1)
             return: 19
     arena_lexical_result:
         @KernelArena: arena
@@ -46,7 +46,7 @@ ThreadCheck:
             return: result
         if: Ownership\arena\release(canonical) != 0
             return: 2
-        c.puts("kernel thread: PASS")
+        Platform\text\line("kernel thread: PASS")
         return: 0
     canonical:
         @KernelArena: canonical
@@ -82,9 +82,9 @@ ThreadCheck:
                 int: running bits & 1
                 int: success (bits >> 1) & 1
                 int: handoff (bits >> 2) & 1
-                c.__atomic_store_n(fields\handoff_ready; handoff; c.__ATOMIC_RELAXED)
-                c.__atomic_store_n(fields\success; success; c.__ATOMIC_RELAXED)
-                c.__atomic_store_n(fields\running; running; c.__ATOMIC_RELAXED)
+                Memory\flag_value\store(fields\handoff_ready; handoff)
+                Memory\flag_value\store(fields\success; success)
+                Memory\flag_value\store(fields\running; running)
                 if: Settle\item\ready(message) != (running = 0 && handoff != 0)
                     return: 11
                 bits += 1
@@ -101,23 +101,23 @@ ThreadCheck:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
             if: Turn\item_now_body_status\finish(child; 100U; 0) != 0
                 return: 21
-            if: c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED) != 100U
+            if: Memory\counter\load(fields\alive) != 100U
                 return: 22
-            if: Thread\item_now\poll_children(parent; 105U) != 0 || c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED) != 0U
+            if: Thread\item_now\poll_children(parent; 105U) != 0 || Memory\counter\load(fields\alive) != 0U
                 return: 23
             if: Turn\item_now_body_status\finish(child; 110U; 0) != 0 || Thread\item_now\poll_children(parent; 135U) != 0
                 return: 24
-            if: \fields\stopped != 135U || Thread\item_to_int\running(child) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: \fields\stopped != 135U || Thread\item_to_int\running(child) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 25
             if: Thread\item_now_deadline\request(child; 140U; 1000U) != 0 || Thread\item_now_deadline\request(child; 150U; 2000U) != 0
                 return: 26
             if: \fields\stopped != 135U || Thread\item_to_size_t\read(child) != 1000U
                 return: 27
-            if: Thread\item_now\close(child; 154U) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_now\close(child; 154U) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 28
             if: Thread\item_now\close(child; 155U) != 0 || Settle\item\ready(child) = 0
                 return: 29
-            if: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(fields\success) != 0
                 return: 30
             if: Thread\parent_child\remove(parent; child) != 0 || arena_item\close(child_arena; child) != 0 || arena_item\close(parent_arena; parent) != 0
                 return: 31
@@ -132,13 +132,13 @@ ThreadCheck:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
             if: Turn\item_now_body_status\finish(child; 0U; 0) != 0 || Turn\item_now_body_status\finish(child; 0U; 0) != 0 || Thread\item_now\poll_children(parent; 0U) != 0
                 return: 71
-            if: Thread\item_to_int\running(child) = 0 || \fields\stopped != 0U || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_to_int\running(child) = 0 || \fields\stopped != 0U || Memory\flag\load(fields\handoff_ready) != 0
                 return: 72
             if: Thread\item_now_deadline\request(child; 0U; 0U) != 0 || Thread\item_now\close(child; 0U) != 0 || Thread\item_now_deadline\request(child; 10U; 0U) != 0
                 return: 73
-            if: \fields\stopped != 1U || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: \fields\stopped != 1U || Memory\flag\load(fields\handoff_ready) != 0
                 return: 74
-            if: Thread\item_now\close(child; 20U) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_now\close(child; 20U) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 75
             if: Thread\item_now\close(child; 21U) != 0 || Settle\item\ready(child) = 0
                 return: 76
@@ -158,11 +158,11 @@ ThreadCheck:
             @ThreadFields: nested Thread\item_to_ref_ThreadFields\fields(grandchild)
             if: Turn\item_now_body_status\finish(child; 100U; 0) != 0 || Turn\item_now_body_status\finish(child; 119U; 0) != 0
                 return: 61
-            if: Thread\item_to_int\running(child) = 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_to_int\running(child) = 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 62
-            if: Turn\item_now_body_status\finish(child; 120U; 0) != 0 || Thread\item_to_int\running(child) != 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 1
+            if: Turn\item_now_body_status\finish(child; 120U; 0) != 0 || Thread\item_to_int\running(child) != 0 || Memory\flag\load(fields\success) != 0 || Memory\flag\load(fields\handoff_ready) != 1
                 return: 63
-            if: Thread\item_to_int\running(grandchild) != 0 || \nested\stopped != 120U || c.__atomic_load_n(nested\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Thread\item_to_int\running(grandchild) != 0 || \nested\stopped != 120U || Memory\flag\load(nested\handoff_ready) != 0
                 return: 64
             if: Thread\item_entry_now\turn(child; 0; 120U) != Thread\status\stopped || Thread\item_to_size_t\count(child) != 0U
                 return: 65
@@ -181,13 +181,13 @@ ThreadCheck:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: Thread\item_entry_now\turn(item; bindings\answer; 1U) != 0
                 return: 41
-            if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(fields\running) != 1 || Memory\flag\load(fields\success) != 0 || Memory\flag\load(fields\handoff_ready) != 0
                 return: 42
             if: \fields\turn != 1U || \fields\body_status != 0 || Thread\ref_lmx\current() != 0
                 return: 43
             if: Thread\item_entry_now\turn(item; bindings\success; 2U) != 0 || Settle\item\ready(item) = 0
                 return: 44
-            if: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 1 || Thread\item_to_int\running(item) != 0
+            if: Memory\flag\load(fields\success) != 1 || Thread\item_to_int\running(item) != 0
                 return: 45
             if: arena_item\close(arena; item) != 0
                 return: 46
@@ -204,7 +204,7 @@ ThreadCheck:
             if: Thread\item_entry_now\turn(item; 0; 3U) != Thread\status\invalid
                 return: 49
             @int: written (cast: (@int) Records\owner_index_to_ref\read(graph; 0U))
-            if: \written != 91 || \fields\body_status != 17 || Settle\item\ready(item) = 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
+            if: \written != 91 || \fields\body_status != 17 || Settle\item\ready(item) = 0 || Memory\flag\load(fields\success) != 0
                 return: 50
             if: arena_item\close(arena; item) != 0
                 return: 51
@@ -289,7 +289,7 @@ ThreadCheck:
             if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena; parent; child) != 0
                 return: 101
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
-            c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
+            Memory\flag_value\store(fields\success; 1)
             # the arena of a finished child cannot be released while a token is held in it: the pair refuses before the mail is closed
             # or the membership touched, because every check of the later steps comes before the first change (R7)
             @@: held RuntimeRecords\arena_value_to_ref_ref\make(child_arena; 0)

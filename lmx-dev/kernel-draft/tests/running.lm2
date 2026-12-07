@@ -20,8 +20,8 @@ RunningCheck:
             if: fields = 0 || result = 0
                 return: 1
             \result := 42
-            c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
-            c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
+            Memory\flag_value\store(fields\success; 1)
+            Memory\flag_value\store(fields\running; 0)
             return: 0
     arena_lexical_result:
         @KernelArena: arena
@@ -110,9 +110,9 @@ RunningCheck:
         if: RunningLane\schedule\join(schedule) != 0 || Thread\ref_lmx\current() != 0
             return: 12
         @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(thread)
-        if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 1
+        if: Memory\flag\load(fields\running) != 0 || Memory\flag\load(fields\success) != 1
             return: 13
-        if: c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 1
+        if: Memory\flag\load(fields\handoff_ready) != 1
             return: 14
         @lmx: watch ProcessDeadline\arena_deadline\arm(arena; Clock\size_t\now() + 50U)
         if: watch = 0 || ProcessDeadline\item\disarm(watch) != 0 || ProcessDeadline\item\disarm(watch) != 0
@@ -127,7 +127,7 @@ RunningCheck:
         int: nested_result nested_check()
         if: nested_result != 0
             return: nested_result
-        c.puts("kernel running lanes, TLS, clocks and deadline disarm: PASS")
+        Platform\text\line("kernel running lanes, TLS, clocks and deadline disarm: PASS")
         return: 0
     nested_check:
         @KernelArena: canonical Message\chunk_size\open(4096U)

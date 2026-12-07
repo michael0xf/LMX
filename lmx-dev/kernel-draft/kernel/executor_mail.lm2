@@ -16,25 +16,25 @@ ExecutorMail:
             if: item = 0
                 return: 0
             if: count != 0U
-                c.memcpy(item\storage; bytes; count)
+                Memory\destination_source_count\copy(item\storage; bytes; count)
             return: item
     arena:
         @KernelArena: arena
         return: @lmx
         create:
-            @char: buffer (cast: (@char) c.calloc(4096U; 1U))
+            @char: buffer (cast: (@char) Memory\count_size\allocate(4096U; 1U))
             if: buffer = 0
                 return: 0
             if: Platform\buffer_size\current(buffer; 4096U) = 0
-                c.free(buffer)
+                Memory\address\free(buffer)
                 return: 0
             @lmx: branch RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ExecutorEnvironmentFields) / sizeof(@))
             if: branch = 0
-                c.free(buffer)
+                Memory\address\free(buffer)
                 return: 0
             @ExecutorEnvironmentFields: fields (cast: (@ExecutorEnvironmentFields) branch\storage)
-            fields\workingDirectory := arena_parent_bytes_count\create(arena; branch; buffer; c.strlen(buffer))
-            c.free(buffer)
+            fields\workingDirectory := arena_parent_bytes_count\create(arena; branch; buffer; Memory\text\measure(buffer))
+            Memory\address\free(buffer)
             if: fields\workingDirectory = 0
                 return: 0
             return: branch
@@ -77,7 +77,7 @@ ExecutorMail:
             int: index 0
             while: index < argc
                 @char: bytes argv[index]
-                @lmx: argument arena_parent_bytes_count\create(arena; arguments; bytes; c.strlen(bytes))
+                @lmx: argument arena_parent_bytes_count\create(arena; arguments; bytes; Memory\text\measure(bytes))
                 if: argument = 0
                     return: 0
                 slots[index] := argument
@@ -214,24 +214,24 @@ ExecutorMail:
             return: payload
     payload_out_err:
         @lmx: payload
-        @c.FILE: out
-        @c.FILE: err
+        @: out
+        @: err
         return: int
         write:
             @ExecutorExitFields: fields (cast: (@ExecutorExitFields) payload\storage)
             @lmx: normal fields\standard_output
             @lmx: errors fields\standard_error
             if: out != 0 && normal\length != 0U
-                if: c.fwrite(normal\storage; 1U; normal\length; out) != normal\length
+                if: Platform\stream_bytes_count\write(out; normal\storage; normal\length) != normal\length
                     return: 1
             if: err != 0 && errors\length != 0U
-                if: c.fwrite(errors\storage; 1U; errors\length; err) != errors\length
+                if: Platform\stream_bytes_count\write(err; errors\storage; errors\length) != errors\length
                     return: 1
             return: 0
     item_out_err_code:
         @lmx: item
-        @c.FILE: out
-        @c.FILE: err
+        @: out
+        @: err
         @int: code
         return: int
         take:
@@ -263,15 +263,15 @@ ExecutorMail:
             @MessageFields: r0 Message\item_to_ref_MessageFields\fields(thread)
             if: r0 = 0
                 return: 1
-            if: c.__atomic_load_n(r0\success; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(r0\success) != 0
                 \code := 0
             else:
                 \code := 1
                 if: err != 0
-                    if: c.__atomic_load_n(r0\running; c.__ATOMIC_RELAXED) = 0
-                        if: c.fputs("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n"; err) < 0
+                    if: Memory\flag\load(r0\running) = 0
+                        if: Platform\stream_text\write(err; "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") < 0
                             return: 1
                     else:
-                        if: c.fputs("lmx: R0 closed without an exit Message and with success = 0: its turn ended without setting success\n"; err) < 0
+                        if: Platform\stream_text\write(err; "lmx: R0 closed without an exit Message and with success = 0: its turn ended without setting success\n") < 0
                             return: 1
             return: 0

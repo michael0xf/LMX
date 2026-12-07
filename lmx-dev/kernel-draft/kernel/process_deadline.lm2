@@ -10,7 +10,7 @@ ProcessDeadline:
             if: deadline = 0U
                 return: 0
             size_t: wait Clock\deadline_now_to_size_t\milliseconds(deadline; Clock\size_t\now())
-            size_t: maximum (cast: (size_t) c.UINT_MAX) - 1U
+            size_t: maximum (cast: (size_t) Platform\uint\maximum()) - 1U
             if: wait > maximum
                 wait := maximum
             @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena; 0; sizeof(ProcessDeadlineFields) / sizeof(@))
@@ -30,7 +30,7 @@ ProcessDeadline:
             @Entry: entry @payload\watch
             @c.LmxCallback: callback sys\c\callback(entry; item)
             if: callback = 0
-                c.free(handle)
+                Memory\address\free(handle)
                 return: 0
             \fields\thread := handle
             \fields\callback := callback
@@ -38,7 +38,7 @@ ProcessDeadline:
                 \fields\thread := 0
                 \fields\callback := 0
                 c.lmx_callback_release(callback)
-                c.free(handle)
+                Memory\address\free(handle)
                 return: 0
             \fields\armed := 1
             return: item
@@ -55,11 +55,11 @@ ProcessDeadline:
                 return: 0
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
-            c.__atomic_store_n(fields\signaled; 1; c.__ATOMIC_RELEASE)
+            Memory\flag_value\release(fields\signaled; 1)
             if: Platform\carrier\join(handle) != 0
                 return: 1
             c.lmx_callback_release(callback)
-            c.free(handle)
+            Memory\address\free(handle)
             \fields\thread := 0
             \fields\callback := 0
             \fields\wait_ms := 0U
@@ -68,9 +68,7 @@ ProcessDeadline:
     int:
         return: int
         expire:
-            c.fputs("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n"; c.stderr)
-            c.fflush(c.NULL)
-            c.abort()
+            Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
             return: 1
     payload:
         @: payload
@@ -81,7 +79,7 @@ ProcessDeadline:
                 return: 1
             @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             size_t: limit Clock\size_t\now() + \fields\wait_ms
-            while: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) = 0
+            while: Memory\flag\acquire(fields\signaled) = 0
                 size_t: remaining 0U
                 if: \fields\wait_ms != 0U
                     remaining := Clock\deadline_now_to_size_t\milliseconds(limit; Clock\size_t\now())
@@ -91,6 +89,6 @@ ProcessDeadline:
                     remaining := 10U
                 if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
                     break
-            if: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) != 0
+            if: Memory\flag\acquire(fields\signaled) != 0
                 return: 0
             return: int\expire()

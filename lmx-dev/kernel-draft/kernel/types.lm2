@@ -115,7 +115,7 @@ Types:
             root\parent := 0
             root\length := sizeof(KernelRootFields) / sizeof(@)
             root\storage := root_storage
-            c.memset(root_storage; 0; sizeof(KernelRootFields))
+            Memory\destination_value_count\fill(root_storage; 0; sizeof(KernelRootFields))
             @KernelRootFields: roots (cast: (@KernelRootFields) root_storage)
             roots\meta := meta
             meta\parent := root
@@ -264,7 +264,7 @@ Types:
             root\parent := 0
             root\length := sizeof(KernelRootFields) / sizeof(@)
             root\storage := storage
-            c.memcpy(storage; canonical\root\storage; sizeof(KernelRootFields))
+            Memory\destination_source_count\copy(storage; canonical\root\storage; sizeof(KernelRootFields))
             @KernelRootFields: into (cast: (@KernelRootFields) storage)
             @: empty 0
             into\slot_names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena; from\pointer; sizeof(@); offsetof(KernelPointerAlignment; value); @empty))
@@ -405,7 +405,7 @@ Types:
                 if: at != bt
                     return: 0
                 size_t: count item\bytes(at)
-                if: count != 0U && c.memcmp(a[i]; b[i]; count) != 0
+                if: count != 0U && Memory\left_right_count\compare(a[i]; b[i]; count) != 0
                     return: 0
                 i += 1U
             return: 1

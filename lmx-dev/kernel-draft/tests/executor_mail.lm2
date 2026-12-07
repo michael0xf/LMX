@@ -29,7 +29,7 @@ ExecutorMailCheck:
                 return: 4
             @lmx: program (cast: (@lmx) Records\owner_index_to_ref\read(arguments; 0U))
             @lmx: option (cast: (@lmx) Records\owner_index_to_ref\read(arguments; 1U))
-            if: program\length != 3U || c.memcmp(program\storage; "lmx"; 3U) != 0 || option\length != 15U || c.memcmp(option\storage; "arg with spaces"; 15U) != 0
+            if: program\length != 3U || Memory\left_right_count\compare(program\storage; "lmx"; 3U) != 0 || option\length != 15U || Memory\left_right_count\compare(option\storage; "arg with spaces"; 15U) != 0
                 return: 5
             @lmx: environment settings\environment
             @ExecutorEnvironmentFields: host (cast: (@ExecutorEnvironmentFields) environment\storage)
@@ -70,15 +70,15 @@ ExecutorMailCheck:
         @lmx: service (cast: (@lmx) \fields\service)
         if: service = 0 || Service\service_address_to_ref_lmx\find(service; thread) != thread || \r0\service != service
             return: 28
-        @@char: lost_argv (cast: (@@char) c.calloc(1U; sizeof(@)))
+        @@char: lost_argv (cast: (@@char) Memory\count_size\allocate(1U; sizeof(@)))
         if: lost_argv = 0
             return: 29
         lost_argv[0] := "lmx"
         if: Service\service_target\unregister(service; thread) != Service\status\ok
-            c.free(lost_argv)
+            Memory\address\free(lost_argv)
             return: 30
         int: lost ExecutorMail\item_argc_argv\post(launch; 1; lost_argv)
-        c.free(lost_argv)
+        Memory\address\free(lost_argv)
         if: lost = 0 || ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 0U || Service\arena_service_target_target_arena\register(arena; service; thread; arena) != Service\status\ok
             return: 31
         # an envelope and its settings take a payload of their own arena: the message is published and freed with it
@@ -88,13 +88,13 @@ ExecutorMailCheck:
         @Calls\Body: action @arena_lexical_result\run
         if: Calls\arena_graph_body\put(arena; graph; action) != 0
             return: 3
-        @@char: argv (cast: (@@char) c.calloc(2U; sizeof(@)))
+        @@char: argv (cast: (@@char) Memory\count_size\allocate(2U; sizeof(@)))
         if: argv = 0
             return: 4
         argv[0] := "lmx"
         argv[1] := "arg with spaces"
         int: posted ExecutorMail\item_argc_argv\post(launch; 2; argv)
-        c.free(argv)
+        Memory\address\free(argv)
         if: posted != 0 || ThreadMail\item_queue_to_size_t\count(thread; Post\lane\inbox) != 1U || \r0\graph != graph || graph\length != 0U
             return: 5
         @lmx: raw_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch; 71; "wrong"; 5U; 0; 0U)
@@ -130,53 +130,53 @@ ExecutorMailCheck:
             return: 11
         @lmx: answer (cast: (@lmx) Records\owner_index_to_ref\read(letters; 3U))
         @MessageFields: flags Message\item_to_ref_MessageFields\fields(answer)
-        if: flags = 0 || c.__atomic_load_n(flags\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(r0\success; c.__ATOMIC_RELAXED) != 0
+        if: flags = 0 || Memory\flag\load(flags\success) != 0 || Memory\flag\load(r0\success) != 0
             return: 12
-        @c.FILE: out c.fopen("executor-mail-stdout.bin"; "w+b")
-        @c.FILE: err c.fopen("executor-mail-stderr.bin"; "w+b")
+        @: out Platform\path_mode\open("executor-mail-stdout.bin"; "w+b")
+        @: err Platform\path_mode\open("executor-mail-stderr.bin"; "w+b")
         if: out = 0 || err = 0
             return: 13
         int: code -1
         if: ExecutorMail\item_out_err_code\take(launch; out; err; @code) != 0 || code != 37
             return: 14
-        if: c.__atomic_load_n(flags\success; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(flags\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(flags\handoff_ready; c.__ATOMIC_RELAXED) != 0
+        if: Memory\flag\load(flags\success) != 1 || Memory\flag\load(flags\running) != 1 || Memory\flag\load(flags\handoff_ready) != 0
             return: 15
         if: ThreadMail\item_queue_to_size_t\count(parent; Post\lane\inbox) != 0U
             return: 16
-        @char: buffer (cast: (@char) c.calloc(32U; 1U))
+        @char: buffer (cast: (@char) Memory\count_size\allocate(32U; 1U))
         if: buffer = 0
             return: 17
-        c.rewind(out)
-        if: c.fread(buffer; 1U; 32U; out) != 3U || c.memcmp(buffer; "A\0B"; 3U) != 0
+        Platform\stream\rewind(out)
+        if: Platform\stream_bytes_count\read(out; buffer; 32U) != 3U || Memory\left_right_count\compare(buffer; "A\0B"; 3U) != 0
             return: 18
-        c.rewind(err)
-        if: c.fread(buffer; 1U; 32U; err) != 12U || c.memcmp(buffer; "failure text"; 12U) != 0
+        Platform\stream\rewind(err)
+        if: Platform\stream_bytes_count\read(err; buffer; 32U) != 12U || Memory\left_right_count\compare(buffer; "failure text"; 12U) != 0
             return: 19
-        c.free(buffer)
-        c.fclose(out)
-        c.fclose(err)
-        c.__atomic_store_n(r0\success; 1; c.__ATOMIC_RELAXED)
+        Memory\address\free(buffer)
+        Platform\stream\close(out)
+        Platform\stream\close(err)
+        Memory\flag_value\store(r0\success; 1)
         if: ExecutorMail\item_out_err_code\take(launch; 0; 0; @code) != 0 || code != 0
             return: 20
-        c.__atomic_store_n(r0\success; 0; c.__ATOMIC_RELAXED)
+        Memory\flag_value\store(r0\success; 0)
         if: ExecutorMail\item_out_err_code\take(launch; 0; 0; @code) != 0 || code != 1
             return: 21
         # the verdict text of a stopped R0 is the former one (lmx_root.lm2 host_take, "R0 was stopped")
-        @c.FILE: verdict c.fopen("executor-mail-verdict.bin"; "w+b")
+        @: verdict Platform\path_mode\open("executor-mail-verdict.bin"; "w+b")
         if: verdict = 0
             return: 24
-        c.__atomic_store_n(r0\running; 0; c.__ATOMIC_RELAXED)
+        Memory\flag_value\store(r0\running; 0)
         if: ExecutorMail\item_out_err_code\take(launch; 0; verdict; @code) != 0 || code != 1
             return: 25
-        c.rewind(verdict)
-        @char: verdict_text (cast: (@char) c.calloc(256U; 1U))
+        Platform\stream\rewind(verdict)
+        @char: verdict_text (cast: (@char) Memory\count_size\allocate(256U; 1U))
         if: verdict_text = 0
             return: 26
-        if: c.fread(verdict_text; 1U; 256U; verdict) != c.strlen("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") || c.memcmp(verdict_text; "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n"; c.strlen("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n")) != 0
+        if: Platform\stream_bytes_count\read(verdict; verdict_text; 256U) != Memory\text\measure("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") || Memory\left_right_count\compare(verdict_text; "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n"; Memory\text\measure("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n")) != 0
             return: 27
-        c.free(verdict_text)
-        c.fclose(verdict)
+        Memory\address\free(verdict_text)
+        Platform\stream\close(verdict)
         if: Collection\arena_thread\collect(parent_arena; parent) != 0 || Executor\item_to_int\close(launch) != 0
             return: 22
-        c.puts("kernel executor mail: settings, typed exit, output bytes and receipt PASS")
+        Platform\text\line("kernel executor mail: settings, typed exit, output bytes and receipt PASS")
         return: 0

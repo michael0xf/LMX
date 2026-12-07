@@ -4,7 +4,7 @@ ExecutorCheck:
     R0:
         @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U; 1000U; 10000U)
         if: launch = 0
-            c.exit(201)
+            Platform\code\exit(201)
         @ExecutorFields: fields Executor\item_to_ref_ExecutorFields\fields(launch)
         @KernelArena: arena (cast: (@KernelArena) \fields\arena)
         @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
@@ -19,99 +19,99 @@ ExecutorCheck:
         @lmx: graph (cast: (@lmx) \thread\graph)
         @lmx: upper_graph (cast: (@lmx) \stub\graph)
         if: item = parent || arena = parent_arena || arena = canonical || parent_arena = canonical
-            c.exit(202)
+            Platform\code\exit(202)
         if: graph\parent != 0 || upper_graph\parent != 0 || graph\length != 0U || upper_graph\length != 0U
-            c.exit(203)
+            Platform\code\exit(203)
         if: Thread\item_to_ref_lmx\parent(item) != parent || Thread\item_to_ref_lmx\parent(parent) != 0 || Thread\parent_child\contains(parent; item) = 0
-            c.exit(204)
+            Platform\code\exit(204)
         if: \thread\mail = \stub\mail || \thread\manager = \stub\manager || \thread\slot = \stub\slot || \thread\children = \stub\children
-            c.exit(205)
+            Platform\code\exit(205)
         @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
         if: \roots\owner != item || \roots\thread != item || \roots\opened != 1
-            c.exit(206)
+            Platform\code\exit(206)
         # the stub is registered nowhere; R0 is registered in its own service, as the former open registered it
         @lmx: service (cast: (@lmx) \fields\service)
         if: service = 0 || Service\service_address_to_ref_lmx\find(service; item) != item || \thread\service != service || \stub\service != 0 || Service\service_to_size_t\count(service) != 1U
-            c.exit(240)
+            Platform\code\exit(240)
         @@: result RuntimeRecords\arena_value_to_ref_ref\make(arena; 0)
         @lmx: token ExecutionRoots\arena_value\retain(arena; (cast: (@byte) result))
         if: result = 0 || token = 0 || Thread\item_to_int\enter(item) != 0
-            c.exit(207)
+            Platform\code\exit(207)
         @KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 8192U)
         @lmx: child Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item; arena; child_arena; result; graph; 0; 1000U)
         if: child = 0 || Thread\item_to_size_t\count(item) != 0U || \result != 0
-            c.exit(208)
+            Platform\code\exit(208)
         if: Thread\item_to_int\leave(item) != 0 || Turn\item_now_body_status\finish(item; base + 10U; 0) != 0
-            c.exit(209)
+            Platform\code\exit(209)
         if: Thread\item_to_size_t\count(item) != 1U || \result != child || Thread\item_to_ref_lmx\parent(child) != item
-            c.exit(210)
+            Platform\code\exit(210)
         @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
         @lmx: child_graph (cast: (@lmx) \child_fields\graph)
         if: child_graph = graph || child_graph\parent != 0 || graph\length != 0U || child_graph\length != 0U
-            c.exit(211)
+            Platform\code\exit(211)
         # a published child is registered where its parent is registered: in R0's service, with no registry argument at reserve
         if: Service\service_address_to_ref_lmx\find(service; child) != child || \child_fields\service != service || Service\service_to_size_t\count(service) != 2U
-            c.exit(241)
+            Platform\code\exit(241)
         if: Thread\item_to_int\enter(child) != 0
-            c.exit(212)
-        c.__atomic_store_n(child_fields\success; 1; c.__ATOMIC_RELAXED)
+            Platform\code\exit(212)
+        Memory\flag_value\store(child_fields\success; 1)
         if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child; base + 11U; 0) != 0
-            c.exit(213)
+            Platform\code\exit(213)
         if: Settle\item_arena_now\children(item; arena; base + 12U) != 0 || Thread\item_to_size_t\count(item) != 0U || \result != 0
-            c.exit(214)
+            Platform\code\exit(214)
         if: Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service; item) != item
-            c.exit(242)
+            Platform\code\exit(242)
         if: Thread\item_to_int\enter(item) != 0
-            c.exit(215)
+            Platform\code\exit(215)
         child_arena := Message\canonical_chunk_size\open(canonical; 8192U)
         child := Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(item; arena; child_arena; result; graph; 0; 1000U)
         if: child = 0 || Thread\item_to_int\leave(item) != 0 || Turn\item_now_body_status\finish(item; base + 20U; 0) != 0
-            c.exit(216)
+            Platform\code\exit(216)
         child_fields := Thread\item_to_ref_ThreadFields\fields(child)
         if: Thread\item_to_int\enter(child) != 0
-            c.exit(217)
-        c.__atomic_store_n(child_fields\running; 0; c.__ATOMIC_RELAXED)
+            Platform\code\exit(217)
+        Memory\flag_value\store(child_fields\running; 0)
         if: Thread\item_to_int\leave(child) != 0 || Turn\item_now_body_status\finish(child; base + 21U; 17) != 0
-            c.exit(218)
+            Platform\code\exit(218)
         if: Settle\item_arena_now\children(item; arena; base + 22U) != 0 || Thread\item_to_size_t\count(item) != 0U || \result != child
-            c.exit(219)
+            Platform\code\exit(219)
         if: Service\service_to_size_t\count(service) != 1U || Service\service_address_to_ref_lmx\find(service; item) != item
-            c.exit(243)
+            Platform\code\exit(243)
         if: Arena\arena_address\owns_value(arena; (cast: (@byte) child)) = 0 || Thread\item_to_ref_KernelArena\arena(child) != 0
-            c.exit(220)
+            Platform\code\exit(220)
         if: ExecutionRoots\arena_token\release(arena; token) != 0
-            c.exit(221)
+            Platform\code\exit(221)
         int: stepped Executor\item_entry_ticks_now\step(launch; ThreadCheck\bindings\success; 1U; base + 30U)
         if: stepped != 0
-            c.exit(230 + stepped)
-        if: c.__atomic_load_n(thread\success; c.__ATOMIC_RELAXED) != 1
-            c.exit(222)
+            Platform\code\exit(230 + stepped)
+        if: Memory\flag\load(thread\success) != 1
+            Platform\code\exit(222)
         # the keep-alive wait of R0 starts at open: a step at open + turn_limit reports overdue as done, not as a refusal
         if: Executor\item_entry_ticks_now\step(launch; ThreadCheck\bindings\success; 1U; base + 1000U) != Executor\status\done
-            c.exit(224)
+            Platform\code\exit(224)
         # the former manager init unbinds its owner (lmx_manager.lm2:11); the owner is bound again by bind
         @lmx: scheduler Thread\item_to_ref_lmx\manager(item)
         @ManagerFields: scheduler_fields Manager\item_to_ref_ManagerFields\fields(scheduler)
         if: Manager\item_to_int\init(scheduler) != Manager\status\ok || \scheduler_fields\owner != 0
-            c.exit(225)
+            Platform\code\exit(225)
         # a close whose checks fail changes nothing: R0 that is not registered in its service is refused before R0 is stopped,
         # its mailbox closed or anything unregistered (the close checks all its steps first, R7)
         int: running_before Thread\item_to_int\running(item)
         if: Service\service_target\unregister(service; item) != Service\status\ok
-            c.exit(246)
+            Platform\code\exit(246)
         if: Executor\item_to_int\close(launch) = 0 || \fields\state != Executor\state\opened || \thread\mail = 0 || \stub\mail = 0 || Thread\parent_child\contains(parent; item) = 0 || \fields\root_token = 0 || Thread\item_to_int\running(item) != running_before
-            c.exit(247)
+            Platform\code\exit(247)
         if: Service\arena_service_target_target_arena\register(arena; service; item; arena) != Service\status\ok
-            c.exit(248)
+            Platform\code\exit(248)
         # the same for the final releases: a token held in the parent arena refuses the close before anything changes
         @@: held RuntimeRecords\arena_value_to_ref_ref\make(parent_arena; 0)
         @lmx: held_token ExecutionRoots\arena_value\retain(parent_arena; (cast: (@byte) held))
         if: held = 0 || held_token = 0
-            c.exit(244)
+            Platform\code\exit(244)
         if: Executor\item_to_int\close(launch) = 0 || \fields\state != Executor\state\opened || \thread\mail = 0 || \stub\mail = 0 || Service\service_address_to_ref_lmx\find(service; item) != item || Thread\parent_child\contains(parent; item) = 0 || \fields\root_token = 0 || Thread\item_to_int\running(item) != running_before
-            c.exit(245)
+            Platform\code\exit(245)
         if: ExecutionRoots\arena_token\release(parent_arena; held_token) != 0
-            c.exit(249)
+            Platform\code\exit(249)
         if: Executor\item_to_int\close(launch) != 0
-            c.exit(223)
-        c.puts("kernel executor: PASS")
+            Platform\code\exit(223)
+        Platform\text\line("kernel executor: PASS")

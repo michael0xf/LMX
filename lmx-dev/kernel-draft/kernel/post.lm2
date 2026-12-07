@@ -176,15 +176,15 @@ Post:
             size_t: self Platform\size_t\id()
             if: self = 0U
                 return: status\invalid
-            if: c.__atomic_load_n(fields\monitor_owner; c.__ATOMIC_RELAXED) = self
+            if: Memory\counter\load(fields\monitor_owner) = self
                 \fields\monitor_depth := \fields\monitor_depth + 1U
                 return: status\ok
             int: acquired 0
             while: acquired = 0
-                if: c.__atomic_load_n(fields\monitor_held; c.__ATOMIC_RELAXED) = 0
-                    if: c.__atomic_exchange_n(fields\monitor_held; 1; c.__ATOMIC_ACQUIRE) = 0
+                if: Memory\flag\load(fields\monitor_held) = 0
+                    if: Memory\flag_value_to_int\exchange(fields\monitor_held; 1) = 0
                         acquired := 1
-            c.__atomic_store_n(fields\monitor_owner; self; c.__ATOMIC_RELAXED)
+            Memory\counter_value\store(fields\monitor_owner; self)
             \fields\monitor_depth := 1U
             return: status\ok
         leave:
@@ -192,13 +192,13 @@ Post:
             if: fields = 0
                 return: status\invalid
             size_t: self Platform\size_t\id()
-            if: c.__atomic_load_n(fields\monitor_owner; c.__ATOMIC_RELAXED) != self || \fields\monitor_depth = 0U
+            if: Memory\counter\load(fields\monitor_owner) != self || \fields\monitor_depth = 0U
                 return: status\invalid
             \fields\monitor_depth := \fields\monitor_depth - 1U
             if: \fields\monitor_depth != 0U
                 return: status\ok
-            c.__atomic_store_n(fields\monitor_owner; 0U; c.__ATOMIC_RELAXED)
-            c.__atomic_store_n(fields\monitor_held; 0; c.__ATOMIC_RELEASE)
+            Memory\counter_value\store(fields\monitor_owner; 0U)
+            Memory\flag_value\release(fields\monitor_held; 0)
             return: status\ok
         grow:
             @PostFields: fields box_to_ref_PostFields\fields(box)
@@ -414,7 +414,7 @@ Post:
         received:
             if: arena != 0 && target != 0 && Message\item_to_int\is_message(target) != 0 && Message\item_to_int\is_thread(target) = 0
                 @MessageFields: message Message\item_to_ref_MessageFields\fields(target)
-                c.__atomic_store_n(message\success; 1; c.__ATOMIC_RELAXED)
+                Memory\flag_value\store(message\success; 1)
     box_to_ref_lmx:
         @lmx: box
         return: @lmx

@@ -8,7 +8,7 @@ Arena:
         create:
             if: chunk_size = 0U
                 return: 0
-            @KernelArena: arena c.calloc(1U; sizeof(KernelArena))
+            @KernelArena: arena Memory\count_size\allocate(1U; sizeof(KernelArena))
             if: arena = 0
                 return: 0
             arena\first := 0
@@ -46,12 +46,12 @@ Arena:
             size_t: capacity arena\chunk_size
             if: capacity < count + extra
                 capacity := count + extra
-            @KernelChunk: chunk c.calloc(1U; sizeof(KernelChunk))
+            @KernelChunk: chunk Memory\count_size\allocate(1U; sizeof(KernelChunk))
             if: chunk = 0
                 return: 0
-            @byte: bytes c.malloc(capacity)
+            @byte: bytes Memory\bytes\allocate(capacity)
             if: bytes = 0
-                c.free(chunk)
+                Memory\address\free(chunk)
                 return: 0
             chunk\next := 0
             chunk\capacity := capacity
@@ -59,20 +59,20 @@ Arena:
             chunk\bytes := bytes
             @byte: result Arena\arena_count_alignment\chunk\take(chunk)
             if: result = 0
-                c.free(bytes)
-                c.free(chunk)
+                Memory\address\free(bytes)
+                Memory\address\free(chunk)
                 return: 0
             if: arena\run != 0
                 if: tail = 0
-                    c.__atomic_store_n(@arena\eternal_first; chunk; c.__ATOMIC_RELEASE)
+                    Memory\cell_value\release(@arena\eternal_first; chunk)
                 else:
-                    c.__atomic_store_n(@tail\next; chunk; c.__ATOMIC_RELEASE)
+                    Memory\cell_value\release(@tail\next; chunk)
                 arena\eternal_last := chunk
                 return: result
             if: tail = 0
-                c.__atomic_store_n(@arena\first; chunk; c.__ATOMIC_RELEASE)
+                Memory\cell_value\release(@arena\first; chunk)
             else:
-                c.__atomic_store_n(@tail\next; chunk; c.__ATOMIC_RELEASE)
+                Memory\cell_value\release(@tail\next; chunk)
             arena\last := chunk
             return: result
         ---
@@ -96,8 +96,8 @@ Arena:
         release:
             if: arena = 0
                 return
-            @KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
-            @KernelChunk: sealed c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE)
+            @KernelChunk: chunk Memory\cell\acquire(@arena\first)
+            @KernelChunk: sealed Memory\cell\acquire(@arena\eternal_first)
             arena\first := 0
             arena\last := 0
             arena\eternal_first := 0
@@ -107,15 +107,15 @@ Arena:
             arena\ready := 0
             while: chunk != 0
                 @KernelChunk: next_chunk chunk\next
-                c.free(chunk\bytes)
-                c.free(chunk)
+                Memory\address\free(chunk\bytes)
+                Memory\address\free(chunk)
                 chunk := next_chunk
             while: sealed != 0
                 @KernelChunk: next_sealed sealed\next
-                c.free(sealed\bytes)
-                c.free(sealed)
+                Memory\address\free(sealed\bytes)
+                Memory\address\free(sealed)
                 sealed := next_sealed
-            c.free(arena)
+            Memory\address\free(arena)
     ---
     arena_address_count:
         @KernelArena: arena
@@ -125,9 +125,9 @@ Arena:
         owns:
             if: arena = 0 || address = 0
                 return: 0
-            if: head_address_count\holds(c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE); address; count) != 0
+            if: head_address_count\holds(Memory\cell\acquire(@arena\first); address; count) != 0
                 return: 1
-            return: head_address_count\holds(c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE); address; count)
+            return: head_address_count\holds(Memory\cell\acquire(@arena\eternal_first); address; count)
     head_address_count:
         @KernelChunk: head
         @byte: address
@@ -142,7 +142,7 @@ Arena:
                     size_t: offset (cast: (size_t) (candidate - beginning))
                     if: offset <= chunk\capacity && count <= chunk\capacity - offset
                         return: 1
-                chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
+                chunk := Memory\cell\acquire(@chunk\next)
             return: 0
     arena_address:
         @KernelArena: arena

@@ -193,7 +193,7 @@ Child:
             @MessageFields: fields Message\item_to_ref_MessageFields\fields(message)
             if: parent_arena = 0 || child_arena = 0 || fields = 0
                 return: status\invalid
-            if: c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) = 0
+            if: Memory\flag\load(fields\handoff_ready) = 0
                 return: status\invalid
             if: Ownership\destination_source_to_int\preflight(parent_arena; child_arena) != 0
                 return: status\invalid

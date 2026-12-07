@@ -101,14 +101,14 @@ Collection:
             if: arena = 0 || address = 0
                 return: 0
             uintptr_t: at (cast: (uintptr_t) address)
-            @KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
+            @KernelChunk: chunk Memory\cell\acquire(@arena\first)
             while: chunk != 0
                 uintptr_t: first (cast: (uintptr_t) chunk\bytes)
                 if: at >= first
                     uintptr_t: distance at - first
                     if: distance <= chunk\used && count <= chunk\used - (cast: (size_t) distance)
                         return: chunk
-                chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
+                chunk := Memory\cell\acquire(@chunk\next)
             return: 0
     state_address_count:
         @lmx: state
@@ -187,7 +187,7 @@ Collection:
             if: arena_address_count\find(arena; prefix; sizeof(@)) = 0
                 return: 1
             @lmx: type 0
-            c.memcpy(@type; prefix; sizeof(@))
+            Memory\destination_source_count\copy(@type; prefix; sizeof(@))
             if: arena_item\known(arena; type) = 0
                 return: 1
             size_t: alignment Types\item\alignment(type)
@@ -390,18 +390,18 @@ Collection:
                 @KernelChunk: next chunk\next
                 if: values_value\contains(chunks; chunk) != 0
                     if: previous = 0
-                        c.__atomic_store_n(@arena\first; chunk; c.__ATOMIC_RELEASE)
+                        Memory\cell_value\release(@arena\first; chunk)
                     else:
-                        c.__atomic_store_n(@previous\next; chunk; c.__ATOMIC_RELEASE)
+                        Memory\cell_value\release(@previous\next; chunk)
                     previous := chunk
                 else:
-                    c.free(chunk\bytes)
-                    c.free(chunk)
+                    Memory\address\free(chunk\bytes)
+                    Memory\address\free(chunk)
                 chunk := next
             if: previous = 0
-                c.__atomic_store_n(@arena\first; 0; c.__ATOMIC_RELEASE)
+                Memory\cell_value\release(@arena\first; 0)
             else:
-                c.__atomic_store_n(@previous\next; 0; c.__ATOMIC_RELEASE)
+                Memory\cell_value\release(@previous\next; 0)
             arena\last := previous
             return: 0
     state_head_to_int:

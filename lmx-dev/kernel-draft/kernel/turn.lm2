@@ -6,7 +6,7 @@ Turn:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: -1
-            if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 && c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) = 0
+            if: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\success) = 0
                 return: 0
             return: 1
     item_now_body_status:
@@ -42,21 +42,21 @@ Turn:
                 if: Child\parent_arena\commit(item; arena) != 0
                     return: 1
             if: \fields\parent != 0
-                size_t: mark c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED)
+                size_t: mark Memory\counter\load(fields\alive)
                 if: mark = 0U
                     size_t: stamp (cast: (size_t) now)
                     if: stamp = 0U
                         stamp := 1U
-                    c.__atomic_store_n(fields\alive; stamp; c.__ATOMIC_RELAXED)
+                    Memory\counter_value\store(fields\alive; stamp)
                 else:
                     @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@lmx) \fields\slot))
                     if: slot != 0 && \slot\limit != 0U
                         if: Clock\stamp_now\read((cast: (ulong) mark); now) >= \slot\limit
-                            c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
-                            c.__atomic_store_n(fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
+                            Memory\flag_value\store(fields\running; 0)
+                            Memory\flag_value\store(fields\handoff_ready; 1)
             if: Thread\item_now\poll_children(item; now) != 0
                 return: 1
-            if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0
+            if: Memory\flag\load(fields\running) = 0
                 if: Thread\item_now_deadline\children(item; now; 0U) != 0
                     return: 1
             if: arena = 0

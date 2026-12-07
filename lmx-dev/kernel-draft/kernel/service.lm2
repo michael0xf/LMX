@@ -66,7 +66,7 @@ Service:
             if: Arrays\arena_item_count\resize(arena; entries; capacity) != 0
                 return: status\full
             @@: slots (cast: (@@) entries\storage)
-            c.memset(@slots[old_capacity]; 0; (capacity - old_capacity) * sizeof(@))
+            Memory\destination_value_count\fill(@slots[old_capacity]; 0; (capacity - old_capacity) * sizeof(@))
             return: status\ok
     service_to_int:
         @lmx: service
@@ -200,7 +200,7 @@ Service:
                 return: status\full
             @@: slots (cast: (@@) entries\storage)
             if: at < \fields\count
-                c.memmove(@slots[at + 1U]; @slots[at]; (\fields\count - at) * sizeof(@))
+                Memory\destination_source_count\move(@slots[at + 1U]; @slots[at]; (\fields\count - at) * sizeof(@))
             slots[at] := row
             \fields\count := \fields\count + 1U
             \thread\service := service
@@ -234,7 +234,7 @@ Service:
             @lmx: entries (cast: (@lmx) \fields\entries)
             @@: slots (cast: (@@) entries\storage)
             if: at + 1U < \fields\count
-                c.memmove(@slots[at]; @slots[at + 1U]; (\fields\count - at - 1U) * sizeof(@))
+                Memory\destination_source_count\move(@slots[at]; @slots[at + 1U]; (\fields\count - at - 1U) * sizeof(@))
             \fields\count := \fields\count - 1U
             slots[\fields\count] := 0
             \thread\service := 0

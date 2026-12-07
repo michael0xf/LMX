@@ -163,7 +163,7 @@ Orphan:
                     if: Message\item_to_ref_MessageFields\fields(child) = 0 || \thread\orphan_limit = 0U
                         return: status\invalid
                     if: Settle\item\ready(child) != 0
-                        if: c.__atomic_load_n(thread\success; c.__ATOMIC_RELAXED) != 0 || now - \thread\orphan_started >= \thread\orphan_limit
+                        if: Memory\flag\load(thread\success) != 0 || now - \thread\orphan_started >= \thread\orphan_limit
                             if: ledger_child\reclaim(ledger; child) != 0
                                 return: status\invalid
                             reclaimed := 1

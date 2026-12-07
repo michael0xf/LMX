@@ -133,7 +133,7 @@ PhysicalCheck:
             @lmx: fake Graph\arena_parent_count\create(arena; arena\root; sizeof(KernelTypeFields) / sizeof(@))
             if: fake = 0
                 return: 53
-            c.memcpy(fake\storage; int_type\storage; sizeof(KernelTypeFields))
+            Memory\destination_source_count\copy(fake\storage; int_type\storage; sizeof(KernelTypeFields))
             chunk := arena\last
             before := chunk\used
             if: Records\arena_item\valid(arena; fake) != 0 || Records\arena_description_source\write(arena; fake; @expected_int) != 0 || Records\arena_description_bytes_alignment_source\write(arena; fake; sizeof(int); offsetof(KernelIntAlignment; value); @expected_int) != 0
@@ -146,7 +146,7 @@ PhysicalCheck:
                 return: 57
             @byte: ending_value chunk\bytes + chunk\capacity
             @lmx: meta Types\arena_to_ref_lmx\meta(arena)
-            c.memcpy(ending_value - sizeof(@); @meta; sizeof(@))
+            Memory\destination_source_count\copy(ending_value - sizeof(@); @meta; sizeof(@))
             if: Records\arena_item\valid(arena; (cast: (@lmx) ending_value)) != 0
                 return: 68
             if: Arena\arena_address_count\owns(arena; ending_value; 0U) != 1 || Arena\arena_address_count\owns(arena; ending_value; 1U) != 0
@@ -219,7 +219,7 @@ PhysicalCheck:
         int: result PhysicalCheck\arena\check(arena)
         Arena\arena\release(arena)
         if: result != 0
-            c.printf("physical records: FAIL %d\n"; result)
+            Platform\text_code\line("physical records: FAIL" result)
             return: result
-        c.puts("physical records: PASS")
+        Platform\text\line("physical records: PASS")
         return: 0

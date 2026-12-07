@@ -29,7 +29,7 @@ Retention:
             if: arena_address_count\inside(owner; prefix; sizeof(@)) = 0
                 return: 0
             @lmx: description 0
-            c.memcpy(@description; prefix; sizeof(@))
+            Memory\destination_source_count\copy(@description; prefix; sizeof(@))
             if: Records\arena_item\valid(owner; description) = 0
                 return: 0
             size_t: width Types\item\bytes(description)
@@ -246,9 +246,9 @@ Retention:
             @lmx: spelling Names\arena_slot\lookup(arena; slot)
             if: spelling = 0
                 return: 0
-            if: spelling\length = 11U && c.memcmp(spelling\storage; "independent"; 11U) = 0
+            if: spelling\length = 11U && Memory\left_right_count\compare(spelling\storage; "independent"; 11U) = 0
                 return: 1
-            if: spelling\length = 9U && c.memcmp(spelling\storage; "immutable"; 9U) = 0
+            if: spelling\length = 9U && Memory\left_right_count\compare(spelling\storage; "immutable"; 9U) = 0
                 return: 2
             return: 0
     arena_branch:

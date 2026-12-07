@@ -68,5 +68,5 @@ Graph:
                 return: 0
             @@: from (cast: (@@) source\storage)
             @@: into (cast: (@@) destination\storage)
-            c.memmove(@into[destination_index]; @from[source_index]; count * sizeof(@))
+            Memory\destination_source_count\move(@into[destination_index]; @from[source_index]; count * sizeof(@))
             return: 0

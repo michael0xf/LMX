@@ -13,7 +13,7 @@ RunningWork:
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             if: \fields\thread = 0
                 return: 0
-            return: (cast: (int) (c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0))
+            return: (cast: (int) (Memory\flag\acquire(fields\finished) = 0))
         launch:
             if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
@@ -40,7 +40,7 @@ RunningWork:
                 if: Platform\carrier\join(handle) != 0
                     return: 1
             c.lmx_callback_release(callback)
-            c.free(handle)
+            Memory\address\free(handle)
             \fields\thread := 0
             \fields\callback := 0
             \fields\started := 0
@@ -49,7 +49,7 @@ RunningWork:
             if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
-            if: running() != 0 || c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0
+            if: running() != 0 || Memory\flag\acquire(fields\finished) = 0
                 return: 1
             return: \fields\status
     arena_entry_argument:
@@ -82,7 +82,7 @@ RunningWork:
             @Bridge: bridge @payload\begin
             @c.LmxCallback: callback sys\c\callback(bridge; item)
             if: callback = 0
-                c.free(handle)
+                Memory\address\free(handle)
                 return: 0
             \fields\thread := handle
             \fields\callback := callback
@@ -103,6 +103,6 @@ RunningWork:
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @Call: entry (cast: (@Call) \fields\entry)
             int: outcome entry(\fields\argument)
-            c.__atomic_store_n(fields\status; outcome; c.__ATOMIC_RELAXED)
-            c.__atomic_store_n(fields\finished; 1; c.__ATOMIC_RELEASE)
+            Memory\flag_value\store(fields\status; outcome)
+            Memory\flag_value\release(fields\finished; 1)
             return: outcome

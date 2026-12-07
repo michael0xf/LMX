@@ -25,6 +25,6 @@ DraftChecks:
         @lmx: b Names\arena_bytes_count\intern(arena; "alpha"; 5U)
         if: a = 0 || a != b || a\length != 5U || a\parent != arena\root
             return: 4
-        c.puts("kernel base: PASS")
+        Platform\text\line("kernel base: PASS")
         Arena\arena\release(arena)
         return: 0

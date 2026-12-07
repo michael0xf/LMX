@@ -33,7 +33,7 @@ Records:
             @@: prefix (cast: (@@) (value - pointer_size))
             \prefix := description
             if: bytes != 0U && source != 0
-                c.memcpy(value; source; bytes)
+                Memory\destination_source_count\copy(value; source; bytes)
             return: value
     arena_item:
         @KernelArena: arena
@@ -178,5 +178,5 @@ Records:
             if: bytes > capacity || (bytes != 0U && destination = 0)
                 return: 1
             if: bytes != 0U
-                c.memmove(destination; value; bytes)
+                Memory\destination_source_count\move(destination; value; bytes)
             return: 0

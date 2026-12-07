@@ -188,7 +188,7 @@ Thread:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0U
-            return: c.__atomic_load_n(fields\close_deadline; c.__ATOMIC_RELAXED)
+            return: Memory\counter\load(fields\close_deadline)
     item_index:
         @lmx: item
         size_t: index
@@ -225,7 +225,7 @@ Thread:
                 if: values[index] = child
                     size_t: following index + 1U
                     if: following < children\length
-                        c.memmove(@values[index]; @values[following]; (children\length - following) * sizeof(@))
+                        Memory\destination_source_count\move(@values[index]; @values[following]; (children\length - following) * sizeof(@))
                     children\length := children\length - 1U
                     values[children\length] := 0
                     \fields\parent := 0
@@ -301,7 +301,7 @@ Thread:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
-            return: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED)
+            return: Memory\flag\load(fields\running)
         enter:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
@@ -310,7 +310,7 @@ Thread:
                 return: status\stopped
             if: \fields\state = state\turn
                 return: status\invalid
-            if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
                 \fields\state := state\done
                 return: status\stopped
             \fields\turn += 1U
@@ -324,9 +324,9 @@ Thread:
             if: \fields\state = state\turn
                 \fields\state := state\idle
             c.lmx_thread_current := 0
-            if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
-                c.__atomic_store_n(fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
-                c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
+            if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
+                Memory\flag_value\store(fields\handoff_ready; 1)
+                Memory\flag_value\store(fields\running; 0)
             return: status\ok
         finish:
             if: item_to_ref_ThreadFields\fields(item) = 0
@@ -345,9 +345,9 @@ Thread:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || deadline = 0U
                 return: 0
-            if: c.__atomic_load_n(fields\close_deadline; c.__ATOMIC_RELAXED) != 0U
+            if: Memory\counter\load(fields\close_deadline) != 0U
                 return: 0
-            c.__atomic_store_n(fields\close_deadline; deadline; c.__ATOMIC_RELAXED)
+            Memory\counter_value\store(fields\close_deadline; deadline)
             return: 1
     item_now_deadline:
         @lmx: item
@@ -358,7 +358,7 @@ Thread:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: status\invalid
-            c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
+            Memory\flag_value\store(fields\running; 0)
             if: \fields\stopped = 0U
                 \fields\stopped := now
                 if: now = 0U
@@ -388,7 +388,7 @@ Thread:
             @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@lmx) \fields\slot))
             if: slot != 0 && \slot\limit != 0U
                 if: Clock\stamp_now\read(\fields\stopped; now) >= \slot\limit
-                    c.__atomic_store_n(fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
+                    Memory\flag_value\store(fields\handoff_ready; 1)
             return: status\ok
         poll_children:
             @lmx: owner item
@@ -399,7 +399,7 @@ Thread:
                 @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
                 if: fields = 0
                     return: status\invalid
-                size_t: mark c.__atomic_load_n(fields\alive; c.__ATOMIC_RELAXED)
+                size_t: mark Memory\counter\load(fields\alive)
                 if: mark != 0U
                     @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields((cast: (@lmx) \fields\slot))
                     int: overdue 0
@@ -407,7 +407,7 @@ Thread:
                         if: Clock\stamp_now\read((cast: (ulong) mark); now) >= \slot\limit
                             overdue := 1
                     if: overdue = 0
-                        c.__atomic_store_n(fields\alive; 0U; c.__ATOMIC_RELAXED)
+                        Memory\counter_value\store(fields\alive; 0U)
                     else:
                         item_now_deadline\request(child; now; 0U)
                         item_now\close(child; now)
@@ -420,13 +420,13 @@ Thread:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
-            return: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0
+            return: Memory\flag\load(fields\running) = 0
         abort:
             @lmx: item ref_lmx\current()
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
-            return: c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 0
+            return: Memory\flag\load(fields\success) != 0
     item_entry_now:
         @lmx: item
         @Calls\Host: entry
@@ -443,7 +443,7 @@ Thread:
             \fields\body_status := 0
             int: entered item_to_int\enter(current)
             if: entered != status\ok
-                if: entered = status\stopped && c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0
+                if: entered = status\stopped && Memory\flag\load(fields\running) = 0
                     @KernelArena: arena item_to_ref_KernelArena\arena(current)
                     if: arena != 0
                         size_t: inherited item_to_size_t\read(current)
@@ -480,5 +480,5 @@ Thread:
             int: value 0
             int: outcome Calls\arena_graph_result\invoke(arena; graph; @value)
             if: outcome != 0
-                c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
+                Memory\flag_value\store(fields\running; 0)
             return: outcome

@@ -41,15 +41,15 @@ Ownership:
                     \slot\arena := 0
             if: source\first != 0
                 if: destination\last = 0
-                    c.__atomic_store_n(@destination\first; source\first; c.__ATOMIC_RELEASE)
+                    Memory\cell_value\release(@destination\first; source\first)
                 else:
-                    c.__atomic_store_n(@destination\last\next; source\first; c.__ATOMIC_RELEASE)
+                    Memory\cell_value\release(@destination\last\next; source\first)
                 destination\last := source\last
             if: source\eternal_first != 0
                 if: destination\eternal_last = 0
-                    c.__atomic_store_n(@destination\eternal_first; source\eternal_first; c.__ATOMIC_RELEASE)
+                    Memory\cell_value\release(@destination\eternal_first; source\eternal_first)
                 else:
-                    c.__atomic_store_n(@destination\eternal_last\next; source\eternal_first; c.__ATOMIC_RELEASE)
+                    Memory\cell_value\release(@destination\eternal_last\next; source\eternal_first)
                 destination\eternal_last := source\eternal_last
             \from\owner := 0
             \from\thread := 0

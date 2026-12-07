@@ -21,7 +21,7 @@ MailCheck:
             return: 4
         if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 5
-        c.puts("kernel mail: PASS")
+        Platform\text\line("kernel mail: PASS")
         return: 0
     canonical_result_arena:
         @KernelArena: canonical
@@ -117,16 +117,16 @@ MailCheck:
             if: \queued\target != letter || \queued\source_arena != donor
                 return: 13
             @KernelChunk: last donor\last
-            c.__atomic_store_n(@last\next; donor\first; c.__ATOMIC_RELEASE)
+            Memory\cell_value\release(@last\next; donor\first)
             @lmx: refused Post\arena_box_to_ref_lmx\take_receive(arena; box)
-            c.__atomic_store_n(@last\next; 0; c.__ATOMIC_RELEASE)
+            Memory\cell_value\release(@last\next; 0)
             if: refused != 0 || Post\box_to_size_t\inbox(box) != 1U || \queued\target != letter || \queued\source_arena != donor
                 return: 14
             if: ThreadMail\item_queue_to_ref_lmx\take(thread; Post\lane\inbox) != letter || Post\box_to_size_t\inbox(box) != 0U
                 return: 15
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) letter)) = 0 || Records\owner_index_to_ref\read(graph; 0U) != graph
                 return: 16
-            if: c.__atomic_load_n(message\success; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(message\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(message\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(message\success) != 1 || Memory\flag\load(message\running) != 1 || Memory\flag\load(message\handoff_ready) != 0
                 return: 17
             @lmx: expected RuntimeRecords\arena_parent_count\create_array(arena; arena\root; 4U)
             @@: targets (cast: (@@) expected\storage)
@@ -160,7 +160,7 @@ MailCheck:
                 return: 25
             if: Post\box_to_size_t\inbox(box) != 0U || Post\arena_box_to_ref_lmx\take_receive(arena; box) != 0
                 return: 26
-            c.puts("mail inbox: donor refusal, growth, FIFO, cursor PASS")
+            Platform\text\line("mail inbox: donor refusal, growth, FIFO, cursor PASS")
             return: 0
         outgoing:
             @KernelArena: donor 0
@@ -187,7 +187,7 @@ MailCheck:
                 return: 39
             if: Post\box_to_size_t\outbox(box) != 0U || Post\arena_box_target\stage(arena; box; arena\root) != Post\status\refused
                 return: 40
-            c.puts("mail staged: publish, discard, reuse PASS")
+            Platform\text\line("mail staged: publish, discard, reuse PASS")
             return: 0
         closing:
             @KernelArena: other_arena 0
@@ -218,7 +218,7 @@ MailCheck:
                 return: 48
             if: ThreadMail\arena_item\close(other_arena; other) != Post\status\ok || Ownership\arena\release(other_arena) != 0
                 return: 49
-            c.puts("mail close: refused donor keeps the inbox, close after the refusal PASS")
+            Platform\text\line("mail close: refused donor keeps the inbox, close after the refusal PASS")
             return: 0
         selection:
             @KernelArena: first_arena 0
@@ -244,7 +244,7 @@ MailCheck:
             @lmx: no_cursor 0
             if: Post\cursor_to_int\close(no_cursor) != Post\status\ok
                 return: 55
-            c.puts("mail receive: matching callback and selected donor PASS")
+            Platform\text\line("mail receive: matching callback and selected donor PASS")
             return: 0
         registry:
             @lmx: service Service\arena\create(arena)
@@ -320,7 +320,7 @@ MailCheck:
                 return: 76
             if: Service\service_to_int\release(service) != Service\status\ok || Service\service_to_int\release(other) != Service\status\ok
                 return: 77
-            c.puts("mail service: sorted growth, stable registry, delivery, removal PASS")
+            Platform\text\line("mail service: sorted growth, stable registry, delivery, removal PASS")
             return: 0
         full_registry:
             @lmx: full Service\arena\create(arena)
@@ -364,7 +364,7 @@ MailCheck:
                 index += 1U
             if: Service\service_target\unregister(full; thread) != Service\status\ok || Service\service_to_int\release(full) != Service\status\ok
                 return: 118
-            c.puts("mail service: a refused registration changes nothing, the growth is the first change of place PASS")
+            Platform\text\line("mail service: a refused registration changes nothing, the growth is the first change of place PASS")
             return: 0
         relay:
             @lmx: registry Service\arena\create(arena)
@@ -411,7 +411,7 @@ MailCheck:
                 return: 88
             if: Post\box_to_size_t\inbox(middle_box) != 0U || ThreadMail\item_queue_to_size_t\count(destination; Post\lane\inbox) != 1U
                 return: 89
-            if: c.__atomic_load_n(flags\success; c.__ATOMIC_RELAXED) != 0 || Arena\arena_address\owns_value(donor; (cast: (@byte) letter)) = 0 || \middle_fields\service != registry
+            if: Memory\flag\load(flags\success) != 0 || Arena\arena_address\owns_value(donor; (cast: (@byte) letter)) = 0 || \middle_fields\service != registry
                 return: 90
             if: ThreadMail\item_queue_to_ref_lmx\take(destination; Post\lane\inbox) != letter || Arena\arena_address\owns_value(end_arena; (cast: (@byte) letter)) = 0
                 return: 91
@@ -424,7 +424,7 @@ MailCheck:
             if: root_binding = 0 || Deliver\service_to_int\turn(root_binding) != Deliver\status\ok || Post\box_to_size_t\inbox(box) != 1U
                 return: 93
             @MessageFields: upward_flags Message\item_to_ref_MessageFields\fields(upward)
-            if: c.__atomic_load_n(upward_flags\success; c.__ATOMIC_RELAXED) != 0 || ThreadMail\item_queue_to_ref_lmx\take(thread; Post\lane\inbox) != upward
+            if: Memory\flag\load(upward_flags\success) != 0 || ThreadMail\item_queue_to_ref_lmx\take(thread; Post\lane\inbox) != upward
                 return: 94
             @KernelArena: local_donor 0
             @lmx: local MailCheck\canonical_marker_result_arena\create(canonical; 51; @local_donor)
@@ -448,5 +448,5 @@ MailCheck:
                 return: 101
             if: Ownership\arena\release(end_arena) != 0 || Ownership\arena\release(middle_arena) != 0 || Service\service_to_int\release(registry) != Service\status\ok
                 return: 102
-            c.puts("mail relay: ordinary Thread service, DOWN/UP/HERE, donor preservation, refusal PASS")
+            Platform\text\line("mail relay: ordinary Thread service, DOWN/UP/HERE, donor preservation, refusal PASS")
             return: 0

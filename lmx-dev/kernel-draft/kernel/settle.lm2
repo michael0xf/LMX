@@ -10,7 +10,7 @@ Settle:
             @MessageFields: fields Message\item_to_ref_MessageFields\fields(item)
             if: fields = 0
                 return: 0
-            return: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 && c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            return: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\handoff_ready) != 0
     item_arena_deadline:
         @lmx: item
         @KernelArena: arena
@@ -43,7 +43,7 @@ Settle:
                     if: Thread\item_to_int\lane_ended(child) != 0
                         if: item_arena_deadline\one_level(child; child_arena; inherited) != 0
                             return: status\invalid
-                        c.__atomic_store_n(child_fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
+                        Memory\flag_value\store(child_fields\handoff_ready; 1)
                     else:
                         live := 1
                     index += 1U
@@ -90,7 +90,7 @@ Settle:
                     size_t: deadline Thread\item_to_size_t\read(target)
                     Thread\item_now_deadline\children(target; reading; deadline)
                     return: status\deferred
-            int: success c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED)
+            int: success Memory\flag\load(fields\success)
             @lmx: registry (cast: (@lmx) \fields\service)
             # checks of every step after the mail close, nothing changes: the registration to remove, the membership to remove,
             # then the release of the arena or its handoff into the parent

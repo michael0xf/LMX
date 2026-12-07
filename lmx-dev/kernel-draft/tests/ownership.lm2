@@ -125,7 +125,7 @@ OwnershipCheck:
             @@: copied_pointer (cast: (@@) inner[1])
             if: copied_characters = characters || \copied_pointer != (cast: (@byte) copied_characters\storage) + 1U || \copied_pointer = interior
                 return: 109
-            if: c.memcmp(copied_characters\storage; "abcd"; 4U) != 0 || Records\value\type_of((cast: (@byte) copied_characters)) != Types\arena_to_ref_lmx\characters(source)
+            if: Memory\left_right_count\compare(copied_characters\storage; "abcd"; 4U) != 0 || Records\value\type_of((cast: (@byte) copied_characters)) != Types\arena_to_ref_lmx\characters(source)
                 return: 110
             if: Names\arena_slot\lookup(destination; @inner[0]) != Names\arena_slot\lookup(source; @child_slots[0]) || Names\arena_structure\find(destination; copied) != @outer[0]
                 return: 111
@@ -313,7 +313,7 @@ OwnershipCheck:
             @MessageFields: message Message\item_to_ref_MessageFields\fields(item)
             if: \message\graph != graph || Message\item_to_int\is_thread(item) != 0 || graph\parent != 0
                 return: 507
-            if: c.__atomic_load_n(message\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(message\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(message\handoff_ready; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(message\running) != 1 || Memory\flag\load(message\success) != 0 || Memory\flag\load(message\handoff_ready) != 0
                 return: 508
             if: Ownership\arena\release(arena) != 0 || arena_to_int\thread(creator) != 0
                 return: 510
@@ -388,7 +388,7 @@ OwnershipCheck:
             if: Thread\item_now_deadline\request(child; 101U; 0U) != 0 || Thread\item_to_int\leave(child) != 0
                 return: 706
             @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
-            if: Settle\item\ready(child) = 0 || c.__atomic_load_n(child_fields\success; c.__ATOMIC_RELAXED) != 0
+            if: Settle\item\ready(child) = 0 || Memory\flag\load(child_fields\success) != 0
                 return: 707
             if: Orphan\ledger_now\maintain(ledger; 109U) != 0 || Settle\item_arena_now\children(owner; new_arena; 109U) != 0
                 return: 708
@@ -498,9 +498,9 @@ OwnershipCheck:
                 return: 808
             if: Thread\item_to_size_t\read(child) != deadline || Thread\item_to_size_t\read(grandchild) != deadline || Thread\item_to_ref_KernelArena\arena(child) != 0 || Thread\item_to_ref_KernelArena\arena(grandchild) != 0
                 return: 809
-            if: c.__atomic_load_n(child_fields\running; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(grand_fields\running; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(child_fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(grand_fields\success; c.__ATOMIC_RELAXED) != 0
+            if: Memory\flag\load(child_fields\running) != 0 || Memory\flag\load(grand_fields\running) != 0 || Memory\flag\load(child_fields\success) != 0 || Memory\flag\load(grand_fields\success) != 0
                 return: 810
-            if: c.__atomic_load_n(child_fields\handoff_ready; c.__ATOMIC_RELAXED) = 0 || c.__atomic_load_n(grand_fields\handoff_ready; c.__ATOMIC_RELAXED) = 0 || Thread\item_to_int\enter(child) != Thread\status\stopped || Thread\item_to_int\enter(grandchild) != Thread\status\stopped
+            if: Memory\flag\load(child_fields\handoff_ready) = 0 || Memory\flag\load(grand_fields\handoff_ready) = 0 || Thread\item_to_int\enter(child) != Thread\status\stopped || Thread\item_to_int\enter(grandchild) != Thread\status\stopped
                 return: 811
             if: arena_to_int\thread(root_arena) != 0
                 return: 812
@@ -514,12 +514,12 @@ OwnershipCheck:
             @lmx: child arena_to_ref_lmx\owner(child_arena)
             @lmx: graph arena_to_ref_lmx\graph(child_arena)
             @@: slots (cast: (@@) graph\storage)
-            @: foreign c.calloc(1U; 8U)
+            @: foreign Memory\count_size\allocate(1U; 8U)
             slots[0] := foreign
             if: Reparent\child_proposed\preflight(child; parent) != 0
                 return: 902
             slots[0] := 0
-            c.free(foreign)
+            Memory\address\free(foreign)
             if: arena_to_int\thread(child_arena) != 0 || arena_to_int\thread(parent_arena) != 0
                 return: 903
             return: 0
@@ -669,8 +669,8 @@ OwnershipCheck:
             @MessageFields: second_flags Message\item_to_ref_MessageFields\fields(second)
             if: Child\parent_arena_child_arena_message\attachable(parent_arena; first_arena; first) = 0 || Child\parent_arena_child_arena_message\attach(parent_arena; first_arena; first) = 0 || Arena\arena_address\owns_value(first_arena; (cast: (@byte) first)) = 0 || Arena\arena_address\owns_value(parent_arena; (cast: (@byte) first)) != 0
                 return: 953
-            c.__atomic_store_n(first_flags\handoff_ready; 1; c.__ATOMIC_RELAXED)
-            c.__atomic_store_n(second_flags\handoff_ready; 1; c.__ATOMIC_RELAXED)
+            Memory\flag_value\store(first_flags\handoff_ready; 1)
+            Memory\flag_value\store(second_flags\handoff_ready; 1)
             @lmx: held Graph\arena_parent_count\create(first_arena; 0; 0U)
             @lmx: token ExecutionRoots\arena_value\retain(first_arena; (cast: (@byte) held))
             if: held = 0 || token = 0
@@ -721,9 +721,9 @@ OwnershipCheck:
         if: result = 0
             result := canonical_to_int\run_handoff(canonical)
         if: result != 0
-            c.printf("ownership: FAIL %d\n"; result)
+            Platform\text_code\line("ownership: FAIL" result)
             return: result
         if: Ownership\arena\release(canonical) != 0
             return: 2
-        c.puts("ownership: PASS")
+        Platform\text\line("ownership: PASS")
         return: 0

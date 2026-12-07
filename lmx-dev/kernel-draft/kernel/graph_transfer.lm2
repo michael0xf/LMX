@@ -210,7 +210,7 @@ GraphTransfer:
                     if: old\storage = 0 || context_source_value_description_bytes\append(session; (cast: (@byte) old\storage); (cast: (@byte) copied\storage); 0; old\length * element_size) != 0
                         \fields\error := 1
                         return: 0
-                    c.memcpy(copied\storage; old\storage; old\length * element_size)
+                    Memory\destination_source_count\copy(copied\storage; old\storage; old\length * element_size)
                 if: old\parent != 0
                     @byte: parent context_value\copy(session; (cast: (@byte) old\parent))
                     if: parent = 0

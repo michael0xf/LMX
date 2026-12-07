@@ -20,7 +20,7 @@ NamesCheck:
         @lmx: second Names\arena_slot\lookup(arena; @slots[1])
         if: first = 0 || second = 0 || first = second || first\length != 5U || second\length != 4U
             return: 4
-        if: c.memcmp(first\storage; "alpha"; 5U) != 0 || c.memcmp(second\storage; "beta"; 4U) != 0
+        if: Memory\left_right_count\compare(first\storage; "alpha"; 5U) != 0 || Memory\left_right_count\compare(second\storage; "beta"; 4U) != 0
             return: 5
         if: first != Names\arena_bytes_count\intern(arena; "alpha"; 5U) || first = Names\arena_bytes_count\intern(arena; "`alpha`"; 7U)
             return: 6
@@ -73,7 +73,7 @@ NamesCheck:
             return: 24
         Arena\arena\release(another)
         Arena\arena\release(child_arena)
-        if: first\length != 5U || c.memcmp(first\storage; "alpha"; 5U) != 0
+        if: first\length != 5U || Memory\left_right_count\compare(first\storage; "alpha"; 5U) != 0
             return: 21
         Arena\arena\release(arena)
         return: 0

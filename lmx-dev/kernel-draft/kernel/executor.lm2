@@ -150,10 +150,10 @@ Executor:
                 return: status\done
             @size_t: world (cast: (@size_t) \fields\world)
             if: world != 0
-                size_t: stamp c.__atomic_load_n(world; c.__ATOMIC_RELAXED)
+                size_t: stamp Memory\counter\load(world)
                 @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
                 if: stamp != 0U && slot != 0 && now - (cast: (ulong) stamp) >= \slot\limit
-                    c.__atomic_store_n(thread_fields\running; 0; c.__ATOMIC_RELAXED)
+                    Memory\flag_value\store(thread_fields\running; 0)
                     return: status\done
             @lmx: manager Thread\item_to_ref_lmx\manager(thread)
             if: Manager\item_ticks_now\round(manager; ticks; now) != 0
@@ -169,7 +169,7 @@ Executor:
         return: int
         bind:
             @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
-            if: fields = 0 || \fields\state != state\opened || world = 0 || c.__atomic_load_n(world; c.__ATOMIC_RELAXED) = 0U
+            if: fields = 0 || \fields\state != state\opened || world = 0 || Memory\counter\load(world) = 0U
                 return: 1
             \fields\world := world
             return: 0
@@ -192,7 +192,7 @@ Executor:
                 return: status\invalid
             @lmx: thread (cast: (@lmx) \fields\thread)
             @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
-            while: Thread\item_to_int\running(thread) != 0 && c.__atomic_load_n(thread_fields\success; c.__ATOMIC_RELAXED) = 0
+            while: Thread\item_to_int\running(thread) != 0 && Memory\flag\load(thread_fields\success) = 0
                 int: outcome item_entry_ticks_now\step(item; entry; 1U; Clock\ulong\now())
                 if: outcome = status\done
                     return: status\ok
@@ -266,7 +266,7 @@ Executor:
             # changes: the orphan marks end and R0 stops, then the refusable per-child pass (resumable, R8)
             if: Orphan\ledger_to_int\release((cast: (@lmx) \fields\orphans)) != 0
                 return: 1
-            c.__atomic_store_n(thread_fields\running; 0; c.__ATOMIC_RELAXED)
+            Memory\flag_value\store(thread_fields\running; 0)
             if: Settle\item_arena_deadline\one_level(thread; arena; deadline) != 0
                 return: 1
             # the mailbox closes are checked above: only the forms without checks run here, and a mailbox that is already closed

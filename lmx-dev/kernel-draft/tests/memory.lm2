@@ -29,7 +29,7 @@ MemoryCheck:
             return: result
         if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 4
-        c.puts("kernel memory: PASS")
+        Platform\text\line("kernel memory: PASS")
         return: 0
     arena_holder_parent_name_count:
         @KernelArena: arena
@@ -117,7 +117,7 @@ MemoryCheck:
                 return: 19
             if: Checkpoint\arena_point\revert(arena; admitted) != 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) retained_branch)) = 0
                 return: 20
-            c.puts("memory checkpoint: allocation rollback and canonical interning PASS")
+            Platform\text\line("memory checkpoint: allocation rollback and canonical interning PASS")
             return: 0
         walker:
             if: Retention\arena_to_int\open(arena) != 0
@@ -163,7 +163,7 @@ MemoryCheck:
             if: Arena\arena_address\owns_value(arena; (cast: (@byte) junk)) != 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) holder)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) independent)) = 0 || Arena\arena_address\owns_value(arena; (cast: (@byte) declaration)) = 0 || middle[0] != declaration
                 return: 64
             @lmx: word Names\arena_slot\lookup(arena; @top[0])
-            if: word = 0 || word\length != 9U || c.memcmp(word\storage; "immutable"; 9U) != 0 || Names\arena_structure\find(arena; immutable) != @top[0]
+            if: word = 0 || word\length != 9U || Memory\left_right_count\compare(word\storage; "immutable"; 9U) != 0 || Names\arena_structure\find(arena; immutable) != @top[0]
                 return: 67
             inner[0] := leaf
             if: ExecutionRoots\arena_token\release(arena; token) != 0
@@ -206,7 +206,7 @@ MemoryCheck:
             @lmx: declared Graph\arena_parent_count\create(arena; graph; 0U)
             if: value = 0 || dense = 0 || declared = 0
                 return: 30
-            c.memset(dense\storage; 0; dense\length)
+            Memory\destination_value_count\fill(dense\storage; 0; dense\length)
             if: Graph\arena_owner_index_value\put(arena; graph; 0U; value) != 0 || Graph\arena_owner_index_value\put(arena; graph; 1U; (cast: (@byte) dense)) != 0 || Graph\arena_owner_index_value\put(arena; graph; 2U; value) != 0 || Graph\arena_owner_index_value\put(arena; graph; 3U; value) != 0 || Graph\arena_owner_index_value\put(arena; graph; 4U; (cast: (@byte) declared)) != 0
                 return: 31
             @@: graph_slots (cast: (@@) graph\storage)
@@ -235,7 +235,7 @@ MemoryCheck:
             @byte: retained_value Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\integer(arena); @expected)
             if: retained = 0 || retained_bytes = 0 || retained_value = 0
                 return: 37
-            c.memset(retained_bytes\storage; 0; 8U)
+            Memory\destination_value_count\fill(retained_bytes\storage; 0; 8U)
             @: retained_interior (cast: (@byte) retained_bytes\storage) + 1U
             @byte: retained_pointer Records\arena_description_source\write(arena; Types\arena_to_ref_lmx\pointer(arena); @retained_interior)
             if: Retention\arena_to_int\close(arena) != 0 || retained_pointer = 0 || Graph\arena_owner_index_value\put(arena; retained; 0U; (cast: (@byte) retained)) != 0 || Graph\arena_owner_index_value\put(arena; retained; 1U; retained_value) != 0 || Graph\arena_owner_index_value\put(arena; retained; 2U; (cast: (@byte) retained_bytes)) != 0 || Graph\arena_owner_index_value\put(arena; retained; 3U; retained_pointer) != 0
@@ -290,5 +290,5 @@ MemoryCheck:
                 return: 58
             if: ExecutionRoots\arena_token\release(canonical; canonical_token) != 0
                 return: 59
-            c.puts("memory collection: stable values, raw backing, weak metadata, retention, partial refusal PASS")
+            Platform\text\line("memory collection: stable values, raw backing, weak metadata, retention, partial refusal PASS")
             return: 0

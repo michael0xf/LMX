@@ -55,13 +55,13 @@ Checkpoint:
             if: \roots\execution_roots != \saved\execution_roots
                 return: 1
             @KernelChunk: chunk last\next
-            c.__atomic_store_n(@last\next; 0; c.__ATOMIC_RELEASE)
+            Memory\cell_value\release(@last\next; 0)
             arena\last := last
             last\used := \saved\used
             while: chunk != 0
                 @KernelChunk: next chunk\next
-                c.free(chunk\bytes)
-                c.free(chunk)
+                Memory\address\free(chunk\bytes)
+                Memory\address\free(chunk)
                 chunk := next
             arena\root := (cast: (@lmx) \saved\root)
             arena\ready := \saved\ready

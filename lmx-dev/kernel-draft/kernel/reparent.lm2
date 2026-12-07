@@ -173,7 +173,7 @@ Reparent:
             if: place = 0 || Retention\arena_address_count\inside(owner; (cast: (@byte) place); sizeof(@)) = 0
                 return: status\invalid
             @: actual 0
-            c.memcpy(@actual; place; sizeof(@))
+            Memory\destination_source_count\copy(@actual; place; sizeof(@))
             if: actual != before
                 return: status\invalid
             @ReparentFields: state (cast: (@ReparentFields) context\storage)
@@ -384,7 +384,7 @@ Reparent:
                 if: Retention\arena_address_count\inside(home; (cast: (@byte) \edge\place); sizeof(@)) = 0
                     return: status\invalid
                 @: current 0
-                c.memcpy(@current; \edge\place; sizeof(@))
+                Memory\destination_source_count\copy(@current; \edge\place; sizeof(@))
                 if: current != \edge\before
                     return: status\invalid
                 index += 1U
@@ -403,7 +403,7 @@ Reparent:
                 @lmx: row (cast: (@lmx) changes[index])
                 @ReparentEdgeFields: edge (cast: (@ReparentEdgeFields) row\storage)
                 @: value \edge\after
-                c.memcpy(\edge\place; @value; sizeof(@))
+                Memory\destination_source_count\copy(\edge\place; @value; sizeof(@))
                 index += 1U
             return: status\ok
     home_moved_view_proposed_external_prepare:

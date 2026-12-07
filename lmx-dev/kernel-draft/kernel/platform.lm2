@@ -1,8 +1,72 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<limits.h>"
 os:
     win:
         include: "<windows.h>"
         include: "<direct.h>"
-        Platform:
+    default:
+        include: "<pthread.h>"
+        include: "<sched.h>"
+        include: "<time.h>"
+        include: "<unistd.h>"
+
+Platform:
+    text:
+        @char: text
+        line:
+            c.puts(text)
+        abort:
+            c.fputs(text c.stderr)
+            c.fflush(c.NULL)
+            c.abort()
+    text_code:
+        @char: text
+        int: code
+        line:
+            c.printf("%s %d\n" text code)
+    code:
+        int: code
+        exit:
+            c.exit(code)
+    name:
+        @char: name
+        return: @char
+        environment:
+            return: c.getenv(name)
+    uint:
+        return: uint
+        maximum:
+            return: (cast: (uint) c.UINT_MAX)
+    path_mode:
+        @char: path
+        @char: mode
+        return: @
+        open:
+            return: c.fopen(path mode)
+    stream:
+        @: stream
+        close:
+            c.fclose(stream)
+        rewind:
+            c.rewind(stream)
+    stream_bytes_count:
+        @: stream
+        @: bytes
+        size_t: count
+        return: size_t
+        read:
+            return: c.fread(bytes 1U count stream)
+        write:
+            return: c.fwrite(bytes 1U count stream)
+    stream_text:
+        @: stream
+        @char: text
+        return: int
+        write:
+            return: c.fputs(text stream)
+    os:
+        win:
             size_t:
                 return: size_t
                 id:
@@ -27,7 +91,7 @@ os:
             ref:
                 return: @
                 create:
-                    return: c.calloc(1U; sizeof(c.HANDLE))
+                    return: Memory\count_size\allocate(1U; sizeof(c.HANDLE))
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback
@@ -47,7 +111,7 @@ os:
                     if: waited != done
                         return: 1
                     c.CloseHandle(\slot)
-                    c.memset(carrier; 0; sizeof(c.HANDLE))
+                    Memory\destination_value_count\fill(carrier; 0; sizeof(c.HANDLE))
                     return: 0
             buffer_size:
                 @char: buffer
@@ -55,12 +119,7 @@ os:
                 return: @char
                 current:
                     return: c._getcwd(buffer; (cast: (int) size))
-    default:
-        include: "<pthread.h>"
-        include: "<sched.h>"
-        include: "<time.h>"
-        include: "<unistd.h>"
-        Platform:
+        default:
             size_t:
                 return: size_t
                 id:
@@ -90,7 +149,7 @@ os:
             ref:
                 return: @
                 create:
-                    return: c.calloc(1U; sizeof(c.pthread_t))
+                    return: Memory\count_size\allocate(1U; sizeof(c.pthread_t))
             carrier_callback:
                 @: carrier
                 @c.LmxCallback: callback

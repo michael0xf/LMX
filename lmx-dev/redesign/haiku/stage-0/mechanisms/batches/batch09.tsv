@@ -24,7 +24,7 @@ src/l2src/l2_frontend_resolve.lm2	G22	M59-M65	Корень пути и голо�
 src/l2src/l2_frontend_resolve.lm2	G23	M66-M68	Корень пути: разрешение, выбор и закрытие	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_resolve.lm2	G24	M69-M74	Сегменты пути: собственные части метода, поле источника, сегмент узла	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_resolve.lm2	G25	M75	Контракт листа пути	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_resolve.lm2	G26	M76-M77	Заметки о факте разрешённого пути для плана использований (path_fact_note)	open	-	open	Q1
+src/l2src/l2_frontend_resolve.lm2	G26	M76-M77	Заметки о факте разрешённого пути для плана использований (path_fact_note)	binding	-	discarded	CORE 0.2 #13; CORE §4.2; CORE 0.2 #5
 src/l2src/l2_frontend_resolve.lm2	G27	M78-M81	Шаги пути как операнд, контракт объявления и шага	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_resolve.lm2	G28	M82-M87	Выбор головы: корневая голова, схема из двух голов, слияние, пространство имён, узел	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_resolve.lm2	G29	M88-M99	Обход пути по шагам: выбранный, связанный, значение, тип, вид, контракт	binding	-	queued	PORTING OPEN/NEEDS_MAP
@@ -36,11 +36,11 @@ src/l2src/l2_frontend_resolve.lm2	G34	M120-M125	Подготовка перви�
 src/l2src/l2_frontend_resolve.lm2	G35	M126-M134	Подготовка и тип спанов значений: поля, тело, дети	expression	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_resolve.lm2	G36	M135	Таблица d105: пара метод и номер как признак подвызова	translator	-	discarded	CORE 0.2 #13
 src/l2src/l2_frontend_resolve.lm2	G37	M136	Является ли голова внешней (дверь C)	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_resolve.lm2	G38	M137-M140	Удерживаемые определения fn в месте хранения: подпись, голова вызова, заголовок, тип значения (mad)	open	-	open	Q2
-src/l2src/l2_frontend_resolve.lm2	G39	M141-M144	Рамка merge: квалифицированное применение, фактические конструкции, типизированное объявление	open	-	open	Q3
+src/l2src/l2_frontend_resolve.lm2	G38	M137-M140	Удерживаемые определения fn в месте хранения: подпись, голова вызова, заголовок, тип значения (mad)	binding	-	discarded	CORE 0.2 #13; CORE §4.2
+src/l2src/l2_frontend_resolve.lm2	G39	M141-M144	Рамка merge: квалифицированное применение, фактические конструкции, типизированное объявление	interpreter	-	discarded	CORE 0.2 #13; CORE §6
 src/l2src/l2_frontend_resolve.lm2	G40	M145-M157	Постоянные карты dmap, dord, cmap: объявления, порядок, цепочки контрактов; рост, вставка, поиск	binding	-	discarded	CORE 0.2 #5
 src/l2src/l2_frontend_resolve.lm2	G41	M158	Числовой приёмник первичного операнда	expression	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_resolve.lm2	G42	M159	Индексный путь по типизированному указателю без члена (index_l3_path)	open	-	open	Q4
+src/l2src/l2_frontend_resolve.lm2	G42	M159	Индексный путь по типизированному указателю без члена (index_l3_path)	translator	-	discarded	CORE 0.2 #13; L2 §18
 src/l2src/l2_frontend_resolve.lm2	G43	M160	Голова называет Structure	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_resolve.lm2	G44	M161	Целочисленность типа для арифметики указателей	types	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G1	M1-M3	Подключение прежних заголовков фронтенда (адресные псевдонимы ячеек)	translator	-	discarded	GATE predef:
@@ -51,7 +51,7 @@ src/l2src/l2_frontend_values.lm2	G5	M10-M12	Поиск метода в табл�
 src/l2src/l2_frontend_values.lm2	G6	M13	Голова с номером вхождения в написанном имени	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G7	M14	Импорт predef: заголовка по пути	translator	-	discarded	GATE predef:
 src/l2src/l2_frontend_values.lm2	G8	M15-M18	Таблица foreign: числовые коды внешних типов, урезание, освобождение, интернирование	types	-	discarded	CORE 0.2 #1
-src/l2src/l2_frontend_values.lm2	G9	M19-M33	Проекция профилей скаляров в C: написание, псевдонимы, контракт, захват, сравнение столбцов	open	-	open	Q5
+src/l2src/l2_frontend_values.lm2	G9	M19-M33	Проекция профилей скаляров в C: написание, псевдонимы, контракт, захват, сравнение столбцов	types	-	discarded	CORE 0.2 #13; CORE 0.4 types; CORE 0.4 cdoor
 src/l2src/l2_frontend_values.lm2	G10	M34-M35	Интернирование частей foreign-типа и признак по значению: числовые коды	types	-	discarded	CORE 0.2 #1
 src/l2src/l2_frontend_values.lm2	G11	M36-M40	Вывод foreign-типов в L1: пустой native, имя, временная, возврат	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G12	M41-M42	Кэш слова lmx и запись контракта типа L2TypeContract	translator	-	discarded	CORE 0.2 #13
@@ -62,7 +62,7 @@ src/l2src/l2_frontend_values.lm2	G16	M58	Поиск формального в т
 src/l2src/l2_frontend_values.lm2	G17	M59-M65	Числовой код типа lmx (graph_ft, graph_own, graph_dt) и типы результата по коду	types	-	discarded	CORE 0.2 #1
 src/l2src/l2_frontend_values.lm2	G18	M66-M68	Фактические значения применения: освобождение, позиционные, привязка целиком	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G19	M69-M74	Тип значения с префиксом, указатель со смещением, совместимость, факт ссылки	types	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_values.lm2	G20	M75	Синтетическое имя метода приёма письма (letter_synth_name)	open	-	open	Q6
+src/l2src/l2_frontend_values.lm2	G20	M75	Синтетическое имя метода приёма письма (letter_synth_name)	thread	-	discarded	CORE 0.2 #13; CORE 0.4 thread
 src/l2src/l2_frontend_values.lm2	G21	M76-M78	Чтение таблицы own по параметру и место для строк кадра источника	translator	-	discarded	CORE 0.2 #13
 src/l2src/l2_frontend_values.lm2	G22	M79-M82	Сырые C-члены типа, глубина указателя, формальный по числовому коду foreign	types	-	discarded	CORE 0.2 #1
 src/l2src/l2_frontend_values.lm2	G23	M83-M85	Разбор написанного типа на части и текст объявления указателя и значения	translator	-	queued	PORTING OPEN/NEEDS_MAP
@@ -70,7 +70,7 @@ src/l2src/l2_frontend_values.lm2	G24	M86-M89	Вывод отказа посев�
 src/l2src/l2_frontend_values.lm2	G25	M90-M97	Кадр метода и таблицы throws: объявленные, имя, позиция, неявный статус	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G26	M98-M101	Вывод инварианта, C-строки и ухода по пути	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G27	M102-M108	Запись пути L2Path: сегменты, ёмкость, освобождение, инициализация, отказ	translator	-	discarded	CORE 0.2 #13
-src/l2src/l2_frontend_values.lm2	G28	M109-M112	Хранение фактов пути и поиск факта использования (path_fact_store, use_fact)	open	-	open	Q7
+src/l2src/l2_frontend_values.lm2	G28	M109-M112	Хранение фактов пути и поиск факта использования (path_fact_store, use_fact)	binding	-	discarded	CORE 0.2 #13; CORE 0.2 #5; CORE §4.2
 src/l2src/l2_frontend_values.lm2	G29	M113-M116	Копия пути и его виды: подготовленный, запись, копия записи	translator	-	discarded	CORE 0.2 #13
 src/l2src/l2_frontend_values.lm2	G30	M117-M123	Шаги пути из текста: все шаги, именованный хвост, селектор, типизированный префикс, лист	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G31	M124-M127	Объявление формального и имя анонимного callable в таблице модели; собранная строка	translator	-	discarded	CORE 0.2 #13
@@ -81,15 +81,15 @@ src/l2src/l2_frontend_values.lm2	G35	M134-M138	Статус вызова, выв
 src/l2src/l2_frontend_values.lm2	G36	M139-M142	Класс батута, строка типа скаляра, ft значения foreign по числовым кодам	types	-	discarded	CORE 0.2 #1
 src/l2src/l2_frontend_values.lm2	G37	M143-M153	Клоны и освобождение списков, первичных тел и спанов; ёмкости таблиц rw и d105	translator	-	discarded	CORE 0.2 #13
 src/l2src/l2_frontend_values.lm2	G38	M154	Вывод принимающих ячеек в арену программы	translator	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_values.lm2	G39	M155-M160	План использований: рост, звенья, рёбра и уровни области (use_plan)	open	-	open	Q8
+src/l2src/l2_frontend_values.lm2	G39	M155-M160	План использований: рост, звенья, рёбра и уровни области (use_plan)	binding	-	discarded	CORE 0.2 #13; CORE 0.2 #5; CORE §4.2
 src/l2src/l2_frontend_values.lm2	G40	M161	Вывод копии контекста результата	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G41	M162	Счёт непрозрачных foreign-типов по числовой таблице	types	-	discarded	CORE 0.2 #1
-src/l2src/l2_frontend_values.lm2	G42	M163	Вывод отправки сообщения по зарегистрированному месту (emit_send)	open	-	open	Q9
+src/l2src/l2_frontend_values.lm2	G42	M163	Вывод отправки сообщения по зарегистрированному месту (emit_send)	thread	-	discarded	CORE 0.2 #13; CORE 0.4 thread
 src/l2src/l2_frontend_values.lm2	G43	M164-M166	Вывод имени источника и части метода через код из таблицы единицы	names	-	discarded	CORE 0.2 #1
 src/l2src/l2_frontend_values.lm2	G44	M167	Признак частей fn и sub у метода в таблице модели	translator	-	discarded	CORE 0.2 #13
-src/l2src/l2_frontend_values.lm2	G45	M168-M177	Метод-хозяин mad: возврат, трейлер, получатель, хранилище, арность, захват, подпись t7	open	-	open	Q10
+src/l2src/l2_frontend_values.lm2	G45	M168-M177	Метод-хозяин mad: возврат, трейлер, получатель, хранилище, арность, захват, подпись t7	binding	-	discarded	CORE 0.2 #13; semantics 17.2; CORE §4.2
 src/l2src/l2_frontend_values.lm2	G46	M178	Вывод публичной подписи метода	translator	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_values.lm2	G47	M179-M182	Merge: типизированное собственное место, профиль merge, имя синтетического тела	open	-	open	Q11
+src/l2src/l2_frontend_values.lm2	G47	M179-M182	Merge: типизированное собственное место, профиль merge, имя синтетического тела	interpreter	-	discarded	CORE 0.2 #13; CORE §6
 src/l2src/l2_frontend_values.lm2	G48	M183	Тип ячейки результата по классу батута и числовому коду foreign	types	-	discarded	CORE 0.2 #1
 src/l2src/l2_frontend_values.lm2	G49	M184-M185	Чтение снимка файла в память	tool	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_values.lm2	G50	M186-M190	Постоянный индекс имён методов vmix: хэш, вставка, синхронизация, обход	binding	-	discarded	CORE 0.2 #5
@@ -114,7 +114,7 @@ src/l2src/l2_graph_emit.lm2	G11	M51-M52	Литеральная цель вызо
 src/l2src/l2_graph_emit.lm2	G12	M53	Вывод получателя fncall: запуск кода с результатом	translator	-	discarded	BANNED fncall
 src/l2src/l2_graph_emit.lm2	G13	M54-M55	Ожидающая ошибка и вывод finally	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_graph_emit.lm2	G14	M56-M58	Вывод места поля, вид модели и проверенного назначения	translator	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_graph_emit.lm2	G15	M59-M73	Статический анализ контекста вызываемого при переводе: уровень l2, барьер, захват, путь, индекс, проход	open	-	open	Q12
+src/l2src/l2_graph_emit.lm2	G15	M59-M73	Статический анализ контекста вызываемого при переводе: уровень l2, барьер, захват, путь, индекс, проход	binding	-	queued	CORE 0.4 binding
 src/l2src/l2_graph_emit.lm2	G16	M74-M76	Native-методы, присваиваемая правая часть, атомная правая часть	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_graph_emit.lm2	G17	M77-M81	Вывод присваивания и его значения, области, объявления и блока	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_graph_emit.lm2	G18	M82-M85	Результат кода, цитированное слово, тело метода, сбор методов	translator	-	queued	PORTING OPEN/NEEDS_MAP
@@ -135,8 +135,8 @@ src/l2src/lmx_call.lm2	G8	M40-M43	Корни исполнения: метка, �
 src/l2src/lmx_call.lm2	G9	M44-M51	Вызов выбранного кода по общему ABI: режим, значения, происхождения, вариант, допуск унарного	interpreter	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_call.lm2	G10	M52-M53	Стояние активации и следующая активация по цепочке записей	interpreter	-	discarded	BANNED LmxActivationBinding
 src/l2src/lmx_manager_running.lm2	G1	M1-M5	Подключение прежних заголовков строками predef:	thread	-	discarded	GATE predef:
-src/l2src/lmx_manager_running.lm2	G2	M6-M7	Дорожка ОС-потока по ветвям os: старт, пауза, объединение, тело; в наброске running_lane.lm2 и platform.lm2	open	-	open	Q14
-src/l2src/lmx_manager_running.lm2	G3	M8-M15	Менеджер дорожек: init, add, take, remove, count, step, round, close; в наброске manager_running.lm2	open	-	open	Q13
+src/l2src/lmx_manager_running.lm2	G2	M6-M7	Дорожка ОС-потока по ветвям os: старт, пауза, объединение, тело; в наброске running_lane.lm2 и platform.lm2	thread	running_lane.lm2:RunningLane | platform.lm2:Platform	carried	CORE 0.4 thread
+src/l2src/lmx_manager_running.lm2	G3	M8-M15	Менеджер дорожек: init, add, take, remove, count, step, round, close; в наброске manager_running.lm2	thread	manager_running.lm2:RunningManager	carried	CORE 0.4 thread
 src/l2src/lmx_source_names.lm2	G1	M1-M4	Подключение прежних заголовков строками predef:	names	-	discarded	GATE predef:
 src/l2src/lmx_source_names.lm2	G2	M5	Подключение C-заголовков	cdoor	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_source_names.lm2	G3	M6-M9	Строки LmxSourceName: поиск локальной строки по месту и порту, код имени	names	-	discarded	BANNED LmxSourceName
@@ -146,7 +146,7 @@ src/l2src/lmx_source_names.lm2	G6	M21-M22	Сброс строк имён диа�
 src/l2src/lmx_source_names.lm2	G7	M23	Таблица вызываемого, объявленного в месте	binding	-	discarded	CORE 0.2 #5
 src/l2src/lmx_value_owned.lm2	G1	M1-M6	Подключение прежних заголовков строками predef:	records	-	discarded	GATE predef:
 src/l2src/lmx_value_owned.lm2	G2	M7	Подключение C-заголовков	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_value_owned.lm2	G3	M8-M9	Копия и загрузка контекста значения ходока LmxWalkValue (модель, ссылки, референт)	open	-	open	Q15
+src/l2src/lmx_value_owned.lm2	G3	M8-M9	Копия и загрузка контекста значения ходока LmxWalkValue (модель, ссылки, референт)	binding	-	discarded	CORE 0.1 row 2
 src/l2src/lmx_value_owned.lm2	G4	M10-M13	Выдача памяти по размеру, виду и типу; новые узлы из типизированного пула	records	-	discarded	CORE 0.2 #3
 src/l2src/lmx_value_owned.lm2	G5	M14	Новый узел с ролью: заголовок массива VoidArray обнуляется на месте	records	-	discarded	BANNED VoidArray
 src/l2src/lmx_value_owned.lm2	G6	M15-M18	Новые Structure из типизированного пула по профилю и роли	records	-	discarded	CORE 0.2 #3
@@ -162,18 +162,19 @@ src/l2src/lmx_value_owned.lm2	G15	M61	Копия листа в арену по A
 src/l2src/lmx_value_owned.lm2	G16	M62-M74	Чтение и запись известной ячейки по типу: pointer, char, ulong, uchar, int, size, unsigned	records	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/p0_own.lm2	G1	M1-M2	Подключение прежних заголовков строками predef:	parser	-	discarded	GATE predef:
 src/l2src/p0_own.lm2	G2	M3	Подключение C-заголовков	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/p0_own.lm2	G3	M4-M10	Куча P0: счётчики отказов, нулевая выдача, смена размера, копия, удаление с обходом полей	open	-	open	Q16
-src/l2src/p0_own.lm2	G4	M11-M19	Стек указателей P0: init, new, push, pop, at, top, обрезка, удаление	open	-	open	Q16
-src/l2src/p0_own.lm2	G5	M20-M28	Собственная арена P0: init, освобождение, заморозка, выдача, ленивое ребро, слияние, рост	open	-	open	Q17
-tools/docs_body.lm2	G1	M1-M5	Чтение потока и выдержек, строки источника, разворот тела семантики документов	open	-	open	Q18
-tools/docs_body.lm2	G2	M6-M8	Разбор случаев в теле семантики, проверка и вставка якорей	open	-	open	Q18
-tools/docs_check_grammar.lm2	G1	M1-M8	Помощники проверки грамматики: строка, счётчик, срез, выдержка, файл, идентификаторы	open	-	open	Q19
-tools/docs_check_grammar.lm2	G2	M9-M10	Проверка разделов и преамбулы корневого ключа	open	-	open	Q19
-tools/docs_check_grammar.lm2	G3	M11	Проверка грамматики документов docs_grammar_check	open	-	open	Q19
-tools/docs_check_links.lm2	G1	M1-M3	Цели ссылок, ссылки в коде и в документе авторских ссылок	open	-	open	Q20
-tools/docs_check_links.lm2	G2	M4	Ветви os: сопоставление имён файлов README и перечисление в группе	open	-	open	Q20
-tools/docs_check_links.lm2	G3	M5-M6	Перечисление группы и проверка авторских ссылок docs_authored_links_check	open	-	open	Q20
-tools/docs_semantics.lm2	G1	M1-M2	Вид файла и чтение источника семантики с защитой снимка	open	-	open	Q21
-tools/docs_semantics.lm2	G2	M3-M5	Заголовки глав, их поля и чтение книги семантики	open	-	open	Q21
-tools/os_native_path.lm2	G1	M1	Подключение C-заголовка stdlib	cdoor	-	queued	-
+src/l2src/p0_own.lm2	G3	M4	Куча P0: счётчики отказов, нулевая выдача, смена размера, копия, удаление с обходом полей	-	-	discarded	Opus Q5
+src/l2src/p0_own.lm2	G3	M5-M10	Куча P0: счётчики отказов, нулевая выдача, смена размера, копия, удаление с обходом полей	arena	-	queued	CORE 0.4 arena; PORT.md 2
+src/l2src/p0_own.lm2	G4	M11-M19	Стек указателей P0: init, new, push, pop, at, top, обрезка, удаление	records	-	queued	PORT.md 2; CORE 0.4 records
+src/l2src/p0_own.lm2	G5	M20-M28	Собственная арена P0: init, освобождение, заморозка, выдача, ленивое ребро, слияние, рост	arena	-	queued	CORE 0.4 arena; PORT.md 2
+tools/docs_body.lm2	G1	M1-M5	Чтение потока и выдержек, строки источника, разворот тела семантики документов	-	-	outside	CORE 0.3
+tools/docs_body.lm2	G2	M6-M8	Разбор случаев в теле семантики, проверка и вставка якорей	-	-	outside	CORE 0.3
+tools/docs_check_grammar.lm2	G1	M1-M8	Помощники проверки грамматики: строка, счётчик, срез, выдержка, файл, идентификаторы	-	-	outside	CORE 0.3
+tools/docs_check_grammar.lm2	G2	M9-M10	Проверка разделов и преамбулы корневого ключа	-	-	outside	CORE 0.3
+tools/docs_check_grammar.lm2	G3	M11	Проверка грамматики документов docs_grammar_check	-	-	outside	CORE 0.3
+tools/docs_check_links.lm2	G1	M1-M3	Цели ссылок, ссылки в коде и в документе авторских ссылок	-	-	outside	CORE 0.3
+tools/docs_check_links.lm2	G2	M4	Ветви os: сопоставление имён файлов README и перечисление в группе	-	-	outside	CORE 0.3
+tools/docs_check_links.lm2	G3	M5-M6	Перечисление группы и проверка авторских ссылок docs_authored_links_check	-	-	outside	CORE 0.3
+tools/docs_semantics.lm2	G1	M1-M2	Вид файла и чтение источника семантики с защитой снимка	-	-	outside	CORE 0.3
+tools/docs_semantics.lm2	G2	M3-M5	Заголовки глав, их поля и чтение книги семантики	-	-	outside	CORE 0.3
+tools/os_native_path.lm2	G1	M1	Подключение C-заголовка stdlib	tool	-	queued	CORE 0.3
 tools/os_native_path.lm2	G2	M2	Ветви os: преобразование UTF-8 пути в родную форму (win широкая строка, иначе копия)	tool	-	queued	CORE 0.3

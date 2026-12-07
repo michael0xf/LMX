@@ -1,14 +1,15 @@
 module	group	items	purpose	component	draft	disposition	basis
 src/l2src/l2_consumer_uses.lm2	G1	M1-M2	predef-строки заголовков l2_application и consumer_uses_abi	translator	-	discarded	GATE predef:
 src/l2src/l2_consumer_uses.lm2	G2	M3-M5	C-заголовки string.h, stdio.h, limits.h	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_consumer_uses.lm2	G3	M6-M16	учёт вызовов-потребителей: площадки, ячейки, снимок и эмиссия результатов во фронтенде	open	-	open	Q1
+src/l2src/l2_consumer_uses.lm2	G3	M6-M16	учёт вызовов-потребителей: площадки, ячейки, снимок и эмиссия результатов во фронтенде	binding	-	discarded	CORE 0.2 #13; CORE §4.2
 src/l2src/l2_copy_uses.lm2	G1	M1	C-заголовки stdlib.h, string.h, limits.h, stdint.h	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_copy_uses.lm2	G2	M2-M5	инвентарь использованных имён и путей компилятора с ролями чтения и контракта	open	-	open	Q2
+src/l2src/l2_copy_uses.lm2	G2	M2-M5	инвентарь использованных имён и путей компилятора с ролями чтения и контракта	interpreter	-	discarded	CORE 0.2 #13; CORE §6
 src/l2src/l2_frontend_alloc.lm2	G1	M1-M2	predef-строки заголовков l2_application и l2_frontend_helpers	translator	-	discarded	GATE predef:
 src/l2src/l2_frontend_alloc.lm2	G2	M3	C-заголовки stddef, stdint, stdio, stdlib, string, limits	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_frontend_alloc.lm2	G3	M4-M6	куча компилятора: malloc/free с подсчётом и внедрением отказов	open	-	open	Q3
-src/l2src/l2_frontend_alloc.lm2	G4	M7-M9	разбор тела тройных кавычек P0Text и счётные копии текстов P0	open	-	open	Q4
-src/l2src/l2_frontend_alloc.lm2	G5	M10-M12	клон текста, ограниченное выделение и трассировка выделений кучи	open	-	open	Q3
+src/l2src/l2_frontend_alloc.lm2	G3	M4-M6	куча компилятора: malloc/free с подсчётом и внедрением отказов	arena	-	queued	CORE 0.4 arena; Opus Q5
+src/l2src/l2_frontend_alloc.lm2	G4	M7-M9	разбор тела тройных кавычек P0Text и счётные копии текстов P0	parser	-	queued	CORE 0.4 parser
+src/l2src/l2_frontend_alloc.lm2	G5	M10-M11	клон текста, ограниченное выделение и трассировка выделений кучи	arena	-	queued	CORE 0.4 arena; PORT.md 2
+src/l2src/l2_frontend_alloc.lm2	G5	M12	клон текста, ограниченное выделение и трассировка выделений кучи	-	-	discarded	Opus Q5
 src/l2src/l2_frontend_alloc.lm2	G6	M13-M23	текстовые буферы эмиссии: комната, склейка, обёртка, уровни префикса, рост вектора	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/l2_frontend_alloc.lm2	G7	M24-M26	эмиссия объявления типизированного указателя на член записи в L1	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_chars_owned.lm2	G1	M1-M2	predef-строки оговорки о функциях арены	records	-	discarded	GATE predef:
@@ -17,18 +18,18 @@ src/l2src/lmx_chars_owned.lm2	G3	M4-M5	новый символьный масс�
 src/l2src/lmx_graph_run.lm2	G1	M1-M21	predef-строки l2src/*.h.lm1 и иных заголовков walker	interpreter	-	discarded	GATE predef:
 src/l2src/lmx_graph_run.lm2	G2	M22-M24	C-заголовки модуля walker	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G3	M25-M28	доказательство скаляра через пул диапазона и его контракт строки	types	-	discarded	CORE 0.2 #3
-src/l2src/lmx_graph_run.lm2	G4	M29-M30	выбор строки активации в области кадра	open	-	open	Q5
+src/l2src/lmx_graph_run.lm2	G4	M29-M30	выбор строки активации в области кадра	binding	-	discarded	CORE 0.2 #7; CORE §4.4
 src/l2src/lmx_graph_run.lm2	G5	M31-M35	пометка private у поля и привязки: признаки объявления	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G6	M36-M52	рабочая строка кадра: снимок значения, загрузка, открытие объявления, чтение по операторам	open	-	open	Q5
+src/l2src/lmx_graph_run.lm2	G6	M36-M52	рабочая строка кадра: снимок значения, загрузка, открытие объявления, чтение по операторам	binding	-	discarded	CORE 0.2 #7; CORE §4.4
 src/l2src/lmx_graph_run.lm2	G7	M53-M55	слоты и ячейки DATA, проверка повторного имени в DATA	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G8	M56-M57	лексические держатели CODE: родитель и вложенность	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G9	M58-M68	видимость объявлений: ожидающие, локальные, поиск в DATA и CODE-области	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G10	M69-M75	захват контекста, входные строки, привязка слота и площадка DATA в рабочих строках	open	-	open	Q5
+src/l2src/lmx_graph_run.lm2	G10	M69-M75	захват контекста, входные строки, привязка слота и площадка DATA в рабочих строках	binding	-	discarded	CORE 0.2 #7; CORE §4.4
 src/l2src/lmx_graph_run.lm2	G11	M76-M82	выбор ролей полей CODE: аргумент, заголовок for, условие, тело, завершение	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G12	M83-M88	принятые поля вызова: полученные DATA, держатель, освобождение	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G13	M89-M96	имена уровней объявлений при вызове, проверка уровней, приём DATA	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G14	M97-M108	формалы DATA: ширина, место, имя, порядок, required, указательный тип	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G15	M109-M117	сохраняемый кадр DATA: перенос скаляров и указателей, открытие строки	open	-	open	Q5
+src/l2src/lmx_graph_run.lm2	G15	M109-M117	сохраняемый кадр DATA: перенос скаляров и указателей, открытие строки	binding	-	discarded	CORE 0.2 #7; CORE §4.4
 src/l2src/lmx_graph_run.lm2	G16	M118	объявление под модификатором как формал	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G17	M119	запись fn/sub внутри объекта FN: прежнее чтение до трансляции	binding	-	discarded	CORE 0.2 #8
 src/l2src/lmx_graph_run.lm2	G18	M120-M125	обход родителей DATA, данные вызываемого, входные места, чтение скомпилированной строки	binding	-	queued	PORTING OPEN/NEEDS_MAP
@@ -47,7 +48,7 @@ src/l2src/lmx_graph_run.lm2	G30	M244-M250	области операторов, �
 src/l2src/lmx_graph_run.lm2	G31	M251-M255	контракты формалов и допустимость присваивания в актуалах	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G32	M256-M262	привязка формалов и входов, поля и вызов по режимам	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G33	M263-M286	предпроверка вызовов без выполнения и обход достижимых методов для компиляции	translator	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G34	M287-M302	построение графа заранее: проверка источника, конструирование значений F	open	-	open	Q6
+src/l2src/lmx_graph_run.lm2	G34	M287-M302	построение графа заранее: проверка источника, конструирование значений F	graph	-	queued	CORE 0.4 graph; PORT.md 5; CORE 0.2 #8
 src/l2src/lmx_graph_run.lm2	G35	M303	явная предпроверка корневого вызова	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G36	M304-M318	допуск значения формалом: пути, поля, примитивы, чтение формального значения	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G37	M319-M329	приём результата: int, ссылка, структура, описание результата	binding	-	queued	PORTING OPEN/NEEDS_MAP
@@ -58,17 +59,17 @@ src/l2src/lmx_graph_run.lm2	G41	M343-M363	запуск выбранного вы
 src/l2src/lmx_graph_run.lm2	G42	M364-M378	литералы и места Array: нормализация типа, плоский размер, указательная модель	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G43	M379-M390	вычисление выражения: значения, выбор, nil, дерево, цепочка, число	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G44	M391-M392	запуск корня и входной вызов графа	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G45	M393-M395	формалы и операнды запуска по контракту получателей call и fncall	open	-	open	Q7
+src/l2src/lmx_graph_run.lm2	G45	M393-M395	формалы и операнды запуска по контракту получателей call и fncall	interpreter	-	queued	CORE 0.4 interpreter; CORE 0.2 #8
 src/l2src/lmx_graph_run.lm2	G46	M396-M410	выбор вызываемого по актуалам: головы, кандидаты, пары, структурный результат	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G47	M411-M419	сигнатура и аргументы для скомпилированного вызова: native-описание	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G48	M420-M425	единица и диапазон актуалов: ссылка, слив, поле, последовательность	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G49	M426-M433	шаблон оператора, приоритеты, роль оператора по готовому ключу	expression	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G50	M434	приём актуалов получающей стороной	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G51	M435-M457	вычисление запуска: структурное, явный вызов, чтение получателя, подготовленный запуск	open	-	open	Q7
+src/l2src/lmx_graph_run.lm2	G51	M435-M457	вычисление запуска: структурное, явный вызов, чтение получателя, подготовленный запуск	interpreter	-	queued	CORE 0.4 interpreter; CORE 0.2 #8
 src/l2src/lmx_graph_run.lm2	G52	M458-M459	получатель fncall: запуск кода с результатом	interpreter	-	discarded	BANNED fncall
 src/l2src/lmx_graph_run.lm2	G53	M460	слово языка: слова состояния, не называющие место	names	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G54	M461-M464	литерал-описание для merge: поле, описание, открытие	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G55	M465-M468	запись листа в переменную кадра: int, значение, атом	open	-	open	Q5
+src/l2src/lmx_graph_run.lm2	G55	M465-M468	запись листа в переменную кадра: int, значение, атом	interpreter	-	discarded	CORE 0.2 #7; CORE 0.4 interpreter
 src/l2src/lmx_graph_run.lm2	G56	M469-M492	merge: проверка, раскладка, засев, повтор, метаданные, значения операндов	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G57	M493-M502	copy и составное значение: общие слоты, источник, копирование группы, метаданные	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G58	M503-M506	создание Structure получателем fn или sub: данные, проверка, формы	interpreter	-	discarded	CORE 0.2 #8
@@ -76,24 +77,24 @@ src/l2src/lmx_graph_run.lm2	G59	M507-M511	системный уровень: к�
 src/l2src/lmx_graph_run.lm2	G60	M512-M523	sys check и sys translate: цель, диагностика, открытие трансляции, входы	translator	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G61	M524	таблица форм получателей fn, sub, call, fncall на обход	interpreter	-	discarded	BANNED fncall
 src/l2src/lmx_graph_run.lm2	G62	M525	применяется ли записанное значение: вычисляется ли как вызов	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G63	M526-M531	чтение строкового литерала: форма, байты, значение Array символов	open	-	open	Q8
+src/l2src/lmx_graph_run.lm2	G63	M526-M531	чтение строкового литерала: форма, байты, значение Array символов	parser	-	queued	CORE 0.4 parser
 src/l2src/lmx_graph_run.lm2	G64	M532	описание значения: развёртка группы из одного поля	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_graph_run.lm2	G65	M533-M548	получатели fn и sub: приём, форма, объявление, применение, имя, части	binding	-	discarded	CORE 0.2 #8
 src/l2src/lmx_graph_run.lm2	G66	M549-M552	пространство имён обхода: достижение, видимый слот, открытие и закрытие	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G67	M553-M557	цель рабочей строки, владелец строки, место вызывающего, автозаполнение	open	-	open	Q5
+src/l2src/lmx_graph_run.lm2	G67	M553-M557	цель рабочей строки, владелец строки, место вызывающего, автозаполнение	binding	-	discarded	CORE 0.2 #7; CORE §4.4
 src/l2src/lmx_graph_run.lm2	G68	M558-M572	required, эффект актуала, описанные пары и допуск по описанию	binding	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/lmx_graph_run.lm2	G69	M573-M580	перенос выбранного варианта вызова от описательного прохода к выполнению	open	-	open	Q9
+src/l2src/lmx_graph_run.lm2	G69	M573-M580	перенос выбранного варианта вызова от описательного прохода к выполнению	binding	-	discarded	CORE §4.4
 src/l2src/lmx_graph_run.lm2	G70	M581-M583	сгруппированное имя, форма объявления среди аргументов, запись-форма	binding	-	queued	PORTING OPEN/NEEDS_MAP
-tools/lmxtool.lm2	G1	M1	C-заголовок единицы native-методов	cdoor	-	queued	-
+tools/lmxtool.lm2	G1	M1	C-заголовок единицы native-методов	tool	-	queued	CORE 0.3
 tools/lmxtool.lm2	G2	M2	predef-строка	tool	-	discarded	GATE predef:
 tools/lmxtool.lm2	G3	M3-M11	точка входа lmxtool: письмо MainLetter и main со списком аргументов	tool	-	queued	CORE 0.3
-tools/suite.lm2	G1	M1-M5	классы отказов сборки и проверок, счётчик проверок	tool	-	queued	CORE 0.3
-tools/suite.lm2	G2	M6-M15	пути и схема строки набора: режимы, списки, библиотеки, проверка строки	tool	-	queued	CORE 0.3
-tools/suite.lm2	G3	M16-M25	запуск строк набора: runs, machine, links, refuses, twins, fixtures	tool	-	queued	CORE 0.3
-tools/suite.lm2	G4	M26-M29	проверка контроля набора, первая строка файла, размер файла	tool	-	queued	CORE 0.3
-tools/suite.lm2	G5	M30-M33	ворота сборки: снимок, выбор ОС, run_expect, итог GATE	tool	-	queued	CORE 0.3
-tools/suite.lm2	G6	M34-M36	сравнение файлов по SHA-256, проверка инструмента, итог начальной сборки	tool	-	queued	CORE 0.3
-tools/suite.lm2	G7	M37-M42	поколения сборки: снимок, пакет, продвижение, build_generation, bootstrap, rebuild	tool	-	queued	CORE 0.3
-tools/suite.lm2	G8	M43-M53	набор проверок диагностики парсера P0 и границ: случаи, тексты, итоги	tool	-	queued	CORE 0.3
+tools/suite.lm2	G1	M1-M5	классы отказов сборки и проверок, счётчик проверок	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G2	M6-M15	пути и схема строки набора: режимы, списки, библиотеки, проверка строки	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G3	M16-M25	запуск строк набора: runs, machine, links, refuses, twins, fixtures	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G4	M26-M29	проверка контроля набора, первая строка файла, размер файла	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G5	M30-M33	ворота сборки: снимок, выбор ОС, run_expect, итог GATE	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G6	M34-M36	сравнение файлов по SHA-256, проверка инструмента, итог начальной сборки	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G7	M37-M42	поколения сборки: снимок, пакет, продвижение, build_generation, bootstrap, rebuild	-	-	discarded	Opus, review; CORE 0.3
+tools/suite.lm2	G8	M43-M53	набор проверок диагностики парсера P0 и границ: случаи, тексты, итоги	-	-	discarded	Opus, review; CORE 0.3
 tools/unicode_lower.lm2	G1	M1-M8	сравнение путей Windows через простой нижний регистр Unicode 16	tool	-	queued	CORE 0.3
 tools/winargs.lm2	G1	M1-M4	сборка командной строки Windows с кавычками и обратными слэшами	tool	-	queued	CORE 0.3

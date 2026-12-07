@@ -1,26 +1,26 @@
 module	group	items	purpose	component	draft	disposition	basis
 src/l2src/l2_driver.lm2	G1	M1-M14	predef-строки объявлений, импортируемых носителем	tool	-	discarded	GATE predef:
 src/l2src/l2_driver.lm2	G2	M15	включения C-заголовков (stdio, stdlib, string, limits, stdint)	cdoor	-	queued	PORTING OPEN/NEEDS_MAP
-src/l2src/l2_driver.lm2	G3	M16-M23	define: псевдонимы C-имён входов драйвера (driver_program и другие)	open	-	open	Q1
-src/l2src/l2_driver.lm2	G4	M24-M26	слова командной строки в код типа, проверка числа в ячейке, ширина merge-факта	open	-	open	Q2
+src/l2src/l2_driver.lm2	G3	M16-M23	define: псевдонимы C-имён входов драйвера (driver_program и другие)	-	-	discarded	CORE 0.4 thread
+src/l2src/l2_driver.lm2	G4	M24-M26	слова командной строки в код типа, проверка числа в ячейке, ширина merge-факта	-	-	discarded	CORE 0.4 thread
 src/l2src/l2_driver.lm2	G5	M27	слова формы -> коды операций LMX_WALK_OP_*	tool	-	discarded	BANNED LMX_WALK_OP_*
-src/l2src/l2_driver.lm2	G6	M28-M29	разбор целого и сравнение написания слова в наблюдателе формы	open	-	open	Q2
+src/l2src/l2_driver.lm2	G6	M28-M29	разбор целого и сравнение написания слова в наблюдателе формы	-	-	discarded	CORE 0.4 thread
 src/l2src/l2_driver.lm2	G7	M30-M31	профиль корня по диапазону и признак запечатанного пула	tool	-	discarded	CORE 0.2 #3
 src/l2src/l2_driver.lm2	G8	M32-M33	операция узла и роль источника по голове LmxOp	tool	-	discarded	BANNED LmxOp
 src/l2src/l2_driver.lm2	G9	M34	печать имени источника по таблице код->имя	tool	-	discarded	BANNED lmx_ids
 src/l2src/l2_driver.lm2	G10	M35	печать владельческого узла через VoidArray	tool	-	discarded	BANNED VoidArray
-src/l2src/l2_driver.lm2	G11	M36	вывод событий графа в файл из переменной среды	open	-	open	Q2
+src/l2src/l2_driver.lm2	G11	M36	вывод событий графа в файл из переменной среды	-	-	discarded	CORE 0.4 thread
 src/l2src/l2_driver.lm2	G12	M37-M47	наблюдатель формы: поиск операции, тела, значений, владельцев на VoidArray	tool	-	discarded	BANNED VoidArray
 src/l2src/l2_driver.lm2	G13	M48	ячейки арены по пулам для наблюдения	tool	-	discarded	CORE 0.2 #3
-src/l2src/l2_driver.lm2	G14	M49-M50	обёртка проверки формы и счётчик проверок с печатью FAIL	open	-	open	Q2
+src/l2src/l2_driver.lm2	G14	M49-M50	обёртка проверки формы и счётчик проверок с печатью FAIL	-	-	discarded	CORE 0.4 thread
 src/l2src/l2_driver.lm2	G15	M51-M52	проверки таблицы идентификаторных кодов и цепочки активаций	tool	-	discarded	BANNED lmx_ids
 src/l2src/l2_driver.lm2	G16	M53-M55	зонды и установка подмены диспетча на LmxOp, VoidArray, пулах	tool	-	discarded	BANNED LmxOp
-src/l2src/l2_driver.lm2	G17	M56	целый аргумент командной строки по номеру	open	-	open	Q2
+src/l2src/l2_driver.lm2	G17	M56	целый аргумент командной строки по номеру	-	-	discarded	CORE 0.4 thread
 src/l2src/l2_driver.lm2	G18	M57-M59	осмотр диапазонов профилей, merge и графа на VoidArray	tool	-	discarded	BANNED VoidArray
 src/l2src/l2_driver.lm2	G19	M60-M64	пути, мутации и проверки формы графа по кодам операций	tool	-	discarded	BANNED LmxOp
-src/l2src/l2_driver.lm2	G20	M65-M71	зонды остановки хода (stop_*) для проверки исполнителя	open	-	open	Q2
+src/l2src/l2_driver.lm2	G20	M65-M71	зонды остановки хода (stop_*) для проверки исполнителя	-	-	discarded	CORE 0.4 thread
 src/l2src/l2_driver.lm2	G21	M72-M74	слияние гнёзд и копия native-вызова на VoidArray и таблице имён	tool	-	discarded	BANNED VoidArray
-src/l2src/l2_driver.lm2	G22	M75-M86	драйвер запуска и наблюдения: программа, ход, почта, запуск корня, main	open	-	open	Q2
+src/l2src/l2_driver.lm2	G22	M75-M86	драйвер запуска и наблюдения: программа, ход, почта, запуск корня, main	-	-	discarded	CORE 0.4 thread
 src/l2src/lmx_arena.lm2	G1	M1-M10	predef-строки интерфейса менеджера арены	arena	-	discarded	GATE predef:
 src/l2src/lmx_arena.lm2	G2	M11-M13	включения C-заголовков	cdoor	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_arena.lm2	G3	M14-M19	доступ к индексу арены как к встроенному динамическому массиву в заголовке	arena	-	discarded	CORE 0.2 #4
@@ -39,7 +39,7 @@ src/l2src/lmx_arena_blocks.lm2	G3	M3-M8	список блоков арены: х
 src/l2src/lmx_ids.lm2	G1	M1-M3	predef-строки заголовка и состояния таблицы идентификаторов	names	-	discarded	GATE predef:
 src/l2src/lmx_ids.lm2	G2	M4-M5	включения string и stdlib	cdoor	-	queued	PORTING OPEN/MAPPED
 src/l2src/lmx_ids.lm2	G3	M6-M7	затвор таблиц кодов: взять и отдать	names	-	discarded	BANNED lmx_ids
-src/l2src/lmx_ids.lm2	G4	M8-M9	порядок сравнения написаний и признак головы ссылки из одних @	open	-	open	Q3
+src/l2src/lmx_ids.lm2	G4	M8-M9	порядок сравнения написаний и признак головы ссылки из одних @	-	-	discarded	CORE 0.2 #1
 src/l2src/lmx_ids.lm2	G5	M10-M20	числовые коды идентификаторов: рост, выдача, засев, код<->имя, публикация таблицы единицы	names	-	discarded	BANNED lmx_ids
 src/l2src/lmx_reparent.lm2	G1	M1-M6	predef-строки заголовков reparent и смежных модулей	graph	-	discarded	GATE predef:
 src/l2src/lmx_reparent.lm2	G2	M7	включения string и stdlib	cdoor	-	queued	PORTING PARTIAL/MAPPED
@@ -54,7 +54,7 @@ src/l2src/lmx_reparent.lm2	G10	M22	предпроверка графа пере�
 src/l2src/lmx_reparent.lm2	G11	M23	обход переносимого поддерева и отказы цикла, корня исполнения	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\scan	carried	PORTING PARTIAL/MAPPED
 src/l2src/lmx_reparent.lm2	G12	M24-M25	потерянные профили и расширение носителей до неподвижной точки профилей	graph	-	discarded	CORE 0.2 #3
 src/l2src/lmx_reparent.lm2	G13	M26	расширение набора копирования: значение с владельцем вне цепочки копируется	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\context_subject\context_subject_todo_value_place\follow	carried	PORTING PARTIAL/MAPPED
-src/l2src/lmx_reparent.lm2	G14	M27	выбор корней копирования из набора	open	-	open	Q4
+src/l2src/lmx_reparent.lm2	G14	M27	выбор корней копирования из набора	thread	-	discarded	ruling R5
 src/l2src/lmx_reparent.lm2	G15	M28	импорт профилей в вид источника	graph	-	discarded	CORE 0.2 #3
 src/l2src/lmx_reparent.lm2	G16	M29	вид источника как аргумент с проверкой канонического контекста	graph	reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\run	carried	PORTING PARTIAL/MAPPED
 src/l2src/lmx_reparent.lm2	G17	M30	маршрут недостающего профиля	graph	-	discarded	CORE 0.2 #3
@@ -69,16 +69,16 @@ src/l2src/lmx_reparent.lm2	G25	M40	закрытие набора копиров�
 src/l2src/lmx_reparent.lm2	G26	M41	предпроверка переноса дочернего Thread	graph	reparent.lm2:Reparent\child_proposed\preflight | reparent.lm2:Reparent\home_moved_view_proposed_external_prepare\context\subjects	carried	PORTING PARTIAL/MAPPED
 src/l2src/lmx_turn.lm2	G1	M1-M5	predef-строки заголовков хода, почты, потомков, сборки, часов	thread	-	discarded	GATE predef:
 src/l2src/lmx_turn.lm2	G2	M6	исход конца хода: успех, провал, недействителен	thread	turn.lm2:Turn\item_now_body_status\item_to_int\successful	carried	PORTING PARTIAL/MAPPED
-src/l2src/lmx_turn.lm2	G3	M7-M9	тонкие обёртки хода: чтение цикла, конец хода, отказ границы	open	-	open	Q5
+src/l2src/lmx_turn.lm2	G3	M7-M9	тонкие обёртки хода: чтение цикла, конец хода, отказ границы	thread	-	discarded	ruling R5
 src/l2src/lmx_turn.lm2	G4	M10	конец хода: публикация или сброс подготовленного до смены почтового ящика	thread	turn.lm2:Turn\item_now_body_status\finish	carried	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G1	M1-M8	predef-строки заголовков типов, арены, графа	types	-	discarded	GATE predef:
 src/l2src/lmx_types.lm2	G2	M9-M12	включения C-заголовков	cdoor	-	queued	PORTING PARTIAL/MAPPED
-src/l2src/lmx_types.lm2	G3	M13-M14	затвор таблицы типов: взять и отдать	open	-	open	Q6
+src/l2src/lmx_types.lm2	G3	M13-M14	затвор таблицы типов: взять и отдать	types	-	discarded	author 2026-12-06
 src/l2src/lmx_types.lm2	G4	M15-M38	таблица типов по целым кодам: хеши, строки, поиск, выдача кода, откат	types	-	discarded	CORE 0.2 #1
 src/l2src/lmx_types.lm2	G5	M39-M41	общая голова описания: размер, выравнивание, вид полезной нагрузки, описания фиксированных типов	types	types.lm2:Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\build | types.lm2:Types\item\bytes | types.lm2:Types\item\alignment	partial	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G6	M42-M48	строки примитивного профиля: имя, размер, выравнивание, равные поля, ширина	types	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G7	M49-M52	текстовое, системное и отсутствующее описание, строки начальной загрузки семейства	types	types.lm2:Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\build | types.lm2:Types\arena_item\absent	partial	PORTING PARTIAL/MAPPED
-src/l2src/lmx_types.lm2	G8	M53-M58	описания C-двери (c.X): имя, каноническое описание, строки, ссылки начальной загрузки	open	-	open	Q7
+src/l2src/lmx_types.lm2	G8	M53-M58	описания C-двери (c.X): имя, каноническое описание, строки, ссылки начальной загрузки	cdoor	-	queued	CORE 0.4 cdoor
 src/l2src/lmx_types.lm2	G9	M59-M60	готовность семейства при первом запросе и каноническая строка описания	types	types.lm2:Types\arena_to_int\start | types.lm2:Types\arena_canonical\start	partial	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G10	M61-M62	таблица преобразований направленных пар TYPE и поиск пары	types	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G11	M63-M67	описание по целому коду типа, видимость строки, поле по строке, c-описание	types	-	discarded	CORE 0.2 #1
@@ -91,7 +91,7 @@ src/l2src/lmx_types.lm2	G17	M80	описание модели-Структуры
 src/l2src/lmx_types.lm2	G18	M81-M82	разбор описания на конструктор, счёт, оси и элемент	types	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G19	M83-M92	чтение головы описания: размер, выравнивание, вид, элемент массива, отсутствие	types	types.lm2:Types\item\bytes | types.lm2:Types\item\alignment | types.lm2:Types\arena_item\absent | types.lm2:Types\arena_item\pointer	partial	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G20	M93-M97	описания видов записи, ссылки-связи, вычисляемого TYPE, квадратного массива, массива адресов	types	-	queued	PORTING PARTIAL/MAPPED
-src/l2src/lmx_types.lm2	G21	M98	допуск описания требованием по рангу и осям	open	-	open	Q8
+src/l2src/lmx_types.lm2	G21	M98	допуск описания требованием по рангу и осям	binding	-	queued	CORE 0.4 binding
 src/l2src/lmx_types.lm2	G22	M99-M100	описание объявления над головой и разыменование описания указателя	types	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G23	M101-M103	строки над снятой моделью в проходе и обход моделей арены	types	-	queued	PORTING PARTIAL/MAPPED
 src/l2src/lmx_types.lm2	G24	M104-M107	плоские части описания через базовый код и тип по диапазону	types	-	discarded	CORE 0.2 #3
@@ -173,9 +173,9 @@ src/l2src/lmx_walk_values.lm2	G72	M324-M329	запуск кода: форма, �
 src/l2src/lmx_walk_values.lm2	G73	M330	разрешение свободного входа активации по коду слова	binding	-	discarded	BANNED LMX_ID_*
 src/l2src/lmx_walk_values.lm2	G74	M331-M335	форма и маршруты именованных фактических, приём выбранного	binding	-	queued	PORTING OPEN/NEEDS_MAP
 src/l2src/lmx_walk_values.lm2	G75	M336-M337	значение args вызываемого и карта значений для merge	interpreter	-	queued	PORTING OPEN/NEEDS_MAP
-tools/docs_check_fences.lm2	G1	M1-M3	поиск и вырезание ограждений кода для проверки ссылок документов	open	-	open	Q9
-tools/docs_control.lm2	G1	M1-M4	сборка семантики документов: архив, путь, сохранённый источник, docs_semantics_build	open	-	open	Q10
-tools/graph_trans.lm2	G1	M1	включения C-заголовков	cdoor	-	queued	-
+tools/docs_check_fences.lm2	G1	M1-M3	поиск и вырезание ограждений кода для проверки ссылок документов	-	-	outside	CORE 0.3
+tools/docs_control.lm2	G1	M1-M4	сборка семантики документов: архив, путь, сохранённый источник, docs_semantics_build	-	-	outside	CORE 0.3
+tools/graph_trans.lm2	G1	M1	включения C-заголовков	translator	-	queued	CORE 0.4 translator
 tools/graph_trans.lm2	G2	M2-M4	predef-строки модулей графа, переписывания, инструмента	tool	-	discarded	GATE predef:
-tools/graph_trans.lm2	G3	M5-M13	входы и main инструмента графа: parser, builder, интерпретатор и эмиттер одной программой	tool	-	queued	CORE 0.3
-tools/migrate.lm2	G1	M1-M7	миграция записей с двоеточием по переписи транслятора: места, пути, отчёт, запись	open	-	open	Q11
+tools/graph_trans.lm2	G3	M5-M13	входы и main инструмента графа: parser, builder, интерпретатор и эмиттер одной программой	translator	-	queued	Opus, review; CORE 0.4 translator
+tools/migrate.lm2	G1	M1-M7	миграция записей с двоеточием по переписи транслятора: места, пути, отчёт, запись	-	-	discarded	CORE 0.3

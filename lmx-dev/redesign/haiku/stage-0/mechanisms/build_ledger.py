@@ -18,12 +18,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 LEDGER = os.path.abspath(os.path.join(HERE, "..", "..", "MODULE-LEDGER.md"))
 BANNED = os.path.join(ROOT, "lmx-dev", "gate", "BANNED.txt")
+DISPOSITIONS = os.path.join(ROOT, "lmx-dev", "redesign", "sonnet", "stage-0", "DISPOSITIONS.tsv")
 BEGIN = "<!-- stage-0 section 2 begin -->"
 END = "<!-- stage-0 section 2 end -->"
 HEADER = ["module", "group", "items", "purpose", "component", "draft", "disposition", "basis"]
-ORDER = ["carried", "partial", "queued", "discarded", "open"]
+ORDER = ["carried", "partial", "queued", "discarded", "outside", "open"]
 DISPO = {"carried": "перенесено", "partial": "частично", "queued": "в очереди",
-         "discarded": "отброшено", "open": "открыто"}
+         "discarded": "отброшено", "outside": "вне ядра", "open": "открыто"}
 COMPONENT_TEXT = {"open": "— (открыто)", "tool": "`tool` (инструменты)", "-": "—"}
 ITEM = re.compile(r"^M(\d+)(?:-M(\d+))?$")
 
@@ -127,13 +128,20 @@ def load_units():
     return units, old_modules, text
 
 
+def item_ids(items):
+    ids = []
+    for token in items.split(","):
+        m = ITEM.match(token)
+        if not m:
+            fail("bad items %r" % items)
+        first = int(m.group(1))
+        last = int(m.group(2) or m.group(1))
+        ids.extend("M%d" % i for i in range(first, last + 1))
+    return ids
+
+
 def items_range(item_lines, module, items):
-    m = ITEM.match(items)
-    if not m:
-        fail("bad items %r" % items)
-    first = int(m.group(1))
-    last = int(m.group(2) or m.group(1))
-    ids = ["M%d" % i for i in range(first, last + 1)]
+    ids = item_ids(items)
     spans = []
     for item in ids:
         if item not in item_lines.get(module, {}):
@@ -150,10 +158,11 @@ def render_basis(row, banned, home):
         return "вопрос %s" % qlabel(row["batch"], basis)
     if basis == "-":
         return "основание не указано"
-    if basis.startswith("CORE 0.2 #"):
-        return "CORE §0.2, пункт %s" % basis.split("#", 1)[1]
-    if basis.startswith("CORE 0.3"):
+    if basis == "CORE 0.3":
         return "CORE §0.3 (инструмент сборки)"
+    match = re.fullmatch(r"CORE 0\.2 #(\d+)", basis)
+    if match:
+        return "CORE §0.2, пункт %s" % match.group(1)
     if basis.startswith("BANNED "):
         ident = basis[len("BANNED "):]
         number = banned.get(ident)
@@ -164,7 +173,7 @@ def render_basis(row, banned, home):
         return "ворота: `predef:` (план, раздел 3)"
     if basis.startswith("PORTING "):
         return "PORTING.md: %s" % basis[len("PORTING "):]
-    fail("unknown basis %r" % basis)
+    return basis
 
 
 def qlabel(batch, qid):
@@ -175,10 +184,34 @@ def cell(text):
     return text.replace("|", "\\|").replace("\n", " ")
 
 
+DISP_HEADER = ["module", "group", "items", "purpose", "disposition", "component", "draft", "rule", "basis",
+               "norm", "note", "question"]
+
+
+def check_dispositions(groups):
+    rows = read_tsv(DISPOSITIONS)
+    if rows[0] != DISP_HEADER:
+        fail("DISPOSITIONS.tsv has an unexpected header")
+    for row in rows[1:]:
+        if len(row) != 12:
+            fail("DISPOSITIONS.tsv: a row with %d cells" % len(row))
+        record = dict(zip(DISP_HEADER, row))
+        match = [r for r in groups.get(record["module"], [])
+                 if r["group"] == record["group"] and r["items"] == record["items"]]
+        if len(match) != 1:
+            fail("DISPOSITIONS row %s %s %s has no single batch row"
+                 % (record["module"], record["group"], record["items"]))
+        for field in ("purpose", "disposition", "component", "draft", "basis"):
+            if match[0][field] != record[field]:
+                fail("batch and DISPOSITIONS differ in %s: %s %s" % (field, record["module"], record["group"]))
+    print("dispositions checked:", len(rows) - 1)
+
+
 def main():
     item_lines = load_item_lines()
     banned = load_banned()
     groups, questions, home = load_batches()
+    check_dispositions(groups)
     units, old_modules, ledger_text = load_units()
 
     frozen = sorted(groups)
@@ -191,11 +224,12 @@ def main():
         fail("the batches and the item line table name different modules")
     for module in frozen:
         total = len(item_lines[module])
-        covered = set()
+        listed = []
         for row in groups[module]:
-            m = ITEM.match(row["items"])
-            for i in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1):
-                covered.add("M%d" % i)
+            listed.extend(item_ids(row["items"]))
+        if len(listed) != len(set(listed)):
+            fail("%s: an item is in two groups" % module)
+        covered = set(listed)
         if covered != set(item_lines[module]):
             fail("%s: the groups do not cover the items exactly" % module)
         if len(covered) != total:
@@ -232,6 +266,7 @@ def main():
     add("- **Компонент** — из таблицы §0.4 [CORE](../../../docs/spec/CORE.md#components); «—» — компонента нет.")
     add("- **Основание**: `CORE §0.2, пункт n` — пункт запрета; `BANNED.txt:N` — строка списка запретов; "
         "`PORTING.md: …` — состояние переноса; `вопрос Qn` — открытый вопрос.")
+    add("- **Решения этапа 0** (Sonnet, `lmx-dev/redesign/sonnet/stage-0/DISPOSITIONS.tsv`): исход, компонент, модуль черновика и основание перенесены из файла; нормы (колонка `norm`) и пояснения (`note`) остаются в нём и в опись не копируются.")
     add("")
     add("### Итог")
     add("")
@@ -243,13 +278,13 @@ def main():
     add("")
     add("### Сводка по модулям")
     add("")
-    add("| Модуль | Групп | Элементов | Перенесено | Частично | В очереди | Отброшено | Открыто |")
-    add("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    add("| Модуль | Групп | Элементов | Перенесено | Частично | В очереди | Отброшено | Вне ядра | Открыто |")
+    add("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for module in frozen:
         c = counts[module]
-        add("| `%s` | %d | %d | %d | %d | %d | %d | %d |"
+        add("| `%s` | %d | %d | %d | %d | %d | %d | %d | %d |"
             % (module, len(groups[module]), len(item_lines[module]), c["carried"], c["partial"], c["queued"],
-               c["discarded"], c["open"]))
+               c["discarded"], c["outside"], c["open"]))
     add("")
     add("### Модули вне замороженного этапа (%d)" % len(units))
     add("")
@@ -281,7 +316,7 @@ def main():
     add("")
     add("### Суждения исполнителей, которые надо проверить")
     add("")
-    add("Сообщения пакетов; структурно проверены, по существу не перечитывались.")
+    add("Сообщения пакетов; структурно проверены, по существу не перечитывались. Вопросы, на которые они ссылаются, закрыты решениями DISPOSITIONS (этап 0, Sonnet, `1e14fb698`); групп без основания не осталось.")
     add("")
     for text in JUDGEMENTS:
         add("- %s" % text)
@@ -296,9 +331,9 @@ def main():
         c = counts[module]
         add("#### `%s`" % module)
         add("")
-        add("Групп: %d; элементов: %d; перенесено %d, частично %d, в очереди %d, отброшено %d, открыто %d."
+        add("Групп: %d; элементов: %d; перенесено %d, частично %d, в очереди %d, отброшено %d, вне ядра %d, открыто %d."
             % (len(groups[module]), len(item_lines[module]), c["carried"], c["partial"], c["queued"], c["discarded"],
-               c["open"]))
+               c["outside"], c["open"]))
         add("")
         add("| Группа | Строки | Элементы | Назначение | Компонент | Модуль черновика | Исход | Основание |")
         add("| --- | ---: | --- | --- | --- | --- | --- | --- |")
@@ -319,7 +354,7 @@ def main():
                 if home_module != module and (row["batch"], row["basis"]) not in [(c[0], c[1]) for c in cited]:
                     cited.append((row["batch"], row["basis"], text, home_module))
         if own or cited:
-            add("Открытые вопросы:")
+            add("Вопросы пакетов (группы, которые на них ссылались, решены: см. таблицу модуля):")
             add("")
             for qid, text in own:
                 add("- **%s.** %s" % (qlabel(number_of[module], qid), text))

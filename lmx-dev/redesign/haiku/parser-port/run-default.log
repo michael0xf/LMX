@@ -1,9 +1,8 @@
 ignore-const: False
 definitions: 367 fn: 295 sub: 72 without CODE: 0
-root Parser  definitions 311 groups 259 merged  36 by2 251 by5   8 4a  54 4b  26 4q  17 8 1 open groups 1
+root Parser  definitions 311 groups 259 merged  36 by2 251 by5   8 4a  54 4b  26 4q  17 8 1 open groups 0
 root Scan    definitions  16 groups   7 merged   3 by2   7 by5   0 4a   2 4b   0 4q   0 8 0 open groups 0
 root Text    definitions  15 groups   8 merged   2 by2   8 by5   0 4a   1 4b   0 4q   0 8 0 open groups 0
 root Arena   definitions   9 groups   7 merged   2 by2   7 by5   0 4a   1 4b   0 4q   0 8 0 open groups 0
 root Memory  definitions  16 groups  15 merged   1 by2  14 by5   1 4a   2 4b   2 4q   1 8 0 open groups 0
-groups: 296 definitions: 367 open definitions: 1
-OPEN G125 Parser dump_indent_ref_LmP0Dump_size_t ['dump_indent'] | rule 8 reading: no sibling group to compare, so all input types were added (confirm)
+groups: 296 definitions: 367 open definitions: 0

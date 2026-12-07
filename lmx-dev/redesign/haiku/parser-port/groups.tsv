@@ -123,7 +123,7 @@ G121	Parser	document_token_pointer_next_pointer	c.LmP0Document@ document, const:
 G122	Parser	dump	c.LmP0Dump@ dump	-	1	2	-	-	dump_delete
 G123	Parser	dump_extra	c.LmP0Dump@ dump, size_t extra	int	1	2	-	-	dump_reserve
 G124	Parser	dump_field_count	c.LmP0Dump@ dump, size_t field_count	-	1	2	-	-	dump_append_field_count_line
-G125	Parser	dump_indent_ref_LmP0Dump_size_t	c.LmP0Dump@ dump, size_t indent	-	1	2	8	rule 8 reading: no sibling group to compare, so all input types were added (confirm)	dump_indent
+G125	Parser	dump_indent_ref_LmP0Dump_size_t	c.LmP0Dump@ dump, size_t indent	-	1	2	8	-	dump_indent
 G126	Parser	dump_p0_node_indent	c.LmP0Dump@ dump, const: c.LmP0Node@ p0_node, size_t indent	-	1	2	-	-	dump_node
 G127	Parser	dump_stack	c.LmP0Dump@ dump, c.LmOwnPtrStack@ stack	-	1	2	-	-	dump_run
 G128	Parser	dump_text_byte_count	c.LmP0Dump@ dump, const: char@ text, size_t byte_count	-	1	2	-	-	dump_append

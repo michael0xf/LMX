@@ -16,7 +16,7 @@
 | `Memory` | `p0_own.lm2`: остальные аллокаторы | 16 | 15 | 1 | 14 | 1 |
 | **всего** | | **367** | **296** | **44** | **287** | **9** |
 
-Переименования: суффикс `_to_` (шаг 4a) у 60 групп; типы входов (шаг 4b) у 28; квалификатор в имени (4q) у 18; правило 8 у 1. Открытых групп: 1 (раздел 3, пункт 1).
+Переименования: суффикс `_to_` (шаг 4a) у 60 групп; типы входов (шаг 4b) у 28; квалификатор в имени (4q) у 18; правило 8 у 1. Открытых групп: 0. Правило 8 для `dump_indent` подтверждено Опусом (раздел 3, пункт 1).
 
 ## 2. Решения Опуса, применённые в версии 2
 
@@ -26,17 +26,22 @@
 - **Корни модулей.** `Parser` для `p0_parser`, `Scan` для `p0_scan`, `Text` для `p0_text`. Аллокаторы `p0_own` идут в `Arena`, если их DATA содержит `c.LmOwnArena@` (9 определений), и в `Memory` в остальных случаях (16). Определений `p0_own` вне аллокаторов нет.
 - **Охват порта.** Все 367 определений четырёх файлов.
 
-## 3. Открытые строки (решает Опус)
+## 3. Решения Опуса по открытым строкам и ответ по `should_fail`
 
-**1. Правило 8: `dump_indent`** (`p0_parser.lm2:8425`). Имя группы `dump_indent` совпало с именем метода. Правило 8 даёт суффикс `_to_<тип результата>` только группе с результатом. У этой группы результата нет, и соседней группы для сравнения нет, поэтому правило 4 здесь не выбирает. Я прочёл «затем типы входов» как типы всех входов: `dump_indent_ref_LmP0Dump_size_t`. Нужно подтвердить это прочтение или назвать другое правило.
+**1. Правило 8: `dump_indent`** (`p0_parser.lm2:8425`). Подтверждено Опусом: типы всех входов. Имя группы: `dump_indent_ref_LmP0Dump_size_t`. Открытых групп после этого нет.
 
-Открытая группа:
+**2. Стек указателей не аллокатор** (решение Опуса). Порт записывает его как LMX-массив указателей `[]@` на группе `Arrays` черновика (`lmx-dev/kernel-draft/kernel/arrays.lm2`: `reserve` на строке 198, `resize` на 236, `put` на 278). Отдельный модуль Stack не портируется. Девять определений `ptr_stack_*` остаются строками таблицы для учёта, но групп `Memory` для них нет. Какой метод `Arrays` заменяет каждый `ptr_stack_*`, — открытый вопрос проекта этапа 2:
 
-| группа | корень | имя | методы (файл:строка) |
-|---|---|---|---|
-| G125 | Parser | `dump_indent_ref_LmP0Dump_size_t` | `dump_indent` (parser:8425) |
 
-**2. Аллокаторы или нет: 10 определений в `Memory`.** По правилу «аллокатор `lm_own_*`» они отнесены к `Memory`: девять определений `lm_own_ptr_stack_*` (стек указателей) и `lm_own_should_fail` (проверка отказа при выделении). Если стек указателей не является аллокатором, его определения идут в `Parser`: таблица меняется только в корне и в группах этих строк. Строки:
+**2a. Что делает `should_fail` (ответ Опусу; решение за Опусом).** `lm_own_should_fail` (`p0_own.lm2:7–18`) — **тестовый шов, встроенный в путь выделения; реального пути отказа он не содержит.**
+
+- Вызовы: `p0_own.lm2:21` в `lm_own_new_zero` (строки 20–24) и `p0_own.lm2:27` в `lm_own_resize` (строки 26–33). Оба стоят перед `c.calloc` и `c.realloc`: при ненулевом ответе функция возвращает `0` (отказ). Отдельный счётчик `lm_own_absorb_fails` читается в `lm_own_arena_absorb` (`p0_own.lm2:248`).
+- Тело: если `lm_own_alloc_fails` не ноль, он уменьшается и функция возвращает 1; если `lm_own_ok_left` равен 0, возвращает 1; если `lm_own_ok_left` больше 0, он уменьшается; во всех остальных случаях возвращает 0.
+- Значения по умолчанию задаёт сборка: `int: lm_own_alloc_fails 0`, `int: lm_own_ok_left -1`, `int: lm_own_absorb_fails 0` (генераторы `selfbuild/tools/build.lm2:4440` и `tools/l2/build.lm2:2729`; сгенерированный C: `lm1/build/own.lm1.c:5–7`, `lm1/build/l1trans.lm1.c:5–7`). При этих значениях хук всегда возвращает 0, отказ не происходит.
+- Единственный писатель ячеек в дереве — тестовый C-харнесс `tests/vm/patha/own_harness_main.c`: строки 55–56 сбрасывают ячейки; строки 95–102 ставят `lm_own_alloc_fails = 1`, проверяют, что следующее `lm_own_new_zero` возвращает `NULL` и счётчик расходуется, затем восстанавливают значения. Записи в `lm_own_absorb_fails` в тестах нет.
+- Вывод: хук — тестовый шов. В рабочем пути P0 его ячейки не меняются. Для порта он не переносится вместе с аллокатором; если нужна проверка отказа выделения, её придётся задать в тестах порта. Это решение за Опусом.
+
+Строки под `Memory` в таблице: девять `ptr_stack_*` (по решению 2 переходят на `Arrays`, их методы — открытый вопрос этапа 2) и `should_fail` (ответ 2a):
 
 | строка | метод | группа | новый путь |
 |---|---|---|---|
@@ -329,7 +334,7 @@
 | | методы: `dump_reserve` | | | | | | |
 | G124 | Parser | `dump_field_count` | `c.LmP0Dump@ dump, size_t field_count` | — | 1 | 2 | - |
 | | методы: `dump_append_field_count_line` | | | | | | |
-| G125 | Parser | `dump_indent_ref_LmP0Dump_size_t` | `c.LmP0Dump@ dump, size_t indent` | — | 1 | 2,8 | открыто |
+| G125 | Parser | `dump_indent_ref_LmP0Dump_size_t` | `c.LmP0Dump@ dump, size_t indent` | — | 1 | 2,8 | - |
 | | методы: `dump_indent` | | | | | | |
 | G126 | Parser | `dump_p0_node_indent` | `c.LmP0Dump@ dump, const: c.LmP0Node@ p0_node, size_t indent` | — | 1 | 2 | - |
 | | методы: `dump_node` | | | | | | |
@@ -976,7 +981,7 @@
 | parser | 8386 | fn | `lm_p0_dump_reserve` | `dump_reserve` | Parser | G123 | `dump_extra` | `Parser\dump_extra\dump_reserve` | 9,2 | - |
 | parser | 8411 | sub | `lm_p0_dump_append` | `dump_append` | Parser | G128 | `dump_text_byte_count` | `Parser\dump_text_byte_count\dump_append` | 9,2 | - |
 | parser | 8420 | sub | `lm_p0_dump_append_cstr` | `dump_append_cstr` | Parser | G130 | `dump_text_const_ref_char` | `Parser\dump_text_const_ref_char\dump_append_cstr` | 9,2,4b,4q | - |
-| parser | 8425 | sub | `lm_p0_dump_indent` | `dump_indent` | Parser | G125 | `dump_indent_ref_LmP0Dump_size_t` | `Parser\dump_indent_ref_LmP0Dump_size_t\dump_indent` | 9,2,8 | ◆ |
+| parser | 8425 | sub | `lm_p0_dump_indent` | `dump_indent` | Parser | G125 | `dump_indent_ref_LmP0Dump_size_t` | `Parser\dump_indent_ref_LmP0Dump_size_t\dump_indent` | 9,2,8 | - |
 | parser | 8435 | sub | `lm_p0_dump_text` | `dump_text` | Parser | G129 | `dump_text_const_ref_LmP0Text` | `Parser\dump_text_const_ref_LmP0Text\dump_text` | 9,2,4b,4q | - |
 | parser | 8444 | fn | `lm_p0_dump_frame_new` | `dump_frame_new` | Parser | G165 | `phase_indent` | `Parser\phase_indent\dump_frame_new` | 9,2 | - |
 | parser | 8455 | fn | `lm_p0_dump_push_frame` | `dump_push_frame` | Parser | G201 | `stack_frame_ref_LmP0DumpFrame_to_int` | `Parser\stack_frame_ref_LmP0DumpFrame_to_int\dump_push_frame` | 9,2,4a,4b | - |

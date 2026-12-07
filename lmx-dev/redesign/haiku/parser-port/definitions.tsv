@@ -295,7 +295,7 @@ parser	8381	sub	lm_p0_free	free	@ ptr	-	Parser	G169	ptr	Parser\ptr\free	9,2	-
 parser	8386	fn	lm_p0_dump_reserve	dump_reserve	c.LmP0Dump@ dump, size_t extra	int	Parser	G123	dump_extra	Parser\dump_extra\dump_reserve	9,2	-
 parser	8411	sub	lm_p0_dump_append	dump_append	c.LmP0Dump@ dump, const: char@ text, size_t byte_count	-	Parser	G128	dump_text_byte_count	Parser\dump_text_byte_count\dump_append	9,2	-
 parser	8420	sub	lm_p0_dump_append_cstr	dump_append_cstr	c.LmP0Dump@ dump, const: char@ text	-	Parser	G130	dump_text_const_ref_char	Parser\dump_text_const_ref_char\dump_append_cstr	9,2,4b,4q	-
-parser	8425	sub	lm_p0_dump_indent	dump_indent	c.LmP0Dump@ dump, size_t indent	-	Parser	G125	dump_indent_ref_LmP0Dump_size_t	Parser\dump_indent_ref_LmP0Dump_size_t\dump_indent	9,2,8	rule 8 reading: no sibling group to compare, so all input types were added (confirm)
+parser	8425	sub	lm_p0_dump_indent	dump_indent	c.LmP0Dump@ dump, size_t indent	-	Parser	G125	dump_indent_ref_LmP0Dump_size_t	Parser\dump_indent_ref_LmP0Dump_size_t\dump_indent	9,2,8	-
 parser	8435	sub	lm_p0_dump_text	dump_text	c.LmP0Dump@ dump, const: c.LmP0Text@ text	-	Parser	G129	dump_text_const_ref_LmP0Text	Parser\dump_text_const_ref_LmP0Text\dump_text	9,2,4b,4q	-
 parser	8444	fn	lm_p0_dump_frame_new	dump_frame_new	int phase, size_t indent	c.LmP0DumpFrame@	Parser	G165	phase_indent	Parser\phase_indent\dump_frame_new	9,2	-
 parser	8455	fn	lm_p0_dump_push_frame	dump_push_frame	c.LmOwnPtrStack@ stack, c.LmP0DumpFrame@ frame	int	Parser	G201	stack_frame_ref_LmP0DumpFrame_to_int	Parser\stack_frame_ref_LmP0DumpFrame_to_int\dump_push_frame	9,2,4a,4b	-

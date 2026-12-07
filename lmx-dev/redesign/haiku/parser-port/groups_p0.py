@@ -248,9 +248,8 @@ def build():
                     g["name"] = g["name"] + "_to_" + typename(*g["res"])
                 if g["name"] in words or g["name"] in methods:
                     all_types = "".join("_" + typename(q, t) for (q, t, _) in g["inputs"])
+                    # confirmed by the lead (90fb3be1c): no sibling group to compare, so all input types are added
                     g["name"] = g["base"] + all_types + ("_to_" + typename(*g["res"]) if g["res"] is not None else "")
-                    g["open"].append("rule 8 reading: no sibling group to compare, so all input types were added "
-                                     "(confirm)")
                 if g["name"] in words or g["name"] in methods:
                     g["open"].append("rule 8: the name still equals a word or a method name")
             names_in_group = [m["method"] for m in g["members"]]

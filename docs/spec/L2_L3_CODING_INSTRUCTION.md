@@ -340,6 +340,12 @@ actual, as in `f(a, 1 + 1, c)`. Without the commas that call is the same, becaus
 immediate neighbours; the comma is for reading and as a safeguard. A semicolon is written only to close a
 short form such as a named actual `x := 1`. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только поотому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в кодепиши нормально через пробелы (разрешена запятая для читаемости и длястраховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе --не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны соседей».
 
+**Closing several levels.** A dedent closes any number of levels, and no marker is required. Where a line
+leaves more than one level at once, code puts a blank line before it; a fence `---` or `end:` is written only
+in a complex inner case where a blank line would not show which level closes. A dedent by one level needs
+nothing. The former parser, still used
+as a second grammar check, needs exactly this. The author, 7 December 2026: «лучше всего в таких случаях закрывать уровни пустой строкой и только если это какой-то сложный внутренний вариант -- закрывать "---" или "end:"» and «отсутствие закрытия одного уровня старый парсер пропускает -- все подряд закрывать не надо».
+
 The same parser/checker boundary applies to the Python checks and the new kernel. The author's unfenced
 `if/else/return` example parses, translates and runs with the return in the enclosing block
 ([clarification and plan](../../work_plan.md#parser-semantic-closure-20261206)).

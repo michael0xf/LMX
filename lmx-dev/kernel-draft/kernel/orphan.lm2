@@ -83,6 +83,15 @@ Orphan:
                 return: status\invalid
             if: placing != 0 && Service\registration\registrable(arena; registry; child; child_arena) != 0
                 return: status\invalid
+            # the first change is the reservation of the room of the move: the members array of the owner and the registry; it allocates and
+            # changes no visible state, so the steps after it find their room ready
+            @c.lmx: owner_children Thread\references\children(owner)
+            if: Arrays\size\reserve(arena; owner_children; owner_children\length + 1U) != 0
+                return: status\invalid
+            if: placing != 0
+                @c.ServiceFields: registry_fields Service\reference\fields(registry)
+                if: Service\allocation\reserve(arena; registry; \registry_fields\count + 1U) != Service\status\ok
+                    return: status\invalid
             # the changes have no checks and no rollback
             Thread\pair\remove(previous; child)
             Thread\membership\append(arena; owner; child)

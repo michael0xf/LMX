@@ -86,6 +86,21 @@ ArrayCheck:
             return: 23
         if: Arrays\size\resize(arena; d; 12U) != 0 || Arrays\reserve_query\find(arena; d) != 0
             return: 25
+        # sys\reserve: the capacity grows, the length, the elements and the descriptor stay, and growth inside the reserve allocates nothing
+        @c.lmx: e Arrays\value\create(arena; dynamic; parent; 6U; @source[0])
+        if: e = 0 || Arrays\capacity\read(arena; e; @answer) != 0 || answer != 6U
+            return: 26
+        @: before e\storage
+        if: Arrays\size\reserve(arena; e; 5U) != 0 || e\storage != before || e\length != 6U || Arrays\reserve_query\find(arena; e) != 0
+            return: 27
+        if: Arrays\size\reserve(arena; e; 7U) != 0 || e\storage = before || e\length != 6U || e\parent != parent || Records\address\type_of((cast: (@byte) e)) != dynamic
+            return: 28
+        values := (cast: (@int) e\storage)
+        if: values[0] != 1 || values[5] != 6 || Arrays\capacity\read(arena; e; @answer) != 0 || answer < 7U || answer % 3U != 0U || Arrays\reserve_query\find(arena; e) = 0
+            return: 29
+        @: reserved e\storage
+        if: Arrays\size\resize(arena; e; 9U) != 0 || e\length != 9U || e\storage != reserved || Arrays\size\reserve(arena; e; 9U) != 0 || e\storage != reserved
+            return: 30
         Arena\owner\release(arena)
         return: 0
     ---

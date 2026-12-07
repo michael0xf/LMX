@@ -93,6 +93,27 @@ Child:
                     return: status\invalid
                 row := (cast: (@c.lmx) \entry\next)
             return: status\ok
+        provide:
+            @c.ThreadFields: fields Thread\value\fields(parent)
+            @c.lmx: registry Thread\references\service(parent)
+            size_t: rows 0U
+            @c.lmx: counted (cast: (@c.lmx) \fields\prepared)
+            while: counted != 0
+                @c.ReservationFields: counted_entry (cast: (@c.ReservationFields) counted\storage)
+                rows += 1U
+                counted := (cast: (@c.lmx) \counted_entry\next)
+            if: rows = 0U
+                return: status\ok
+            # the first change of a publication is the reservation of the room of every row: the capacity of the members array and of the
+            # registry; it allocates and changes no visible state (length, content, links), so the rows below find their room ready
+            @c.lmx: children Thread\references\children(parent)
+            if: Arrays\size\reserve(arena; children; children\length + rows) != 0
+                return: status\invalid
+            if: registry != 0
+                @c.ServiceFields: registry_fields Service\reference\fields(registry)
+                if: Service\allocation\reserve(arena; registry; \registry_fields\count + rows) != Service\status\ok
+                    return: status\invalid
+            return: status\ok
         commit:
             @c.ThreadFields: fields Thread\value\fields(parent)
             @c.lmx: registry Thread\references\service(parent)
@@ -102,7 +123,7 @@ Child:
                 @c.lmx: next (cast: (@c.lmx) \entry\next)
                 @c.lmx: child (cast: (@c.lmx) \entry\thread)
                 @c.KernelArena: child_arena (cast: (@c.KernelArena) \entry\arena)
-                # the one refusal left is the growth of an array running out of memory; a row stays prepared until it is committed
+                # the room is reserved by provide; what can still run out of memory is the record of a registration (see DECISIONS)
                 if: Thread\membership\append(arena; parent; child) != 0
                     return: status\invalid
                 if: registry != 0 && Service\registration\place(arena; registry; child; child_arena) != 0
@@ -119,6 +140,9 @@ Child:
             int: admission publishable()
             if: admission != status\ok
                 return: admission
+            int: provided provide()
+            if: provided != status\ok
+                return: provided
             return: commit()
     owner:
         @c.lmx: parent

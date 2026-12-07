@@ -197,13 +197,14 @@ Arrays:
         @c.lmx: item
         size_t: count
         return: int
-        resize:
+        reserve:
+            # sys\reserve(S, n): the capacity of a dynamic Array becomes at least count; its length and its elements stay
             if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
                 return: 1
             @c.lmx: description Records\address\type_of((cast: (@byte) item))
             size_t: product 0U
             size_t: unknown 0U
-            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U || constraint\admits(arena; description; count) = 0
+            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U
                 return: 1
             @c.lmx: target element\dense(arena; description)
             if: target = 0
@@ -213,11 +214,7 @@ Arrays:
             if: capacity\read(arena; item; @old_capacity) != 0
                 return: 1
             if: count <= old_capacity
-                if: reserve\put(arena; item; old_capacity; count) != 0
-                    return: 1
-                item\length := count
                 return: 0
-            ---
             size_t: new_capacity count
             if: old_capacity <= (cast: (size_t) -1) / 2U && new_capacity < old_capacity * 2U
                 new_capacity := old_capacity * 2U
@@ -226,7 +223,6 @@ Arrays:
                 if: new_capacity > (cast: (size_t) -1) - padding
                     return: 1
                 new_capacity += padding
-            ---
             if: item_size = 0U || new_capacity > (cast: (size_t) -1) / item_size
                 return: 1
             @byte: backing Arena\request\allocate(arena; new_capacity * item_size; Types\description\alignment(target))
@@ -234,9 +230,30 @@ Arrays:
                 return: 1
             if: item\length != 0U
                 c.memcpy(backing; item\storage; item\length * item_size)
-            if: reserve\put(arena; item; new_capacity; count) != 0
+            # the module path: inside this group the bare name reserve is this method, not the group of the capacity entries
+            if: Arrays\reserve\put(arena; item; new_capacity; item\length) != 0
                 return: 1
             item\storage := backing
+            return: 0
+        resize:
+            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
+                return: 1
+            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            size_t: product 0U
+            size_t: unknown 0U
+            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U || constraint\admits(arena; description; count) = 0
+                return: 1
+            size_t: old_capacity 0U
+            if: capacity\read(arena; item; @old_capacity) != 0
+                return: 1
+            # growth reserves the capacity first (the length stays); the new length follows inside the capacity
+            if: count > old_capacity && reserve() != 0
+                return: 1
+            size_t: new_capacity 0U
+            if: capacity\read(arena; item; @new_capacity) != 0
+                return: 1
+            if: Arrays\reserve\put(arena; item; new_capacity; count) != 0
+                return: 1
             item\length := count
             return: 0
     ---

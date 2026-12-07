@@ -270,30 +270,25 @@ Thread:
         return: int
         move:
             @c.ThreadFields: fields value\fields(child)
-            if: fields = 0 || parent = child || parent = 0
+            if: fields = 0 || parent = 0
                 return: status\invalid
             @c.lmx: previous (cast: (@c.lmx) \fields\parent)
-            if: previous = parent || pair\contains(parent; child) != 0
+            if: previous = parent
                 return: status\invalid
-            if: Reparent\pair\preflight(child; parent) != 0
-                return: status\owner_refused
             @c.KernelArena: arena storage\arena(parent)
-            if: previous = 0
-                return: membership\add(arena; parent; child)
-            if: pair\contains(previous; child) = 0
+            int: admission membership\addable(arena; parent; child)
+            if: admission != status\ok
+                return: admission
+            if: previous != 0 && pair\contains(previous; child) = 0
                 return: status\invalid
+            # the first change is the reservation of the room in the new parent: it allocates and changes no visible state
             @c.lmx: children references\children(parent)
-            if: children = 0 || arena = 0 || Arena\value\owns(arena; (cast: (@byte) children)) = 0
+            if: Arrays\size\reserve(arena; children; children\length + 1U) != 0
                 return: status\invalid
-            size_t: count children\length
-            if: count = (cast: (size_t) -1) || Arrays\size\resize(arena; children; count + 1U) != 0
-                return: status\invalid
-            @@: values (cast: (@@) children\storage)
-            values[count] := child
-            # the child is a member of previous (checked above), so the removal has nothing to refuse
-            pair\remove(previous; child)
-            \fields\parent := parent
-            return: status\ok
+            # the child is a member of previous (checked above) and the room is reserved: the changes below have nothing to refuse
+            if: previous != 0
+                pair\remove(previous; child)
+            return: membership\append(arena; parent; child)
     control:
         @c.lmx: item
         return: int

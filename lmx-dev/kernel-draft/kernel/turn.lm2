@@ -33,7 +33,10 @@ Turn:
                 if: Child\owner\discard(item) != 0
                     return: 1
             else:
-                if: Child\publication\publishable(item; arena) != 0
+                # a refused publication changes nothing; the turn then drops the prepared list itself, as the executor does (CORE 7: a failed
+                # turn discards its unpublished work). The reservation of the room is the first change: it comes before the post box moves
+                if: Child\publication\publishable(item; arena) != 0 || Child\publication\provide(item; arena) != 0
+                    Child\owner\drop_prepared(item)
                     return: 1
                 Post\box\publish(mail)
                 if: Child\publication\commit(item; arena) != 0

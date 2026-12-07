@@ -7,7 +7,7 @@ ProcessDeadline:
         size_t: deadline
         return: @c.lmx
         arm:
-            if: arena = 0 || arena\ready = 0 || deadline = 0U
+            if: deadline = 0U
                 return: 0
             size_t: wait Clock\waiting\milliseconds(deadline; Clock\word\now())
             size_t: maximum (cast: (size_t) c.UINT_MAX) - 1U
@@ -55,8 +55,6 @@ ProcessDeadline:
                 return: 0
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
-            if: handle = 0 || callback = 0
-                return: 1
             c.__atomic_store_n(fields\signaled; 1; c.__ATOMIC_RELEASE)
             if: Platform\joining\join(handle) != 0
                 return: 1

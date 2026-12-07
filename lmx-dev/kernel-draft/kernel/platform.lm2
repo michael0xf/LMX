@@ -20,6 +20,8 @@ os:
                 uint: ms
                 return: int
                 milliseconds:
+                    if: ms = 0U
+                        return: running\yield()
                     c.Sleep(ms)
                     return: 0
             carrier:
@@ -40,9 +42,6 @@ os:
                 return: int
                 join:
                     @c.HANDLE: slot (cast: (@c.HANDLE) carrier)
-                    @: held (cast: (@) \slot)
-                    if: held = 0
-                        return: 1
                     ulong: waited (cast: (ulong) c.WaitForSingleObject(\slot; c.INFINITE))
                     ulong: done (cast: (ulong) c.WAIT_OBJECT_0)
                     if: waited != done
@@ -60,7 +59,6 @@ os:
         include: "<pthread.h>"
         include: "<sched.h>"
         include: "<time.h>"
-        include: "<errno.h>"
         include: "<unistd.h>"
         Platform:
             thread:
@@ -85,15 +83,9 @@ os:
                     if: ms = 0U
                         return: running\yield()
                     c.timespec: interval sys\c\zero(c.timespec)
-                    c.timespec: remaining sys\c\zero(c.timespec)
                     interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
                     interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
-                    int: code c.nanosleep(@interval; @remaining)
-                    while: code != 0
-                        if: c.errno != c.EINTR
-                            return: 1
-                        c.memcpy(@interval; @remaining; c.sizeof(c.timespec))
-                        code := c.nanosleep(@interval; @remaining)
+                    c.nanosleep(@interval; c.NULL)
                     return: 0
             carrier:
                 return: @

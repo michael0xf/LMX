@@ -82,6 +82,8 @@ RunningCheck:
             return: 5
         if: Clock\stamp_age\read(1U; 0U) != 0U || Clock\stamp_age\read((cast: (ulong) -1); 0U) != 1U || Clock\stamp_age\read(100U; 120U) != 20U
             return: 18
+        if: Clock\stamp_age\read(1U; 0U) >= 100U || Clock\stamp_age\read(1U; 1U) >= 100U
+            return: 28
         @c.KernelArena: arena Arena\configuration\create(4096U)
         if: arena = 0 || Types\arena\start(arena) != 0
             return: 6
@@ -89,6 +91,9 @@ RunningCheck:
         @c.lmx: thread Thread\creation\create(arena; graph; 200U)
         if: thread = 0
             return: 7
+        @c.ThreadFields: created Thread\value\fields(thread)
+        if: created = 0 || \created\mail_api = 0
+            return: 19
         @Calls\Body: entry @body\finish
         if: Calls\registration\put(arena; graph; entry) != 0
             return: 8

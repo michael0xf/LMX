@@ -26,7 +26,7 @@ RunningLane:
         return: int
         start:
             @c.ScheduleFields: slot Schedule\value\fields(schedule)
-            if: arena = 0 || slot = 0 || \slot\owner = 0 || \slot\arena != arena
+            if: slot = 0 || \slot\owner = 0 || \slot\arena != arena
                 return: Manager\status\invalid
             if: \slot\lane != 0
                 return: Manager\status\ok

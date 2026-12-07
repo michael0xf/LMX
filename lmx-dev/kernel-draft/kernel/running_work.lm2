@@ -18,12 +18,8 @@ RunningWork:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
                 return: 1
             @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
-            if: \fields\started != 0 || \fields\finished != 0
-                return: 1
             @: handle (cast: (@) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
-            if: handle = 0 || callback = 0
-                return: 1
             \fields\started := 1
             if: Platform\launch\start(handle; callback) != 0
                 \fields\started := 0
@@ -40,8 +36,6 @@ RunningWork:
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
             if: handle = 0 && callback = 0
                 return: 0
-            if: handle = 0 || callback = 0
-                return: 1
             if: \fields\started != 0
                 if: Platform\joining\join(handle) != 0
                     return: 1
@@ -69,8 +63,6 @@ RunningWork:
                 return: 0
             return: item
         prepare:
-            if: arena = 0 || arena\ready = 0 || entry = 0
-                return: 0
             @c.lmx: item RuntimeRecords\shape\create(arena; 0; c.sizeof(c.RunningWorkFields) / c.sizeof(@))
             if: item = 0
                 return: 0
@@ -110,9 +102,7 @@ RunningWork:
                 return: 1
             @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
             @Call: entry (cast: (@Call) \fields\entry)
-            int: outcome 1
-            if: entry != 0
-                outcome := entry(\fields\argument)
+            int: outcome entry(\fields\argument)
             c.__atomic_store_n(fields\status; outcome; c.__ATOMIC_RELAXED)
             c.__atomic_store_n(fields\finished; 1; c.__ATOMIC_RELEASE)
             return: outcome

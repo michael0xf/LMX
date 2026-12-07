@@ -58,8 +58,6 @@ RunningManager:
             if: fields = 0
                 return: Manager\status\invalid
             @c.lmx: owner (cast: (@c.lmx) \fields\owner)
-            if: owner != 0 && Thread\cycle\poll_children(owner; now) != 0
-                return: Manager\status\invalid
             size_t: index 0U
             while: owner != 0 && index < Thread\members\count(owner)
                 @c.lmx: child Thread\indexed\at(owner; index)

@@ -131,6 +131,8 @@ GraphTransfer:
             @c.TransferFields: fields (cast: (@c.TransferFields) context\storage)
             @c.KernelArena: scratch (cast: (@c.KernelArena) \fields\scratch)
             @c.lmx: pairs (cast: (@c.lmx) \fields\pairs)
+            if: source = 0 || value = 0
+                return: 1
             @c.lmx: row RuntimeRecords\shape\create(scratch; pairs; c.sizeof(c.TransferPairFields) / c.sizeof(@))
             if: row = 0
                 return: 1

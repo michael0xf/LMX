@@ -30,8 +30,6 @@ Retention:
                 return: 0
             @c.lmx: description 0
             c.memcpy(@description; prefix; c.sizeof(@))
-            if: (cast: (uintptr_t) description) % c.offsetof(c.lmx_alignment; value) != 0U
-                return: 0
             if: Records\description\valid(owner; description) = 0
                 return: 0
             size_t: width Types\description\bytes(description)

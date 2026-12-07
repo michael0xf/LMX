@@ -280,5 +280,15 @@ MemoryCheck:
                 return: 46
             if: Graph\slot\put(arena; graph; 3U; value) != 0 || Collection\owner\collect(arena; 0) != 0 || Arena\address\owns(arena; delayed) != 0
                 return: 47
+            @c.lmx: canonical_value Graph\shape\create(canonical; 0; 0U)
+            if: canonical_value = 0
+                return: 56
+            @c.lmx: canonical_token ExecutionRoots\record\retain(canonical; (cast: (@byte) canonical_value))
+            if: canonical_token = 0
+                return: 57
+            if: Collection\owner\collect(arena; 0) != 0
+                return: 58
+            if: ExecutionRoots\token\release(canonical; canonical_token) != 0
+                return: 59
             c.puts("memory collection: stable values, raw backing, weak metadata, retention, partial refusal PASS")
             return: 0

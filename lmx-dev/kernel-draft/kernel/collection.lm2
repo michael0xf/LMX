@@ -22,17 +22,16 @@ Collection:
                 return: 1
             @c.lmx: scratch_owner Message\arena_graph\plain(scratch; scratch\root)
             if: scratch_owner = 0
-                Ownership\arena\release(scratch)
+                Arena\owner\release(scratch)
                 return: 1
             @c.lmx: state creation\create(scratch; arena)
             if: state = 0
-                Ownership\arena\release(scratch)
+                Arena\owner\release(scratch)
                 return: 1
             int: result roots\mark(state; thread)
             if: result = 0
                 result := Collection\state\finish(state)
-            if: Ownership\arena\release(scratch) != 0
-                return: 1
+            Arena\owner\release(scratch)
             return: result
     creation:
         @c.KernelArena: scratch

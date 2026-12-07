@@ -8,7 +8,7 @@
 
 | Компонент | Файлов ядра | Файлы ядра | Тесты | Состояние |
 | --- | ---: | --- | --- | --- |
-| `arena` | 4 | `arena.lm2`, `memory.lm2`, `ownership.lm2`, `service.lm2` | `base.lm2`, `memory.lm2`, `ownership.lm2`, `physical.lm2` | в черновике |
+| `arena` | 4 | `arena.lm2`, `memory.lm2`, `ownership.lm2`, `service.lm2`, группа `ref` файла `platform.lm2` (выделение через `Memory\`, строки 208–212, ветвь default) | `base.lm2`, `memory.lm2`, `ownership.lm2`, `physical.lm2` | в черновике |
 | `types` | 1 | `types.lm2` | `base.lm2` | в черновике |
 | `records` | 4 | `arrays.lm2`, `layout.lm2`, `records.lm2`, `runtime_records.lm2` | `arrays.lm2`, `base.lm2` | в черновике |
 | `names` | 2 | `names.lm2`, `tables.lm2` | `base.lm2`, `graph_tables.lm2`, `names.lm2` | в черновике |
@@ -20,10 +20,9 @@
 | `l1` | 0 | — | — | нет файла в черновике ядра; пишется на этап 3 |
 | `cdoor` | 0 | — | — | нет своего файла; приёмники `sys\c` (C-объявления) в файлах: `kernel/layout.lm2`, `kernel/platform.lm2`, `kernel/process_deadline.lm2`, `kernel/running_work.lm2`, `kernel/thread.lm2`, `kernel/thread_tls.lm2` — этап 3 |
 | `interpreter` | 1 | `graph_transfer.lm2` | — | в черновике |
-| `thread` | 18 | `checkpoint.lm2`, `child.lm2`, `collection.lm2`, `deliver.lm2`, `execution_roots.lm2`, `executor.lm2`, `executor_mail.lm2`, `message.lm2`, `orphan.lm2`, `post.lm2`, `reparent.lm2`, `retention.lm2`, `schedule.lm2`, `settle.lm2`, `thread.lm2`, `thread_mail.lm2`, `thread_tls.lm2`, `turn.lm2` | `executor.lm2`, `executor_mail.lm2`, `mail.lm2`, `thread.lm2` | CORE §0.4: «The first build has the first four in their smallest form»; полный объём — этап 5 |
-| `open` | 7 | `clock.lm2`, `manager.lm2`, `manager_running.lm2`, `platform.lm2`, `process_deadline.lm2`, `running_lane.lm2`, `running_work.lm2` | `running.lm2` | компоненты нет в CORE §0.4; назначение открыто (раздел 7) |
+| `thread` | 25 | `checkpoint.lm2`, `child.lm2`, `clock.lm2`, `collection.lm2`, `deliver.lm2`, `execution_roots.lm2`, `executor.lm2`, `executor_mail.lm2`, `manager.lm2`, `manager_running.lm2`, `message.lm2`, `orphan.lm2`, `platform.lm2`, `post.lm2`, `process_deadline.lm2`, `reparent.lm2`, `retention.lm2`, `running_lane.lm2`, `running_work.lm2`, `schedule.lm2`, `settle.lm2`, `thread.lm2`, `thread_mail.lm2`, `thread_tls.lm2`, `turn.lm2` | `executor.lm2`, `executor_mail.lm2`, `mail.lm2`, `running.lm2`, `thread.lm2` | CORE §0.4: «Thread, the start of R0 under the stub, roots; then mail, sys\endturn, saving of a Thread, collection»; файлы среды выполнения потоков ОС отнесены сюда (решение Opus, пункт 3): `clock`, `manager`, `manager_running`, `process_deadline`, `running_lane`, `running_work`, `platform` как слой обёрток, тест `running.lm2` |
 
-CORE §0.4 описывает тринадцать компонентов; `clock` и `platform` в таблице нет, они учтены как `open`. Тест `tests/acceptance.lm2` (DraftAcceptance) проверяет все компоненты и в таблице не показан.
+CORE §0.4 описывает тринадцать компонентов. Компонент `clock`, `platform`, `manager` и `running` в CORE нет: их файлы отнесены к `thread` решением Opus (пункт 3); группа `ref` платформы — к `arena`. Тест `tests/acceptance.lm2` (DraftAcceptance) проверяет все компоненты и в таблице не показан.
 
 ## 2. Файлы замыкания
 
@@ -34,7 +33,7 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 | `kernel/calls.lm2` | `Calls` | `binding` | группа Calls; по имени, назначение неясно | 0 | 0 | 0 | — |
 | `kernel/checkpoint.lm2` | `Checkpoint` | `thread` | группа Checkpoint: сохранение Thread | 0 | 0 | 0 | — |
 | `kernel/child.lm2` | `Child` | `thread` | группа Child: дети Thread; по имени | 0 | 0 | 0 | — |
-| `kernel/clock.lm2` | `Clock` | `open` | группа Clock: часы; компонента в CORE §0.4 нет | 0 | 0 | 0 | — |
+| `kernel/clock.lm2` | `Clock` | `thread` | группа Clock: часы потока; решение Opus, пункт 3 | 0 | 0 | 0 | — |
 | `kernel/collection.lm2` | `Collection` | `thread` | группа Collection: сборка (CORE: thread, collection) | 0 | 0 | 0 | — |
 | `kernel/deliver.lm2` | `Deliver` | `thread` | группа Deliver: почта (CORE: thread, mail) | 0 | 0 | 0 | — |
 | `kernel/execution_roots.lm2` | `ExecutionRoots` | `thread` | группа ExecutionRoots: корни (CORE: thread, roots) | 0 | 0 | 0 | — |
@@ -43,21 +42,21 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 | `kernel/graph.lm2` | `Graph` | `graph` | группа Graph (CORE: graph) | 0 | 0 | 0 | — |
 | `kernel/graph_transfer.lm2` | `GraphTransfer` | `interpreter` | группа GraphTransfer: перенос графа (CORE: interpreter, copy, import) | 0 | 0 | 0 | — |
 | `kernel/layout.lm2` | `layout`, `sys\c\layout` | `records` | физические виды записей (PORTING); sys\c\layout — cdoor | 0 | 0 | 1 | — |
-| `kernel/manager.lm2` | `Manager` | `open` | группа Manager: компоненты менеджера в CORE §0.4 нет | 0 | 0 | 0 | — |
-| `kernel/manager_running.lm2` | `RunningManager` | `open` | группа RunningManager: компоненты в CORE §0.4 нет | 0 | 0 | 0 | — |
+| `kernel/manager.lm2` | `Manager` | `thread` | группа Manager: менеджер потоков; решение Opus, пункт 3 | 0 | 0 | 0 | — |
+| `kernel/manager_running.lm2` | `RunningManager` | `thread` | RunningManager: работа менеджера потоков ОС; решение Opus, пункт 3 | 0 | 0 | 0 | — |
 | `kernel/memory.lm2` | `Memory` | `arena` | выделение фрагментов: calloc, malloc, free (CORE: arena, chunks) | 35 | 0 | 0 | — |
 | `kernel/message.lm2` | `Message` | `thread` | группа Message: владелец арены (CORE: thread) | 0 | 0 | 0 | — |
 | `kernel/names.lm2` | `Names` | `names` | группа Names (CORE: names) | 0 | 0 | 0 | — |
 | `kernel/orphan.lm2` | `Orphan` | `thread` | группа Orphan: сироты закрытых Thread; по имени | 0 | 0 | 0 | — |
 | `kernel/ownership.lm2` | `Ownership` | `arena` | группа Ownership: интервальный индекс владения (CORE: arena) | 0 | 0 | 0 | — |
-| `kernel/platform.lm2` | `Platform` | `open` | группы Platform и os: платформа; компоненты в CORE §0.4 нет | 45 | 6 | 2 | 2 блок(а): ветки `linux` нет, выбрана `default`; отброшено: win |
+| `kernel/platform.lm2` | `Platform` | `thread` | обёртки платформы; группа ref — память, к arena (решение Opus, пункт 3) | 45 | 12 | 2 | 2 блок(а): ветки `linux` нет, выбрана `default`; отброшено: win |
 | `kernel/post.lm2` | `Post` | `thread` | группа Post: почта (work_plan §8a); по имени | 0 | 0 | 0 | — |
-| `kernel/process_deadline.lm2` | `ProcessDeadline` | `open` | группа ProcessDeadline: дедлайн процесса; компоненты нет | 0 | 0 | 1 | — |
+| `kernel/process_deadline.lm2` | `ProcessDeadline` | `thread` | ProcessDeadline: дедлайн ожидания потока; решение Opus, пункт 3 | 0 | 0 | 1 | — |
 | `kernel/records.lm2` | `Records` | `records` | группа Records (CORE: records) | 0 | 0 | 0 | — |
 | `kernel/reparent.lm2` | `Reparent` | `thread` | группа Reparent: перенос Thread с потомками (PORTING: Reparent\child_proposed) | 0 | 0 | 0 | — |
 | `kernel/retention.lm2` | `Retention` | `thread` | группа Retention: сборщик своей цепочки (PORTING; CORE: thread, collection) | 0 | 0 | 0 | — |
-| `kernel/running_lane.lm2` | `RunningLane` | `open` | группа RunningLane: полоса потока ОС; компоненты нет | 0 | 0 | 0 | — |
-| `kernel/running_work.lm2` | `RunningWork` | `open` | группа RunningWork: работа потока ОС; компоненты нет | 0 | 0 | 1 | — |
+| `kernel/running_lane.lm2` | `RunningLane` | `thread` | RunningLane: полоса потока ОС; решение Opus, пункт 3 | 0 | 0 | 0 | — |
+| `kernel/running_work.lm2` | `RunningWork` | `thread` | RunningWork: работа потока ОС; решение Opus, пункт 3 | 0 | 0 | 1 | — |
 | `kernel/runtime_records.lm2` | `RuntimeRecords` | `records` | группа RuntimeRecords (CORE: records) | 0 | 0 | 0 | — |
 | `kernel/schedule.lm2` | `Schedule` | `thread` | группа Schedule: расписание Thread; по имени | 0 | 0 | 0 | — |
 | `kernel/service.lm2` | `Service` | `arena` | рост арены и нехватка памяти (по комментарию файла) | 0 | 0 | 0 | — |
@@ -80,7 +79,7 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 | `tests/ownership.lm2` | `OwnershipCheck` | `arena` | OwnershipCheck; по имени группы | 0 | 0 | 0 | — |
 | `tests/physical.lm2` | `PhysicalCheck` | `arena` | PhysicalCheck; по имени группы | 0 | 0 | 0 | — |
 | `tests/places.lm2` | `PlacesCheck` | `binding` | PlacesCheck: логические места; по имени группы | 0 | 0 | 0 | — |
-| `tests/running.lm2` | `RunningCheck` | `open` | RunningCheck: потоки ОС; по имени группы | 0 | 0 | 0 | — |
+| `tests/running.lm2` | `RunningCheck` | `thread` | RunningCheck: проверка потоков ОС; решение Opus, пункт 3 | 0 | 0 | 0 | — |
 | `tests/thread.lm2` | `ThreadCheck` | `thread` | ThreadCheck; по имени группы | 0 | 0 | 0 | — |
 
 ## 3. Ветвь `os:` и отброшенные ветви
@@ -89,7 +88,7 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 
 ## 4. Внешние символы C
 
-Имён `c.` в замыкании linux: 56 (вызовов 42; значений и типов 14). В таблицах переводчика [`ctables.py`](../../../bootstrap/ctables.py): 53; объявлены в черновике (`sys\c\tls`): 1; не описаны: 2. Переводчик отказывает в значении без описания («C constant has no bootstrap ABI description», [`compiler.py`](../../../bootstrap/compiler.py), строки 944–946 и 966–968) и в вызове, которого нет в `C_ATOMIC` и `C_RETURNS` (строки 1085–1088).
+Имён `c.` в замыкании linux: 56 (вызовов 42; значений и типов 14). В таблицах переводчика [`ctables.py`](../../../bootstrap/ctables.py): 55; объявлены в черновике (`sys\c\tls`): 1; не описаны: 0. Переводчик отказывает в значении без описания («C constant has no bootstrap ABI description», [`compiler.py`](../../../bootstrap/compiler.py), строки 944–946 и 966–968) и в вызове, которого нет в `C_ATOMIC` и `C_RETURNS` (строки 1085–1088).
 
 **Сверка со снимком каталога lmx-dev** (запрос `via = 'door'`, снимок ревизии `ca78a939…`). Текущий каталог (ревизия `ebe18253…`) помечает 59 путей устаревшими и не отдаёт ни одной door-строки, поэтому сверка идёт со снимком. В снимке 39 имён `c.`; в замыкании linux — 56. Совпадают: 39. Только в снимке: нет. Только в замыкании среди вызовов: closedir, opendir, readdir — введены после ревизии снимка коммитом `dfd7cee8f` (`git log -S`). Только в замыкании среди значений и типов: CLOCK_MONOTONIC, LmxCallback, NULL, UINT_MAX, __ATOMIC_ACQUIRE, __ATOMIC_RELAXED, __ATOMIC_RELEASE, dirent, lmx_callback_posix, lmx_thread_current, pthread_t, stderr, time_t, timespec — door-список их не содержит по определению.
 
@@ -141,7 +140,7 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 | `c.pthread_create` | call | 1 | `kernel/platform.lm2:219` | C_RETURNS | 0 | есть |
 | `c.pthread_join` | call | 1 | `kernel/platform.lm2:226` | C_RETURNS | 0 | есть |
 | `c.pthread_self` | call | 1 | `kernel/platform.lm2:181` | C_RETURNS | 0 | есть |
-| `c.pthread_t` | type/value | 5 | `kernel/platform.lm2:211`; `kernel/platform.lm2:218`; `kernel/platform.lm2:225` | FOREIGN_TYPES | 0 | нет |
+| `c.pthread_t` | type | 5 | `kernel/platform.lm2:211`; `kernel/platform.lm2:218`; `kernel/platform.lm2:225` | FOREIGN_TYPES | 0 | нет |
 | `c.puts` | call | 1 | `kernel/platform.lm2:19` | C_RETURNS | 0 | есть |
 | `c.readdir` | call | 1 | `kernel/platform.lm2:94` | C_RETURNS | 0 | нет |
 | `c.rewind` | call | 1 | `kernel/platform.lm2:59` | C_RETURNS | 1 | есть |
@@ -149,12 +148,26 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 | `c.stderr` | value | 1 | `kernel/platform.lm2:21` | C_CONSTANTS | 2 | нет |
 | `c.strcmp` | call | 1 | `kernel/memory.lm2:36` | C_RETURNS | 4 | есть |
 | `c.strlen` | call | 1 | `kernel/memory.lm2:42` | C_RETURNS | 1 | есть |
-| `c.time_t` | value | 1 | `kernel/platform.lm2:203` | нет | 0 | нет |
-| `c.timespec` | value | 4 | `kernel/platform.lm2:186`; `kernel/platform.lm2:202` | нет | 0 | нет |
+| `c.time_t` | type | 1 | `kernel/platform.lm2:203` | FOREIGN_TYPES | 0 | нет |
+| `c.timespec` | type | 4 | `kernel/platform.lm2:186`; `kernel/platform.lm2:202` | FOREIGN_TYPES | 0 | нет |
 
-Не описаны таблицами переводчика (2): `c.time_t`, `c.timespec`.
+Не описаны таблицами переводчика (0): нет.
 
 Служебные формы языка из того же снимка (не имена C; CORE §0.5 — приёмники `sys\c`): `length` (215), `parent` (29), `sys\c\callback` (3), `sys\c\zero` (2), `sys\changeParent` (23).
+
+### 4.1 Внешние типы C замыкания
+
+Вид `type`: `@c.X`, объявление `c.X: …`, приведение `(cast: (c.X) …)`, `sizeof(c.X)` и аргумент `sys\c\zero(c.X)`. Заголовок — по стандарту C; «подключён» — есть ли `include:` с ним в ветви linux (строки `include:` в `kernel/platform.lm2` и его ветви `default`).
+
+| Тип | Места | Заголовок | Подключён в ветви linux | Таблица переводчика |
+| --- | --- | --- | --- | --- |
+| `c.LmxCallback` | `kernel/platform.lm2:215` | нет: тип LMX, объявлен в обёртке Platform | — | FOREIGN_TYPES |
+| `c.dirent` | `kernel/platform.lm2:94` | <dirent.h> | да | FOREIGN_TYPES |
+| `c.pthread_t` | `kernel/platform.lm2:211`; `kernel/platform.lm2:218`; `kernel/platform.lm2:225` | <pthread.h> | да | FOREIGN_TYPES |
+| `c.time_t` | `kernel/platform.lm2:203` | <time.h> | да | FOREIGN_TYPES |
+| `c.timespec` | `kernel/platform.lm2:186`; `kernel/platform.lm2:202` | <time.h> | да | FOREIGN_TYPES |
+
+Места внешних типов (8 вхождений; имена: `c.LmxCallback`, `c.dirent`, `c.pthread_t`, `c.time_t`, `c.timespec`) находятся только в `kernel/platform.lm2`: это обёртки платформы, ветвь default, группа Platform. Заголовок `<time.h>` подключён в ветви default (строка 12 файла) и в замыкании linux.
 
 ## 5. Список проверок первой сборки
 
@@ -163,7 +176,7 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 - [CORE §0.7, пункт 7](../../../../docs/spec/CORE.md#first-build): «The forms of the first build contain no `test` and no other form whose translation needs execution, so the list of such checks of the first closure is empty, and the recipe of the build tool records the empty list explicitly.»
 - Исполнение по языку: [`sys\compile`](../../../../html/LMX_semantics.en.md#explicit-compilation) «also runs build tests»; `sys\check`, `sys\checkL3` и `sys\translate` приложение не запускают ([`html/LMX_semantics.en.md`](../../../../html/LMX_semantics.en.md), строки 3455–3457).
 - Проверка замыкания (в коде, без комментариев): `test` — 0; `sys\compile` — 0; `sys\check`, `sys\checkL3`, `sys\translate` — 0. В комментариях слово `test`: 1 (`tests/executor.lm2:44` и др.) — к форме не относится.
-- Манифест `bootstrap-check.json` содержит ключи `format`, `inputs`, `entry`, `data_model`, `targetOs` и не содержит поля `build_checks`, которое README переводчика требует записывать пустым (раздел 7, пункт 1).
+- Явная запись пустого списка: [`bootstrap.py:104`](../../../bootstrap/bootstrap.py) пишет `"build_checks": []` в манифест выдачи; [`check_kernel_draft.py:148`](../../../bootstrap/check_kernel_draft.py) отказывает в замыкании, чей манифест не содержит `build_checks: []`. `bootstrap-check.json` — вход (ключи `format`, `inputs`, `entry`, `data_model`, `targetOs`), а не рецепт сборки.
 
 ## 6. Служебные ограничения сверки
 
@@ -173,10 +186,10 @@ CORE §0.4 описывает тринадцать компонентов; `cloc
 
 ## 7. Открытые пункты
 
-1. **Манифест без `build_checks`.** `bootstrap-check.json` (поля format, inputs, entry, data_model, targetOs) не содержит пустого списка проверок, который [README переводчика](../../../bootstrap/README.md) требует записывать в манифест (строка 66; «`build_checks: []`» — строка 462). Решение: добавить пустой список в рецепт сборки, как требует CORE §0.7 пункт 7.
-2. **Символы без описания (2):** `c.time_t`, `c.timespec`. Переводчик отказывает в них: `c.timespec` стоит как значение, а в таблицах затравки есть только `FOREIGN_MEMBERS` (поля `timespec`); `time_t` есть только как тип поля, тип `time_t` не принимается (`FOREIGN_TYPES`). Для первой сборки их надо описать в таблицах затравки или убрать из замыкания — решение на этапе 3.
-3. **Файлы вне CORE §0.4 (8):** `kernel/clock.lm2`, `kernel/manager.lm2`, `kernel/manager_running.lm2`, `kernel/platform.lm2`, `kernel/process_deadline.lm2`, `kernel/running_lane.lm2`, `kernel/running_work.lm2`, `tests/running.lm2`. Назначение открыто в разделе 2 (вопросы о часах, платформе и менеджере); в черновике это группы `Clock`, `Platform`, `Manager`, `RunningManager`, `ProcessDeadline`, `RunningLane`, `RunningWork`.
-4. **Типы `@c.` (6 в замыкании).** Объявления типа C — в файлах: `kernel/platform.lm2` (6). Они нужны приёмнику `cdoor` на этапе 3; по [таблице приёмки первого пункта](../first-item/ACCEPTANCE-LEDGER.md) H30 `@c.` остались в `platform.lm2`, тип `LmxCallback` объявляется в обёртке Platform.
-5. **Каталог lmx-dev устарел.** Текущий каталог (ревизия `ebe18253…`) помечает 59 путей устаревшими: 2 удалённых файла `kernel/gate.lm2` и `tests/gate.lm2` (удалены в `6833f890c`), 4 файла `lmx-dev/gate/`, 53 файла замыкания; door-строк сейчас нет. Сверка выполнена со снимком ревизии `ca78a939…`. Пересборка каталога (`catalogue_build`) — решение лида: до неё финальная сверка не сделана.
+1. **Пустой список проверок — закрыт** решением Opus (пункт 1): явная запись в `bootstrap.py:104` и `check_kernel_draft.py:148` (раздел 5).
+2. **Символы без описания: нет.** Все 56 имён замыкания описаны таблицами переводчика или объявлены в черновике.
+3. **Файлы вне CORE §0.4 — решено** (Opus, пункт 3): `kernel/clock.lm2`, `manager.lm2`, `manager_running.lm2`, `platform.lm2`, `process_deadline.lm2`, `running_lane.lm2`, `running_work.lm2` и `tests/running.lm2` относятся к `thread`; группа `ref` платформы (память) — к `arena`.
+4. **Типы C в замыкании (12 вхождений).** Объявления и приведения типов C — в файлах: `kernel/platform.lm2` (12). Они нужны приёмнику `cdoor` на этапе 3; по [таблице приёмки первого пункта](../first-item/ACCEPTANCE-LEDGER.md) H30 `@c.` остались в `platform.lm2`, тип `LmxCallback` объявляется в обёртке Platform.
+5. **Каталог lmx-dev.** Текущий каталог (ревизия `ebe18253…`) помечает 59 путей устаревшими; door-строк сейчас нет. Сверка выполнена со снимком ревизии `ca78a939…`. Пересборку (`catalogue_build`, статическую, точка входа `DraftAcceptance\run`) запускает Opus; после его сигнала сверка повторяется по новому каталогу, включая `opendir`, `readdir`, `closedir`.
 6. **Win-ветви (11 имён)** проверяются только на Windows короткими сборками; в первой сборке на linux они не участвуют.
 

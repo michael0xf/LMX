@@ -38,7 +38,7 @@ COMPONENT_OF = {
     "kernel/calls.lm2": ("binding", "группа Calls; по имени, назначение неясно"),
     "kernel/checkpoint.lm2": ("thread", "группа Checkpoint: сохранение Thread"),
     "kernel/child.lm2": ("thread", "группа Child: дети Thread; по имени"),
-    "kernel/clock.lm2": ("open", "группа Clock: часы; компонента в CORE §0.4 нет"),
+    "kernel/clock.lm2": ("thread", "группа Clock: часы потока; решение Opus, пункт 3"),
     "kernel/collection.lm2": ("thread", "группа Collection: сборка (CORE: thread, collection)"),
     "kernel/deliver.lm2": ("thread", "группа Deliver: почта (CORE: thread, mail)"),
     "kernel/execution_roots.lm2": ("thread", "группа ExecutionRoots: корни (CORE: thread, roots)"),
@@ -47,21 +47,21 @@ COMPONENT_OF = {
     "kernel/graph.lm2": ("graph", "группа Graph (CORE: graph)"),
     "kernel/graph_transfer.lm2": ("interpreter", "группа GraphTransfer: перенос графа (CORE: interpreter, copy, import)"),
     "kernel/layout.lm2": ("records", "физические виды записей (PORTING); sys\\c\\layout — cdoor"),
-    "kernel/manager.lm2": ("open", "группа Manager: компоненты менеджера в CORE §0.4 нет"),
-    "kernel/manager_running.lm2": ("open", "группа RunningManager: компоненты в CORE §0.4 нет"),
+    "kernel/manager.lm2": ("thread", "группа Manager: менеджер потоков; решение Opus, пункт 3"),
+    "kernel/manager_running.lm2": ("thread", "RunningManager: работа менеджера потоков ОС; решение Opus, пункт 3"),
     "kernel/memory.lm2": ("arena", "выделение фрагментов: calloc, malloc, free (CORE: arena, chunks)"),
     "kernel/message.lm2": ("thread", "группа Message: владелец арены (CORE: thread)"),
     "kernel/names.lm2": ("names", "группа Names (CORE: names)"),
     "kernel/orphan.lm2": ("thread", "группа Orphan: сироты закрытых Thread; по имени"),
     "kernel/ownership.lm2": ("arena", "группа Ownership: интервальный индекс владения (CORE: arena)"),
-    "kernel/platform.lm2": ("open", "группы Platform и os: платформа; компоненты в CORE §0.4 нет"),
+    "kernel/platform.lm2": ("thread", "обёртки платформы; группа ref — память, к arena (решение Opus, пункт 3)"),
     "kernel/post.lm2": ("thread", "группа Post: почта (work_plan §8a); по имени"),
-    "kernel/process_deadline.lm2": ("open", "группа ProcessDeadline: дедлайн процесса; компоненты нет"),
+    "kernel/process_deadline.lm2": ("thread", "ProcessDeadline: дедлайн ожидания потока; решение Opus, пункт 3"),
     "kernel/records.lm2": ("records", "группа Records (CORE: records)"),
     "kernel/reparent.lm2": ("thread", "группа Reparent: перенос Thread с потомками (PORTING: Reparent\\child_proposed)"),
     "kernel/retention.lm2": ("thread", "группа Retention: сборщик своей цепочки (PORTING; CORE: thread, collection)"),
-    "kernel/running_lane.lm2": ("open", "группа RunningLane: полоса потока ОС; компоненты нет"),
-    "kernel/running_work.lm2": ("open", "группа RunningWork: работа потока ОС; компоненты нет"),
+    "kernel/running_lane.lm2": ("thread", "RunningLane: полоса потока ОС; решение Opus, пункт 3"),
+    "kernel/running_work.lm2": ("thread", "RunningWork: работа потока ОС; решение Opus, пункт 3"),
     "kernel/runtime_records.lm2": ("records", "группа RuntimeRecords (CORE: records)"),
     "kernel/schedule.lm2": ("thread", "группа Schedule: расписание Thread; по имени"),
     "kernel/service.lm2": ("arena", "рост арены и нехватка памяти (по комментарию файла)"),
@@ -84,7 +84,7 @@ COMPONENT_OF = {
     "tests/ownership.lm2": ("arena", "OwnershipCheck; по имени группы"),
     "tests/physical.lm2": ("arena", "PhysicalCheck; по имени группы"),
     "tests/places.lm2": ("binding", "PlacesCheck: логические места; по имени группы"),
-    "tests/running.lm2": ("open", "RunningCheck: потоки ОС; по имени группы"),
+    "tests/running.lm2": ("thread", "RunningCheck: проверка потоков ОС; решение Opus, пункт 3"),
     "tests/thread.lm2": ("thread", "ThreadCheck; по имени группы"),
 }
 
@@ -196,7 +196,9 @@ def c_refs(lines):
             after = code[match.end():].lstrip()
             if after.startswith("("):
                 kind = "call"
-            elif match.group(1) == "@":
+            elif match.group(1) == "@" or (after.startswith(":") and not after.startswith(":=")):
+                kind = "type"
+            elif code[:match.start()].rstrip().endswith("(") and re.search(r"(cast:|sizeof|zero)\s*\($", code[:match.start()].rstrip()):
                 kind = "type"
             else:
                 kind = "value"
@@ -218,11 +220,7 @@ def table_of(name, kind, ctables, declared):
                 return table
         return ""
     if kind == "type":
-        if name in ctables.FOREIGN_TYPES:
-            return "FOREIGN_TYPES"
-        if name in ctables.FOREIGN_MEMBERS:
-            return "FOREIGN_MEMBERS (поля), не FOREIGN_TYPES: тип не принимается"
-        return ""
+        return "FOREIGN_TYPES" if name in ctables.FOREIGN_TYPES else ""
     if name in ctables.C_CONSTANTS:
         return "C_CONSTANTS"
     if name in declared:
@@ -262,6 +260,7 @@ def main():
     snap_other = {row["name"]: row["n"] for row in snapshot if not row["name"].startswith("c.")}
 
     per_file = []
+    linux_includes = set()
     linux = {}            # name -> [(kind, file, line)]
     dropped_names = {}   # name -> set of dropped branch names
     os_blocks = 0
@@ -274,6 +273,10 @@ def main():
         lines = list(enumerate(raw, 1))
         dropped, counter = [], []
         kept = resolve(lines, dropped, counter)
+        for _number, line in kept:
+            included = re.search(r'include:\s*"(<[^"]+>)"', line)
+            if included:
+                linux_includes.add(included.group(1))
         os_blocks += len(counter)
         refs = c_refs(kept)
         for name, kind, number in refs:
@@ -348,11 +351,13 @@ def main():
     add("")
     add("| Компонент | Файлов ядра | Файлы ядра | Тесты | Состояние |")
     add("| --- | ---: | --- | --- | --- |")
-    for comp in CORE_ORDER + ["open"]:
+    for comp in CORE_ORDER:
         kernel_here = [e for e in per_file if e["rel"].startswith("kernel/") and e["component"] == comp]
         tests_here = [e["rel"].split("/", 1)[1] for e in per_file if e["rel"].startswith("tests/")
                       and comp in [c.strip() for c in e["component"].split(",")]]
         names = ", ".join("`%s`" % e["rel"].split("/", 1)[1] for e in kernel_here) or "—"
+        if comp == "arena":
+            names += ", группа `ref` файла `platform.lm2` (выделение через `Memory\\`, строки 208–212, ветвь default)"
         tests_text = ", ".join("`%s`" % t for t in tests_here) or "—"
         if comp == "cdoor":
             sysc = [e["rel"] for e in per_file if e["rel"].startswith("kernel/") and e["sys_c"]]
@@ -363,15 +368,17 @@ def main():
         elif comp == "binding":
             state = "по имени: `calls.lm2`; этап 3–4"
         elif comp == "thread":
-            state = "CORE §0.4: «The first build has the first four in their smallest form»; полный объём — этап 5"
-        elif comp == "open":
-            state = "компоненты нет в CORE §0.4; назначение открыто (раздел 7)"
+            state = ("CORE §0.4: «Thread, the start of R0 under the stub, roots; then mail, sys\\endturn, saving of a Thread, "
+                     "collection»; файлы среды выполнения потоков ОС отнесены сюда (решение Opus, пункт 3): `clock`, `manager`, "
+                     "`manager_running`, `process_deadline`, `running_lane`, `running_work`, `platform` как слой обёрток, "
+                     "тест `running.lm2`")
         else:
             state = "в черновике"
         add("| `%s` | %d | %s | %s | %s |" % (comp, len(kernel_here), names, tests_text, state))
     add("")
-    add("CORE §0.4 описывает тринадцать компонентов; `clock` и `platform` в таблице нет, они учтены как `open`. "
-        "Тест `tests/acceptance.lm2` (DraftAcceptance) проверяет все компоненты и в таблице не показан.")
+    add("CORE §0.4 описывает тринадцать компонентов. Компонент `clock`, `platform`, `manager` и `running` в CORE нет: их файлы "
+        "отнесены к `thread` решением Opus (пункт 3); группа `ref` платформы — к `arena`. Тест `tests/acceptance.lm2` "
+        "(DraftAcceptance) проверяет все компоненты и в таблице не показан.")
     add("")
     add("## 2. Файлы замыкания")
     add("")
@@ -424,6 +431,34 @@ def main():
     add("Служебные формы языка из того же снимка (не имена C; CORE §0.5 — приёмники `sys\\c`): %s." % (
         ", ".join("`%s` (%d)" % (k, v) for k, v in snap_other.items())))
     add("")
+    header_of = {"time_t": "<time.h>", "timespec": "<time.h>", "pthread_t": "<pthread.h>", "dirent": "<dirent.h>",
+                 "LmxCallback": "нет: тип LMX, объявлен в обёртке Platform"}
+    add("### 4.1 Внешние типы C замыкания")
+    add("")
+    add("Вид `type`: `@c.X`, объявление `c.X: …`, приведение `(cast: (c.X) …)`, `sizeof(c.X)` и аргумент `sys\\c\\zero(c.X)`. "
+        "Заголовок — по стандарту C; «подключён» — есть ли `include:` с ним в ветви linux (строки `include:` в `kernel/platform.lm2` "
+        "и его ветви `default`).")
+    add("")
+    add("| Тип | Места | Заголовок | Подключён в ветви linux | Таблица переводчика |")
+    add("| --- | --- | --- | --- | --- |")
+    for name, kinds, count, places, hit, runtime_count, in_snapshot in rows:
+        if "type" not in kinds.split("/"):
+            continue
+        header = header_of.get(name, "—")
+        if header.startswith("<"):
+            included = "да" if header in linux_includes else "нет"
+        else:
+            included = "—"
+        add("| `c.%s` | %s | %s | %s | %s |" % (name, "; ".join("`%s`" % p for p in places[:3]), header, included, hit))
+    add("")
+    type_places = [p for r in rows if r[0] in header_of for p in r[3]]
+    if any(not p.startswith("kernel/platform.lm2") for p in type_places):
+        fail("an external type of the list is used outside kernel/platform.lm2")
+    add("Места внешних типов (%d вхождений; имена: %s) находятся только в `kernel/platform.lm2`: это обёртки платформы, "
+        "ветвь default, группа Platform. Заголовок `<time.h>` подключён в ветви default (строка 12 файла) и в замыкании linux."
+        % (len(type_places), ", ".join("`c.%s`" % r[0] for r in rows if r[0] in header_of)))
+    add("")
+
     add("## 5. Список проверок первой сборки")
     add("")
     add("**Список пуст: 0 записей.** Основание:")
@@ -438,8 +473,10 @@ def main():
         "`sys\\translate` — %d. В комментариях слово `test`: %d (`tests/executor.lm2:44` и др.) — к форме не относится." % (
             len(exec_code["test"]), len(exec_code["sys\\compile"]),
             len(exec_code["sys\\check, sys\\checkL3, sys\\translate"]), exec_comment["test"]))
-    add("- Манифест `bootstrap-check.json` содержит ключи %s и не содержит поля `build_checks`, которое README переводчика "
-        "требует записывать пустым (раздел 7, пункт 1)." % ", ".join("`%s`" % k for k in manifest))
+    add("- Явная запись пустого списка: [`bootstrap.py:104`](../../../bootstrap/bootstrap.py) пишет `\"build_checks\": []` "
+        "в манифест выдачи; [`check_kernel_draft.py:148`](../../../bootstrap/check_kernel_draft.py) отказывает в замыкании, "
+        "чей манифест не содержит `build_checks: []`. `bootstrap-check.json` — вход (ключи %s), а не рецепт сборки." % (
+            ", ".join("`%s`" % k for k in manifest)))
     add("")
     add("## 6. Служебные ограничения сверки")
     add("")
@@ -449,26 +486,28 @@ def main():
     add("")
     add("## 7. Открытые пункты")
     add("")
-    add("1. **Манифест без `build_checks`.** `bootstrap-check.json` (поля %s) не содержит пустого списка проверок, который "
-        "[README переводчика](../../../bootstrap/README.md) требует записывать в манифест (строка 66; «`build_checks: []`» — строка 462). "
-        "Решение: добавить пустой список в рецепт сборки, как требует CORE §0.7 пункт 7." % ", ".join(manifest))
-    add("2. **Символы без описания (%d):** %s. Переводчик отказывает в них: `c.timespec` стоит как значение, а в таблицах "
-        "затравки есть только `FOREIGN_MEMBERS` (поля `timespec`); `time_t` есть только как тип поля, тип `time_t` не "
-        "принимается (`FOREIGN_TYPES`). Для первой сборки их надо описать в таблицах затравки или убрать из замыкания — "
-        "решение на этапе 3." % (len(unmatched), ", ".join("`c.%s`" % n for n in unmatched) or "нет"))
-    add("3. **Файлы вне CORE §0.4 (%d):** %s. Назначение открыто в разделе 2 (вопросы о часах, платформе и менеджере); "
-        "в черновике это группы `Clock`, `Platform`, `Manager`, `RunningManager`, `ProcessDeadline`, `RunningLane`, `RunningWork`."
-        % (len(comp_files.get("open", [])), ", ".join("`%s`" % e["rel"] for e in comp_files.get("open", []))))
-    add("4. **Типы `@c.` (%d в замыкании).** Объявления типа C — в файлах: %s. Они нужны приёмнику `cdoor` на этапе 3; "
-        "по [таблице приёмки первого пункта](../first-item/ACCEPTANCE-LEDGER.md) H30 `@c.` остались в "
-        "`platform.lm2`, тип `LmxCallback` объявляется в обёртке Platform." % (
+    add("1. **Пустой список проверок — закрыт** решением Opus (пункт 1): явная запись в `bootstrap.py:104` и "
+        "`check_kernel_draft.py:148` (раздел 5).")
+    if unmatched:
+        add("2. **Символы без описания (%d):** %s — решение на этапе 3: описать в таблицах затравки или убрать из замыкания."
+            % (len(unmatched), ", ".join("`c.%s`" % n for n in unmatched)))
+    else:
+        add("2. **Символы без описания: нет.** Все %d имён замыкания описаны таблицами переводчика или объявлены в черновике."
+            % len(linux_set))
+    add("3. **Файлы вне CORE §0.4 — решено** (Opus, пункт 3): `kernel/clock.lm2`, `manager.lm2`, `manager_running.lm2`, "
+        "`platform.lm2`, `process_deadline.lm2`, `running_lane.lm2`, `running_work.lm2` и `tests/running.lm2` относятся к "
+        "`thread`; группа `ref` платформы (память) — к `arena`.")
+    add("4. **Типы C в замыкании (%d вхождений).** Объявления и приведения типов C — в файлах: %s. Они нужны приёмнику `cdoor` на этапе 3; по "
+        "[таблице приёмки первого пункта](../first-item/ACCEPTANCE-LEDGER.md) H30 `@c.` остались в `platform.lm2`, тип "
+        "`LmxCallback` объявляется в обёртке Platform." % (
             sum(e["types"] for e in per_file),
             ", ".join("`%s` (%d)" % (e["rel"], e["types"]) for e in per_file if e["types"]) or "нет"))
-    add("5. **Каталог lmx-dev устарел.** Текущий каталог (ревизия `ebe18253…`) помечает %d путей устаревшими: "
-        "2 удалённых файла `kernel/gate.lm2` и `tests/gate.lm2` (удалены в `6833f890c`), 4 файла `lmx-dev/gate/`, "
-        "53 файла замыкания; door-строк сейчас нет. Сверка выполнена со снимком ревизии `ca78a939…`. Пересборка каталога "
-        "(`catalogue_build`) — решение лида: до неё финальная сверка не сделана." % CURRENT_STALE)
-    add("6. **Win-ветви (%d имён)** проверяются только на Windows короткими сборками; в первой сборке на linux они не участвуют." % len(win_only))
+    add("5. **Каталог lmx-dev.** Текущий каталог (ревизия `ebe18253…`) помечает %d путей устаревшими; door-строк сейчас "
+        "нет. Сверка выполнена со снимком ревизии `ca78a939…`. Пересборку (`catalogue_build`, статическую, точка входа "
+        "`DraftAcceptance\\run`) запускает Opus; после его сигнала сверка повторяется по новому каталогу, включая `opendir`, "
+        "`readdir`, `closedir`." % CURRENT_STALE)
+    add("6. **Win-ветви (%d имён)** проверяются только на Windows короткими сборками; в первой сборке на linux они не "
+        "участвуют." % len(win_only))
     add("")
     text = "\n".join(out) + "\n"
     path = os.path.join(HERE, "CLOSURE.md")

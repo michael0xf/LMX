@@ -10,7 +10,9 @@
 
 Полные native-прогоны на WSL Ubuntu, клон `/opt/apps/LMX`, после `git pull --ff-only`:
 `python3 -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900`. Сборка — GCC 11 с AddressSanitizer и UndefinedBehaviorSanitizer. Раздел
-[«Текущий source/native результат»](#current-result) описывает прогон на базе `74a9cd6c8`.
+[«Source/native результат на базе 74a9cd6c8»](#current-result) описывает исторический прогон на базе `74a9cd6c8`.
+Последний подходящий прогон — `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, PASS 14/14); его строка
+есть в таблице выше.
 
 | Коммит | Что вошло | Результат | Время, с | Предупреждения C |
 | --- | --- | --- | ---: | --- |
@@ -88,7 +90,10 @@ python -B lmx-dev/bootstrap/check_kernel_draft.py --target-os win --data-model l
   были только у R0).
 
 <a id="current-result"></a>
-## Текущий source/native результат
+## Source/native результат на базе 74a9cd6c8 (исторический)
+
+Последний подходящий прогон: `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14,
+`stale=false`). Ниже — прогон на базе `74a9cd6c8` с его собственной базой и расписками.
 
 **Source PASS:** полное замыкание `DraftAcceptance\run` переведено действующей службой
 за **544,490 с**; `execution=completed`, `result=passed`, `exitCode=0`, `stale=false`.

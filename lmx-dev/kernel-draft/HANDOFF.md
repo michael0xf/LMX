@@ -77,14 +77,18 @@ return: 0
 | Область | Имеющийся перенос | Продолжение |
 | --- | --- | --- |
 | Физическая основа | Named views, единый stream, TypeRef-only uninit, Header/slots, checkpoint и attach | Остальные value families и consumers; более точный и быстрый owner lookup. |
-| Types/names | Защищённый canonical context, pointer/Array/uninit, оси, slot/declaration names | Full requirements/models, directed satisfies/implements/conversion, local-model lifetime и индекс. |
+| Types/names | Canonical context без затвора (владелец TYPE открыт, см. ниже), pointer/Array/uninit, оси, slot/declaration names | Full requirements/models, directed satisfies/implements/conversion, local-model lifetime и индекс. |
 | Arrays/graph | Плотные primitive/pointer Arrays, reserve/resize/assignment, имена и metadata | By-value composites, used/selectors, source builder/codec и language-level consumers. |
 | Message/Thread | Реальные записи, schedule/turn, children/prepared, stop/deadline, managers/OS lanes, settle/orphan; текущие нативные cases прошли | Расширять взаимодействия и переносить непокрытые source consumers. |
 | Mail/service | Donor/target pair, monitors/cursor, staged publication, stable registry, ordinary Thread delivery; реестр Thread перечисляет только прямых детей | Доставка глубже прямых детей — через router Message ([семантика 15.5.2](../../html/LMX_semantics.en.md#messages)), в черновике его нет; полный language-level send/receive consumer, persistence и внешнее адресование. |
 | Ownership/retention | Общий physical map, циклы/sharing, preflight/reparent, explicit external preparation | Source qualifier, full merge/implements proof tables, by-value arrays и wire restoration. |
-| Collection | Typed worklists, strong roots/inbox snapshot, weak fixed point, retained proofs, stable chunk sweep | Более точное отделение ключей в живом чанке и поддержка остальных interior/dense forms. |
+| Collection | Typed worklists, strong roots/inbox snapshot, weak fixed point, stable chunk sweep | Более точное отделение ключей в живом чанке и поддержка остальных interior/dense forms; retained proofs вне этого переноса (см. договор о владении выше). |
 | Executor | R0 через ordinary child construction, host settings/exit письма и общий lifecycle | Полный source program consumer; finite exit admission не заменяет implements. |
 | Parser/binding/interpreter/translator | Временная Python-затравка переводит написанные формы | Перенести эти компоненты в само ядро, получить собственную генерацию и самосборку. |
+
+Граница владельца TYPE и имён открыта: её владелец — служебный L3 Thread переводчика или интерпретатора, ответ записан в
+[Б1](../../design/plan-first-item/CONTRACTS-B.md#b1-open). Новое описание другому Thread получает через Message; особых
+случаев канонической арены не добавляется. Граница закрывается вместе с транслятором, когда появляется служебный Thread.
 
 Неподдержанный GC interior pointer или dense composite возвращает partial до изменения
 weak chains и освобождения чанков. Внешняя подготовка plain Message получает явный view
@@ -119,10 +123,11 @@ source/producer/manifest до и после, использует общий loc
 Служебный syntax/static/translate не исполняет программу. Native compiler и execution
 идут отдельными шагами драйвера; ожидаемый watchdog SIGABRT имеет отдельный контроль
 диагностики. Точные результаты и ограничения sanitizers берутся из VERIFICATION.
-Текущий отчёт `verification-20261206-184228-6313fbe88276` принят: **14/14 случаев**, `stale=false`,
+Исторический отчёт `verification-20261206-184228-6313fbe88276` (база `74a9cd6c8`) принят: **14/14 случаев**, `stale=false`,
 совпадающие снимки source/producer/manifest. Source-проход занял 544.49 с, сборка GCC с
 AddressSanitizer/UndefinedBehaviorSanitizer — 437.3 с. Проверка утечек отключена;
-полная самосборка и B1/B2/B3 в этот результат не входят.
+полная самосборка и B1/B2/B3 в этот результат не входят. Последний подходящий прогон —
+`verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14, `stale=false`); см. [VERIFICATION.md](VERIFICATION.md).
 
 ## Дальнейший порядок
 

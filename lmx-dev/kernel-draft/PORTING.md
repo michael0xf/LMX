@@ -57,10 +57,11 @@ SHA-256, цепочка наложений, прежняя запись опис
 прогоны и проверки MCP записываются в [VERIFICATION.md](VERIFICATION.md), дальнейшие ворота —
 в [HANDOFF.md](HANDOFF.md). Наличие теста с похожим названием не закрывает старый модуль.
 
-В текущем отчёте `verification-20261206-184228-6313fbe88276` принято замыкание из 53 LM2:
+В отчёте `verification-20261206-184228-6313fbe88276` (база `74a9cd6c8`, исторический) принято замыкание из 53 LM2:
 source-перевод, одна сборка GCC с AddressSanitizer/UndefinedBehaviorSanitizer и 14/14
-нативных cases, `stale=false`. Это сохраняет состояния описи: **28 PARTIAL, 50 OPEN,
-31 MAPPED, 47 NEEDS_MAP, 0 COMPLETE**. Приёмка конечных случаев не доказывает всех
+нативных cases, `stale=false`. Состояния описи по `module-ledger.json` на текущем HEAD: у 78 рабочих модулей
+**49 OPEN, 29 PARTIAL, 45 NEEDS_MAP, 33 MAPPED, 0 COMPLETE**; строка маршрутизации `lmx_deliver.lm1` учтена
+отдельно (PARTIAL, MAPPED). Приёмка конечных случаев не доказывает всех
 оставшихся consumers старого модуля; проверка утечек в этом запуске отключена.
 
 ## Что изменено по разбору Fable

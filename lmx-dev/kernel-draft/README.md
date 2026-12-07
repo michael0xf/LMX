@@ -15,7 +15,9 @@
 Текущее замыкание из **53 LM2-файлов** прошло source-проверку и перевод через службу,
 сборку GCC с AddressSanitizer/UndefinedBehaviorSanitizer и **14 изолированных нативных
 случаев**. Снимки входов совпали, `stale=false`; отчёт
-`verification-20261206-184228-6313fbe88276` разобран в [VERIFICATION.md](VERIFICATION.md).
+`verification-20261206-184228-6313fbe88276` (база `74a9cd6c8`, исторический) разобран в [VERIFICATION.md](VERIFICATION.md).
+Последний подходящий прогон — `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14;
+см. [VERIFICATION.md](VERIFICATION.md)).
 Это приёмка перечисленных механизмов черновика; собственный compiler и B1/B2/B3 ещё не получены.
 
 - [PORTING.md](PORTING.md) — восстановление донора, старые символы, новые группы и границы переноса.

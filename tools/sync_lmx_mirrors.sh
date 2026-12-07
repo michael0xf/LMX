@@ -198,7 +198,9 @@ if extra:
 if missing:
     errors.append("Pages lmx/ missing site paths: " + ", ".join(missing))
 
-needles = ("https://github.com/", "https://michael0xf.github.io/")
+# Only LMX-owned hosts that localize_mirror rewrites. Third-party github.com
+# citations in operator pages (upstream source links) are intentional content.
+needles = ("https://github.com/michael0xf/", "https://michael0xf.github.io/")
 src_html = Path("/Users/mtk0xf/nyahska_planet/git/LMX/html")
 for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab), ("pages", pages)):
     html = root / "html"
@@ -226,7 +228,7 @@ for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab), ("pages", pag
     if hits:
         sample = ", ".join(hits[:8])
         more = f" (+{len(hits) - 8} more)" if len(hits) > 8 else ""
-        errors.append(f"{label} html/ still has GitHub host links: {sample}{more}")
+        errors.append(f"{label} html/ still has LMX GitHub host links: {sample}{more}")
 
 for label, robots, expect in (
     ("bb/lmx", bitbucket / "robots.txt", "mtkravchenko.bitbucket.io/lmx"),

@@ -110,6 +110,15 @@ UNSUPPORTED_RECEIVERS = frozenset({
     "dynamic", "required", "private", "print", "for", "switch", "try", "finally", "prefix", "infix",
     "predef", "const", "immutable",
 })
+# Documented operators this bootstrap does not implement (H17). A call to one is refused by its path, like copy, instead of
+# failing as an unknown name. Only call receivers in _mark_calls read this set; a statement head keeps UNSUPPORTED_RECEIVERS.
+UNSUPPORTED_OPERATORS = frozenset({
+    "parent", "moveField",
+    "sys\\priority", "sys\\name", "sys\\typeof", "sys\\descriptor", "sys\\storage", "sys\\native",
+    "sys\\capacity", "sys\\reserve", "sys\\resize", "sys\\indexof", "sys\\changeParent", "sys\\assert",
+    "sys\\eval", "sys\\toLmx", "sys\\fromLmx", "sys\\check", "sys\\checkL3", "sys\\translate",
+    "sys\\compile", "sys\\endturn",
+})
 CONTROL = frozenset({"if", "else", "while", "return", "break", "continue"})
 
 
@@ -659,7 +668,7 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
             try:
                 target = resolve(scope, path)
             except BootstrapError:
-                if path in UNSUPPORTED_RECEIVERS:
+                if path in UNSUPPORTED_RECEIVERS or path in UNSUPPORTED_OPERATORS:
                     raise BootstrapError(f"{path} is outside the bootstrap subset", expr.token)
             else:
                 _record_call(scope, expr.args[0], path, target)

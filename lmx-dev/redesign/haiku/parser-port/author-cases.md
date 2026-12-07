@@ -5,6 +5,22 @@ Prepared for the lead; no expected output was changed. Source of the rule: work_
 (2) a `---` line of 3-80 dashes keeps its structural role; (3) return has no trailer role, it acts only where written; 
 (4) P0 keeps end as an ordinary node, its handling belongs to the semantic consumer.
 
+## Items for the lead
+
+The lead checks these against the grammar before anyone edits the set. No expected output was changed.
+
+1. **Count mismatch.** `tests/parser/current/expectations.json` holds 556 records for 499 distinct paths (494 current,
+   5 imported), and 109 records with exit 1. `tests/parser/README.en.md` (lines 3 and 21) says 531 records for 474
+   input files (469 current and 5 imported). The difference is 25 records and 25 current paths (checked in the file).
+2. **Four names say "refused" but record exit 0** (checked for every record of each path):
+   - `empty_colon_then_statement_refused.lmx`
+   - `empty_end_other_target_refused.lmx`
+   - `graph_refused_unclosed.lmx` (two graph records, `lines` and `chunk`, both exit 0)
+   - `nested_record_empty_ping_refused.lmx`
+
+   Under rule 1 a block is no longer unclosed for lack of an explicit close, so the name `unclosed` may not describe the
+   expectation any more. Whether the name or the recorded status is wrong is the lead's decision.
+
 ## Scope and sources
 
 - Case files: 726 (725 .lmx, 1 .lm2); 132 sit in cohort subdirectories (call_data_revision, prefix_revision_2026-12-01, imported_revision_2026-12-01, data_frames, dynamic_binding).

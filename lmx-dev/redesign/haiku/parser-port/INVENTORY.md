@@ -90,10 +90,11 @@ Points that matter for the port, with the checks made:
    (checked: the only column-0 `return:` in the four files). It is the final return of `lm_p0_colon_trailer_empty`
    (lines 7116–7125, body indented four spaces). Today the trailer rule attaches it to the function. Under rule 3 it becomes
    a top-level sibling and the function loses its final return.
-2. **`until` needs a decision.** The parser gives `until` a trailer role (`lm_p0_legacy_trailer_role`, lines 393–394;
-   accepted by any frame at line 636). The audit reads the grammar (lines 45 and 543) as saying a written `until` is an
-   ordinary form, so the parser contradicts the grammar. If `until` becomes ordinary, the whole trailer machinery
-   (rows 9–12: lines 1046–1059, 5403–5492, 661–700, 6929–6938, 8629–8635) has no producer and can go.
+2. **`until` is decided by the author (7 Dec, blog 7c1d2081c).** The parser gave `until` a trailer role
+   (`lm_p0_legacy_trailer_role`, lines 393–394). Now `until` has no trailer role: its written form and level stay, and
+   the loop's semantic consumer attaches the preceding block, as the consumer of `end` does. The trailer machinery
+   (rows 9–12: lines 1046–1059, 5403–5492, 661–700, 6929–6938, 8629–8635) has no producer left and goes with the
+   `end` and `return` rows. The row-level marks are in [trailer-sites.md](trailer-sites.md).
 3. **Multi-level refusals to remove** (rule 1): `p0_parser.lm2:6785–6789` (main stream: "source level decrease must be one
    step unless a tail cutter is used", checked); `6120–6122` (disabled block, same text), `6168–6173` (diagnostic 22 at end
    of file, "unterminated disabled block") and diagnostic 13 at `5600–5602` for return and end targets (audit lines, not re-read).
@@ -144,9 +145,11 @@ The subagent's split of `fn` and `sub` closers did not add up to its own totals 
 
 ## Open items for the lead
 
-- Decide `until` (§3, row 2). It also decides the fate of 9 trailer rows.
-- Decide the 92 "decide" author cases (§4), including the four "refused" names that record exit 0.
-- The fixed delimiter ceiling of 256 (§3, point 6).
+- `until`: decided by the author on 7 Dec (§3, point 2).
+- The 92 "decide" author cases (§4). The count mismatch (531 against 556 records) and the four "refused" names with exit 0
+  are the items for the lead at the top of [author-cases.md](author-cases.md).
+- The fixed delimiter ceiling of 256 (§3, point 6): decided by the lead (H21): no fixed ceiling in the port; the stack
+  grows, and a mismatch past any depth gets its diagnostic.
 - The header's "three activation scratch records" from the L3 ABI writer: not checked against the draft.
 - `lmx_language_call_word` has no draft provider. The port needs none if rule 3 removes its only caller.
 - Nothing was run: no parser, translator or test suite. The verdicts come from reading the code, grep counts and the grammar text.

@@ -1,0 +1,3 @@
+probe:
+    run:
+        int: n c.sizeof(int)

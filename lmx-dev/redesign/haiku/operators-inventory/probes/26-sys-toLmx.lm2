@@ -1,0 +1,3 @@
+probe:
+    run:
+        []char: text sys\toLmx(@probe)

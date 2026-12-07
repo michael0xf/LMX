@@ -1,0 +1,3 @@
+probe:
+    run:
+        sys\changeParent(@probe @probe)

@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: t sys\translate(@probe)

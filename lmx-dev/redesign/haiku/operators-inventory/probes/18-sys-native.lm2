@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: n sys\native(probe)

@@ -230,6 +230,20 @@ OwnershipCheck:
             @@: materialized_slots (cast: (@@) materialized\storage)
             if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Arena\value\owns(child_arena; (cast: (@byte) materialized)) = 0
                 return: 310
+            @: saved_first child_slots[0]
+            @: saved_second child_slots[1]
+            @: saved_grand grand_slots[0]
+            @: absent child_slots[2]
+            child_slots[0] := absent
+            child_slots[1] := absent
+            grand_slots[0] := absent
+            if: Collection\owner\collect(child_arena; 0) != 0
+                return: 316
+            if: Arena\value\owns(child_arena; (cast: (@byte) materialized)) = 0 || materialized_slots[1] != materialized || materialized_slots[0] != saved_second
+                return: 317
+            child_slots[0] := saved_first
+            child_slots[1] := saved_second
+            grand_slots[0] := saved_grand
             if: Thread\references\parent(child) != old_parent || Thread\references\parent(grandchild) != child || actor\graph(child_arena) != child_graph
                 return: 311
             if: Reparent\pair\preflight(child; new_parent) != 0 || Thread\adoption\move(child; new_parent) != 0

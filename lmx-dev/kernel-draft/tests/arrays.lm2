@@ -17,6 +17,14 @@ ArrayCheck:
         \original_axis := 17U
         if: Types\arena_element_axes\intern(arena integer same_shape) != fixed
             return: 3
+        # ARRAY_STORAGE: "`[](N)int` equals N repeated `[]` prefixes before int", and in its identity table `[][]int` and
+        # `[](2)int` are the "Same TypeRef: two axes without specified sizes". The two spellings reach the interner here
+        # as two shapes built apart, one written axis by axis and one by the count.
+        @lmx: written arena_first_known_first_second_known_second\pair(arena 0 0U 0 0U)
+        @lmx: counted arena_count\unspecified(arena 2U)
+        @lmx: plane Types\arena_element_axes\intern(arena integer written)
+        if: plane = 0 || counted = 0 || counted = written || Types\arena_element_axes\intern(arena integer counted) != plane
+            return: 31
         []int: source [1 2 3 4 5 6]
         @lmx: parent Graph\arena_parent_count\create(arena 0 0U)
         @lmx: a Arrays\arena_description_parent_count_source\create(arena fixed parent 6U @source[0])
@@ -101,8 +109,66 @@ ArrayCheck:
         @: reserved e\storage
         if: Arrays\arena_item_count\resize(arena e 9U) != 0 || length(e) != 9U || e\storage != reserved || Arrays\arena_item_count\reserve(arena e 9U) != 0 || e\storage != reserved
             return: 30
+        # CORE 0.1 row 6: "The Lmx header is flat: `parent`, `length`, `storage`. Native descriptors and the reserve of a
+        # dynamic Array live in arena tables found by address." ARRAY_STORAGE: "Reserve preserves length", and "The
+        # capacity query reads the reserve association". So the header is three words with no place for a capacity; a
+        # reserve that grows moves only the backing, one that the capacity already covers moves nothing, and the
+        # capacity comes from the row of the arena's reserve table.
+        if: sizeof(lmx) != sizeof(@) + sizeof(size_t) + sizeof(@)
+            return: 32
+        @lmx: g Arrays\arena_description_parent_count_source\create(arena dynamic parent 6U @source[0])
+        if: g = 0 || arena_item\reserve_cell(arena g) != 0
+            return: 33
+        @: g_storage g\storage
+        if: Arrays\arena_item_count\reserve(arena g 12U) != 0 || g\parent != parent || length(g) != 6U || g\storage = g_storage
+            return: 34
+        @size_t: cell arena_item\reserve_cell(arena g)
+        if: cell = 0 || \cell != 12U || Arrays\arena_item_result\read(arena g @answer) != 0 || answer != 12U
+            return: 35
+        g_storage := g\storage
+        if: Arrays\arena_item_count\reserve(arena g 12U) != 0 || g\parent != parent || length(g) != 6U || g\storage != g_storage
+            return: 36
+        \cell := 15U
+        if: Arrays\arena_item_result\read(arena g @answer) != 0 || answer != 15U || g\parent != parent || length(g) != 6U || g\storage != g_storage
+            return: 37
+        \cell := 12U
         Arena\arena\release(arena)
         return: 0
+    ---
+    arena_count:
+        @KernelArena: arena
+        size_t: count
+        return: @lmx
+        unspecified:
+            # the shape of `[](count)`: count axes without specified sizes
+            @lmx: result Graph\arena_parent_count\create(arena 0 count)
+            if: result = 0
+                return: 0
+            @@: fields (cast: (@@) result\storage)
+            @lmx: missing Types\arena_to_ref_lmx\absent_size(arena)
+            size_t: none 0U
+            size_t: i 0U
+            while: i < count
+                fields[i] := Records\arena_description_source\write(arena missing @none)
+                if: fields[i] = 0
+                    return: 0
+                i += 1U
+            return: result
+    ---
+    arena_item:
+        @KernelArena: arena
+        @lmx: item
+        return: @size_t
+        reserve_cell:
+            # the capacity cell of item's row, read from roots\reserves itself and not through the kernel's lookup
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row (cast: (@lmx) \roots\reserves)
+            while: row != 0
+                @KernelReserveFields: fields (cast: (@KernelReserveFields) row\storage)
+                if: \fields\key = item
+                    return: fields\capacity
+                row := (cast: (@lmx) \fields\next)
+            return: 0
     ---
     arena_first_known_first_second_known_second:
         @KernelArena: arena

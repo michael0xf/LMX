@@ -1,10 +1,10 @@
-include: "\"lmx_native/embeddings_static_embeddings.h\""
-include: "\"lmx_native/genann_genann.h\""
-include: "\"lmx_native/kann_kann.h\""
-include: "\"lmx_native/micro_mlp_afan_neural_network.h\""
-include: "\"lmx_native/micro_mlp_tinn.h\""
-include: "\"lmx_native/nnabla_c_runtime_nnabla_c_runtime.h\""
-include: "\"lmx_native/nnom_nnom.h\""
+include: "lmx_native/embeddings_static_embeddings.h"
+include: "lmx_native/genann_genann.h"
+include: "lmx_native/kann_kann.h"
+include: "lmx_native/micro_mlp_afan_neural_network.h"
+include: "lmx_native/micro_mlp_tinn.h"
+include: "lmx_native/nnabla_c_runtime_nnabla_c_runtime.h"
+include: "lmx_native/nnom_nnom.h"
 
 ml:
     afan_neural_network:

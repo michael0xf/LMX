@@ -1,6 +1,6 @@
-include: "\"lmx_native/base_sljit.h\""
-include: "\"lmx_native/channel_codes_libcorrect.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
+include: "lmx_native/base_sljit.h"
+include: "lmx_native/channel_codes_libcorrect.h"
+include: "lmx_native/platform_extra_sdl3.h"
 
 code:
     channel:

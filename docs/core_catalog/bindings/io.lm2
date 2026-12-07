@@ -1,4 +1,4 @@
-include: "\"lmx_native/platform_extra_sdl3.h\""
+include: "lmx_native/platform_extra_sdl3.h"
 
 io:
     device:

@@ -1,5 +1,5 @@
-include: "\"lmx_native/control_extra_fusion.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
+include: "lmx_native/control_extra_fusion.h"
+include: "lmx_native/platform_extra_sdl3.h"
 
 sensor:
     fusion:

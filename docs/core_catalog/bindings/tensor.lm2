@@ -1,5 +1,5 @@
-include: "\"lmx_native/tensors_mint.h\""
-include: "\"lmx_native/tensors_utensil.h\""
+include: "lmx_native/tensors_mint.h"
+include: "lmx_native/tensors_utensil.h"
 
 tensor:
     mint:

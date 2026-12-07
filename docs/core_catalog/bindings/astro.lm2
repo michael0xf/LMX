@@ -1,4 +1,4 @@
-include: "\"lmx_native/science_extra_erfa.h\""
+include: "lmx_native/science_extra_erfa.h"
 
 astro:
     erfa:

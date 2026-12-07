@@ -803,7 +803,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
         lines.extend(indent + "    " + value for value in current["after"])
 
     for top, value in sorted(tree["children"].items()):
-        lines = ["include: " + catalog.q('"' + h + '"') for h in sorted(headers[top])]
+        lines = ["include: " + catalog.q(h) for h in sorted(headers[top])]
         lines.append("")
         render(top, value, 0, lines)
         text = catalog.explicit_cuts("\n".join(lines) + "\n")

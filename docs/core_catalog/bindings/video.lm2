@@ -1,8 +1,8 @@
-include: "\"lmx_native/media_h264bsd.h\""
-include: "\"lmx_native/media_jo_mpeg.h\""
-include: "\"lmx_native/media_minih264.h\""
-include: "\"lmx_native/media_nestegg.h\""
-include: "\"lmx_native/media_pl_mpeg.h\""
+include: "lmx_native/media_h264bsd.h"
+include: "lmx_native/media_jo_mpeg.h"
+include: "lmx_native/media_minih264.h"
+include: "lmx_native/media_nestegg.h"
+include: "lmx_native/media_pl_mpeg.h"
 
 video:
     h264bsd:

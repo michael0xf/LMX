@@ -1,4 +1,4 @@
-include: "\"lmx_native/orbits_sgp4.h\""
+include: "lmx_native/orbits_sgp4.h"
 
 orbit:
     sgp4:

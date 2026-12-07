@@ -71,7 +71,7 @@ C99Help_control_extra_fusion:
             int: line 342
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "febc23915ce36f13a5d038f6c166ea891abb7b7f7ae3fe8ac14e310fe4c13923"
+            []char: sha256 "c438663e44c849ca3da7da27b76f7683a698581fbd557ebb5e7919e42c3a7fb6"
         upstream000:
             []char: url "https://github.com/xioTechnologies/Fusion"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

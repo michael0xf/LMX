@@ -3275,7 +3275,7 @@
   "whole_collection_link": "NOT_RUN",
   "metadata_roundtrip": "NOT_RECHECKED_FROM_INVENTORY",
   "generated_bytes": {
-    "bindings": 41000400,
+    "bindings": 40999492,
     "reference": 427796,
     "c_shims": 5403,
     "catalog_index.json.gz": 1222405

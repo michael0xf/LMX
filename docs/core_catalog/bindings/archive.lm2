@@ -1,12 +1,12 @@
-include: "\"lmx_native/archives_kuba_zip.h\""
-include: "\"lmx_native/archives_lzma_sdk.h\""
-include: "\"lmx_native/archives_zstd.h\""
-include: "\"lmx_native/base_zlib.h\""
-include: "\"lmx_native/storage_extra_heatshrink.h\""
-include: "\"lmx_native/systems_lz4.h\""
-include: "\"lmx_native/systems_microtar.h\""
-include: "\"lmx_native/systems_miniz.h\""
-include: "\"lmx_native/xlsxio_minizip.h\""
+include: "lmx_native/archives_kuba_zip.h"
+include: "lmx_native/archives_lzma_sdk.h"
+include: "lmx_native/archives_zstd.h"
+include: "lmx_native/base_zlib.h"
+include: "lmx_native/storage_extra_heatshrink.h"
+include: "lmx_native/systems_lz4.h"
+include: "lmx_native/systems_microtar.h"
+include: "lmx_native/systems_miniz.h"
+include: "lmx_native/xlsxio_minizip.h"
 
 archive:
     heatshrink:

@@ -79,7 +79,7 @@ C99Help_bundles_extra_cute_tiled:
             int: line 60737
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "b5ef287ed53c21022441dfc88fef8a4d1ea33c00830382f5251191c4175d288a"
+            []char: sha256 "7dba053e07446ae1b10eee82dd72eb1055ccb73d28aff89f184e69cba32c53bf"
         upstream000:
             []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

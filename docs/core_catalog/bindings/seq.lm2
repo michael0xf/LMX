@@ -1,12 +1,12 @@
-include: "\"lmx_native/base_klib.h\""
-include: "\"lmx_native/base_stb.h\""
-include: "\"lmx_native/base_stc.h\""
-include: "\"lmx_native/bundles_extra_ea_libc.h\""
-include: "\"lmx_native/bundles_extra_gb.h\""
-include: "\"lmx_native/platform_extra_apr.h\""
-include: "\"lmx_native/platform_extra_apr_util.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
-include: "\"lmx_native/scientific_formats_netcdf.h\""
+include: "lmx_native/base_klib.h"
+include: "lmx_native/base_stb.h"
+include: "lmx_native/base_stc.h"
+include: "lmx_native/bundles_extra_ea_libc.h"
+include: "lmx_native/bundles_extra_gb.h"
+include: "lmx_native/platform_extra_apr.h"
+include: "lmx_native/platform_extra_apr_util.h"
+include: "lmx_native/platform_extra_sdl3.h"
+include: "lmx_native/scientific_formats_netcdf.h"
 
 seq:
     apr:

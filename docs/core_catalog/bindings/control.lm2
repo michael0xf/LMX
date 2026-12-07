@@ -1,4 +1,4 @@
-include: "\"lmx_native/control_extra_pid.h\""
+include: "lmx_native/control_extra_pid.h"
 
 control:
     pid:

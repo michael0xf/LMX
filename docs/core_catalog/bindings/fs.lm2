@@ -1,9 +1,9 @@
-include: "\"lmx_native/bundles_extra_gb.h\""
-include: "\"lmx_native/platform_extra_apr.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
-include: "\"lmx_native/storage_extra_fatfs.h\""
-include: "\"lmx_native/storage_extra_littlefs.h\""
-include: "\"lmx_native/storage_extra_spiffs.h\""
+include: "lmx_native/bundles_extra_gb.h"
+include: "lmx_native/platform_extra_apr.h"
+include: "lmx_native/platform_extra_sdl3.h"
+include: "lmx_native/storage_extra_fatfs.h"
+include: "lmx_native/storage_extra_littlefs.h"
+include: "lmx_native/storage_extra_spiffs.h"
 
 fs:
     apr:

@@ -1,12 +1,12 @@
-include: "\"lmx_native/base_decnumber.h\""
-include: "\"lmx_native/base_libtommath.h\""
-include: "\"lmx_native/base_mpdecimal.h\""
-include: "\"lmx_native/numeric_extra_fp16.h\""
-include: "\"lmx_native/numeric_extra_imath.h\""
-include: "\"lmx_native/numeric_extra_libbf.h\""
-include: "\"lmx_native/numeric_extra_libfixmath.h\""
-include: "\"lmx_native/numeric_extra_libtomfloat.h\""
-include: "\"lmx_native/numeric_extra_softfloat.h\""
+include: "lmx_native/base_decnumber.h"
+include: "lmx_native/base_libtommath.h"
+include: "lmx_native/base_mpdecimal.h"
+include: "lmx_native/numeric_extra_fp16.h"
+include: "lmx_native/numeric_extra_imath.h"
+include: "lmx_native/numeric_extra_libbf.h"
+include: "lmx_native/numeric_extra_libfixmath.h"
+include: "lmx_native/numeric_extra_libtomfloat.h"
+include: "lmx_native/numeric_extra_softfloat.h"
 
 number:
     bigint:

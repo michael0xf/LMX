@@ -1,9 +1,9 @@
-include: "\"lmx_native/extras_tinyfiledialogs.h\""
-include: "\"lmx_native/graphics_microui.h\""
-include: "\"lmx_native/graphics_nuklear.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
-include: "\"lmx_native/systems_libvterm.h\""
-include: "\"lmx_native/text_hash_extra_isocline.h\""
+include: "lmx_native/extras_tinyfiledialogs.h"
+include: "lmx_native/graphics_microui.h"
+include: "lmx_native/graphics_nuklear.h"
+include: "lmx_native/platform_extra_sdl3.h"
+include: "lmx_native/systems_libvterm.h"
+include: "lmx_native/text_hash_extra_isocline.h"
 
 ui:
     microui:

@@ -1,7 +1,7 @@
-include: "\"lmx_native/bundles_extra_gb.h\""
-include: "\"lmx_native/platform_extra_apr_util.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
-include: "\"lmx_native/text_hash_extra_xxhash_modern.h\""
+include: "lmx_native/bundles_extra_gb.h"
+include: "lmx_native/platform_extra_apr_util.h"
+include: "lmx_native/platform_extra_sdl3.h"
+include: "lmx_native/text_hash_extra_xxhash_modern.h"
 
 hash:
     apr_util:

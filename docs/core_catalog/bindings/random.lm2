@@ -1,13 +1,13 @@
-include: "\"lmx_native/base_libsodium.h\""
-include: "\"lmx_native/base_mbedtls.h\""
-include: "\"lmx_native/base_sobol.h\""
-include: "\"lmx_native/base_xoshiro.h\""
-include: "\"lmx_native/bundles_extra_ea_libc.h\""
-include: "\"lmx_native/bundles_extra_gb.h\""
-include: "\"lmx_native/numeric_extra_pcg_c.h\""
-include: "\"lmx_native/platform_extra_apr.h\""
-include: "\"lmx_native/platform_extra_apr_util.h\""
-include: "\"lmx_native/platform_extra_sdl3.h\""
+include: "lmx_native/base_libsodium.h"
+include: "lmx_native/base_mbedtls.h"
+include: "lmx_native/base_sobol.h"
+include: "lmx_native/base_xoshiro.h"
+include: "lmx_native/bundles_extra_ea_libc.h"
+include: "lmx_native/bundles_extra_gb.h"
+include: "lmx_native/numeric_extra_pcg_c.h"
+include: "lmx_native/platform_extra_apr.h"
+include: "lmx_native/platform_extra_apr_util.h"
+include: "lmx_native/platform_extra_sdl3.h"
 
 random:
     apr:

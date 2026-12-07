@@ -1,7 +1,7 @@
-include: "\"lmx_native/base_libsodium.h\""
-include: "\"lmx_native/base_mbedtls.h\""
-include: "\"lmx_native/platform_extra_apr_util.h\""
-include: "\"lmx_native/systems_monocypher.h\""
+include: "lmx_native/base_libsodium.h"
+include: "lmx_native/base_mbedtls.h"
+include: "lmx_native/platform_extra_apr_util.h"
+include: "lmx_native/systems_monocypher.h"
 
 crypto:
     apr_util:

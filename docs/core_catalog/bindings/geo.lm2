@@ -1,11 +1,11 @@
-include: "\"lmx_native/bundles_extra_cute_c2.h\""
-include: "\"lmx_native/geospatial_geodesic.h\""
-include: "\"lmx_native/geospatial_h3.h\""
-include: "\"lmx_native/geospatial_minmea.h\""
-include: "\"lmx_native/geospatial_rtree.h\""
-include: "\"lmx_native/geospatial_shapelib.h\""
-include: "\"lmx_native/text_hash_extra_libccd.h\""
-include: "\"lmx_native/text_hash_extra_libtess2.h\""
+include: "lmx_native/bundles_extra_cute_c2.h"
+include: "lmx_native/geospatial_geodesic.h"
+include: "lmx_native/geospatial_h3.h"
+include: "lmx_native/geospatial_minmea.h"
+include: "lmx_native/geospatial_rtree.h"
+include: "lmx_native/geospatial_shapelib.h"
+include: "lmx_native/text_hash_extra_libccd.h"
+include: "lmx_native/text_hash_extra_libtess2.h"
 
 geo:
     collision:

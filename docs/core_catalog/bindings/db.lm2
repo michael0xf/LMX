@@ -1,10 +1,10 @@
-include: "\"lmx_native/base_sqlite3.h\""
-include: "\"lmx_native/databases_hiredis.h\""
-include: "\"lmx_native/databases_mongo_c_driver.h\""
-include: "\"lmx_native/platform_extra_apr_util.h\""
-include: "\"lmx_native/postgresql_postgresql_libpq.h\""
-include: "\"lmx_native/sqlite_vec_sqlite_vec.h\""
-include: "\"lmx_native/storage_extra_flashdb.h\""
+include: "lmx_native/base_sqlite3.h"
+include: "lmx_native/databases_hiredis.h"
+include: "lmx_native/databases_mongo_c_driver.h"
+include: "lmx_native/platform_extra_apr_util.h"
+include: "lmx_native/postgresql_postgresql_libpq.h"
+include: "lmx_native/sqlite_vec_sqlite_vec.h"
+include: "lmx_native/storage_extra_flashdb.h"
 
 db:
     apr_util:

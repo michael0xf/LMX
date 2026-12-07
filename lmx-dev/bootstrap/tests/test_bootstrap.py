@@ -158,6 +158,9 @@ class BootstrapTests(unittest.TestCase):
         )
         return output.read_bytes()
 
+    def test_an_assignment_or_update_inside_sizeof_is_not_executed(self):
+        self.native([FIXTURES / "sizeof_unevaluated_updates.lm2"], {"after": 0})
+
     def test_a_type_size_and_the_same_code_expression_have_one_value(self):
         self.native([FIXTURES / "static_size_code.lm2"], {"from_size": 1, "from_code": 1, "from_type": 1})
 

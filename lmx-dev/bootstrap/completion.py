@@ -7,7 +7,7 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 
 from __future__ import annotations
 
-from semantic import Meaning, UNKNOWN, analyse
+from semantic import Result, UNKNOWN, analyse
 from syntax import BootstrapError, Expr, Statement, _actuals, parse_expression
 
 
@@ -27,12 +27,12 @@ def end_frame(stmt: Statement) -> bool:
     return len(stmt.tokens) > 2 and [token.text for token in stmt.tokens[:2]] == ["end", ":"]
 
 
-def _meaning_of(target) -> Meaning:
+def _result_of(target) -> Result:
     from model import Field, Scope, Type
     if isinstance(target, Field):
-        return Meaning(target.type)
+        return Result(target.type, place=True)
     if isinstance(target, Scope):
-        return Meaning(Type("record", target.name, target))
+        return Result(Type("record", target.name, target), scope=target)
     return UNKNOWN
 
 
@@ -44,6 +44,7 @@ class CompletionTyping:
         self.program = program
         self.field_fact = field_fact
         self.scope = scope
+        self.abi = program.abi
 
     def lookup(self, expr):
         owner, target = self.scope, None
@@ -62,21 +63,24 @@ class CompletionTyping:
             target = next((root for root in self.program.roots if root.name == expr.value), None)
         return target
 
-    def name(self, expr) -> Meaning:
-        return _meaning_of(self.lookup(expr))
+    def name(self, expr) -> Result:
+        return _result_of(self.lookup(expr))
 
-    def path(self, expr, base) -> Meaning:
+    def path(self, expr, base) -> Result:
         from model import member_owner
         owner = member_owner(base().type)
         if owner is None:
             return UNKNOWN
-        return _meaning_of(self.field_fact(owner, str(expr.value)) or owner.children.get(str(expr.value)))
+        return _result_of(self.field_fact(owner, str(expr.value)) or owner.children.get(str(expr.value)))
 
     def type_from(self, tokens):
         return None   # a cast is a value, not a declared place
 
-    def other(self, expr) -> Meaning:
+    def call(self, expr) -> Result:
         return UNKNOWN
+
+    def admits(self, expected, result) -> None:
+        return None
 
 
 def prepare_roles(program, entry: str | None) -> None:

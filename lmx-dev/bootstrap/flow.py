@@ -15,7 +15,7 @@ import time
 from ctables import FOREIGN_MEMBERS, OPERATOR_TYPES
 from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
                    parse_type, resolve)
-from semantic import Meaning, UNKNOWN, analyse
+from semantic import ASSIGNMENTS, LOGICAL, Result, UNKNOWN, analyse
 from syntax import BootstrapError, Expr, Statement, parse_expression
 
 
@@ -255,35 +255,40 @@ class FlowTyping:
     def __init__(self, analysis: "_Analysis", context: "Context"):
         self.analysis = analysis
         self.context = context
+        self.abi = analysis.program.abi
 
-    def name(self, expr: Expr) -> Meaning:
+    def name(self, expr: Expr) -> Result:
         for block in reversed(self.context.blocks):
             if expr.value in block:
-                return Meaning(block[expr.value].field.type)
+                return Result(block[expr.value].field.type, place=True)
         try:
             item = resolve(self.context.scope, str(expr.value), self.analysis.program, token=expr.token)
         except BootstrapError:
             return UNKNOWN
-        return Meaning(item.type) if isinstance(item, Field) else UNKNOWN
+        return Result(item.type, place=True) if isinstance(item, Field) else UNKNOWN
 
-    def path(self, expr: Expr, base) -> Meaning:
+    def path(self, expr: Expr, base) -> Result:
         known = base().type
         native = c_member_base(known)
         if native is not None:
             layout = self.analysis.program.c_layouts.get(native.name)
             if layout:
-                return Meaning(next((item.type for item in layout.fields if item.name == expr.value), None))
-            return Meaning(FOREIGN_MEMBERS.get(native.name, {}).get(str(expr.value)))
+                member = next((item.type for item in layout.fields if item.name == expr.value), None)
+                return Result(member, place=True)
+            return Result(FOREIGN_MEMBERS.get(native.name, {}).get(str(expr.value)), place=True)
         owner = member_owner(known)
         if owner is not None and expr.value in owner.fields:
-            return Meaning(owner.fields[expr.value].type)
+            return Result(owner.fields[expr.value].type, place=True)
         return UNKNOWN
 
     def type_from(self, tokens) -> Type:
         return parse_type(tokens, self.context.scope, self.analysis.program)
 
-    def other(self, expr: Expr) -> Meaning:
+    def call(self, expr: Expr) -> Result:
         return UNKNOWN
+
+    def admits(self, expected: Type, result: Result) -> None:
+        return None
 
 
 class _Analysis:
@@ -605,8 +610,7 @@ class _Analysis:
                 # A native field address is opaque. An address of an LMX
                 # scalar/local would transport a tracked alias and is excluded.
                 return expr.args[0].kind == "path" and expression(expr.args[0])
-            modifying = (expr.kind == "binary" and expr.value in {
-                ":=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
+            modifying = (expr.kind == "binary" and expr.value in ASSIGNMENTS
                 or expr.kind in {"unary", "postfix"} and expr.value in {"++", "--"})
             if modifying:
                 destination = _unwrap(expr.args[0])
@@ -925,7 +929,7 @@ class _Analysis:
             self.write(where, value, state, expr)
             return value
         if expr.kind == "binary":
-            if expr.value in {":=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}:
+            if expr.value in ASSIGNMENTS:
                 where = self.location(expr.args[0], context, state)
                 if expr.value != ":=" and isinstance(where, Place):
                     self.read(where, context, state, expr.args[0])
@@ -933,7 +937,7 @@ class _Analysis:
                 self.write(where, value, state, expr)
                 return value
             self.expression(expr.args[0], context, state)
-            if expr.value in {"&&", "||"}:
+            if expr.value in LOGICAL:
                 branch = state.fork()
                 self.expression(expr.args[1], context, branch)
                 self.overwrite(state, self.meet([state, branch]))

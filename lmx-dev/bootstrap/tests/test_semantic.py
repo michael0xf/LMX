@@ -8,7 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import Type
 from numeric import NumericABI
-from semantic import INT, PTRDIFF, UNKNOWN, Meaning, analyse, binary_result, element_type, is_shared
+from semantic import PTRDIFF, Result, analyse
+from ctables import INT
 from syntax import lex, parse_expression
 
 LP64 = NumericABI.for_model("lp64")
@@ -18,67 +19,33 @@ UINT = Type("scalar", "uint")
 DOUBLE = Type("scalar", "double")
 
 
-class BinaryResult(unittest.TestCase):
-    def test_comparisons_and_logic_give_int(self):
-        for operator in ("=", "==", "!=", "<", ">", "<=", ">=", "&&", "||"):
-            self.assertEqual(binary_result(operator, LONG, DOUBLE, LP64), INT, operator)
-        pointer = Type("pointer", "", INT)
-        self.assertEqual(binary_result("=", pointer, pointer, LP64), INT)
-
-    def test_pointer_plus_or_minus_an_integer_keeps_the_pointer(self):
-        pointer = Type("pointer", "", INT)
-        self.assertEqual(binary_result("+", pointer, INT, LP64), pointer)
-        self.assertEqual(binary_result("-", pointer, LONG, LP64), pointer)
-
-    def test_pointer_difference_is_ptrdiff(self):
-        pointer = Type("pointer", "", INT)
-        self.assertEqual(binary_result("-", pointer, pointer, LP64), PTRDIFF)
-
-    def test_arithmetic_follows_the_usual_conversions_of_the_target(self):
-        self.assertEqual(binary_result("+", INT, UINT, LP64), UINT)
-        self.assertEqual(binary_result("+", INT, LONG, LP64), LONG)
-        self.assertEqual(binary_result("+", INT, DOUBLE, LP64), DOUBLE)
-        # long is 64 bits on lp64 and 32 bits on llp64, so int + unsigned long differs in width only by the model
-        self.assertEqual(binary_result("*", LONG, UINT, LP64), LONG)
-        self.assertEqual(binary_result("*", LONG, UINT, LLP64), Type("scalar", "ulong"))
-
-
-class ElementType(unittest.TestCase):
-    def test_array_element(self):
-        self.assertEqual(element_type(Type("array", "[]", INT, (4,))), INT)
-
-    def test_pointer_target_and_pointer_to_array_element(self):
-        self.assertEqual(element_type(Type("pointer", "", LONG)), LONG)
-        array = Type("array", "[]", INT, (4,))
-        self.assertEqual(element_type(Type("pointer", "", array)), INT)
-
-    def test_a_scalar_unknown_or_untargeted_pointer_has_no_element(self):
-        self.assertIsNone(element_type(INT))
-        self.assertIsNone(element_type(None))
-        self.assertIsNone(element_type(Type("pointer")))
-
-
 class FakeEnv:
-    """A pass's environment: names by a table, a path that reads its left side, every other node unknown or typed."""
+    """A pass's environment: names by a table (each a place), a path that reads its left side, calls unknown or typed."""
 
-    def __init__(self, names, others=None):
+    abi = LP64
+
+    def __init__(self, names, called=None):
         self.names = names
-        self.others = others or {}
+        self.called = called
         self.asked = []
 
     def name(self, expr):
-        return Meaning(self.names.get(expr.value))
+        type_ = self.names.get(expr.value)
+        return Result(type_, place=type_ is not None)
 
     def path(self, expr, base):
         self.asked.append(("path", expr.value))
-        return Meaning(base().type)
+        return Result(base().type, place=True)
 
     def type_from(self, tokens):
         return Type("scalar", "".join(token.text for token in tokens))
 
-    def other(self, expr):
-        self.asked.append(("other", expr.kind))
-        return Meaning(self.others.get(expr.kind))
+    def call(self, expr):
+        self.asked.append(("call", len(expr.args) - 1))
+        return Result(self.called)
+
+    def admits(self, expected, result):
+        return None if expected.kind != "scalar" or result.type.kind == "scalar" else "cannot supply"
 
 
 def tree(text):
@@ -92,9 +59,9 @@ class Analyse(unittest.TestCase):
         env = FakeEnv({"a": LONG})
         self.assertEqual(analyse(env, tree("((a))")).type, LONG)
 
-    def test_an_unknown_name_is_an_unknown_meaning_not_an_exception(self):
-        self.assertIsNone(analyse(FakeEnv({}), tree("missing")).type)
-        self.assertEqual(analyse(FakeEnv({}), tree("missing")), UNKNOWN)
+    def test_an_unknown_name_is_an_unknown_result_not_an_exception(self):
+        result = analyse(FakeEnv({}), tree("missing"))
+        self.assertEqual((result.type, result.refusal), (None, None))
 
     def test_a_cast_reads_its_written_type_through_the_environment(self):
         self.assertEqual(analyse(FakeEnv({}), tree("cast: (uint) x")).type, Type("scalar", "uint"))
@@ -121,11 +88,11 @@ class Analyse(unittest.TestCase):
         class Lazy(FakeEnv):
             def name(self, expr):
                 self.asked.append(("name", expr.value))
-                return Meaning(None)
+                return Result()
 
             def path(self, expr, base):
                 self.asked.append(("path", expr.value))
-                return Meaning(INT)   # a C constant path needs no left side: the thunk is never forced
+                return Result(INT)   # a C constant path needs no left side: the thunk is never forced
         env = Lazy({})
         self.assertEqual(analyse(env, tree(r"ghost\member")).type, INT)
         self.assertEqual(env.asked, [("path", "member")])
@@ -138,15 +105,74 @@ class Analyse(unittest.TestCase):
         self.assertIsNone(analyse(env, tree(r"\missing")).type)
         self.assertEqual(env.asked, [])
 
-    def test_is_shared_names_exactly_the_kinds_analyse_decides(self):
-        for text, shared in (("a", True), ("(a)", True), ("a[1]", True), (r"a\b", True), (r"\a", True),
-                             ("cast: (int) a", True), ("a + b", False), ("f(a)", False), ("@a", True), ("1", False)):
-            self.assertEqual(is_shared(tree(text)), shared, text)
+    def test_a_call_goes_to_the_environment(self):
+        env = FakeEnv({"a": INT}, LONG)
+        self.assertEqual(analyse(env, tree("f(a)")).type, LONG)
+        self.assertEqual(env.asked, [("call", 1)])
 
-    def test_every_other_kind_goes_to_the_environment(self):
-        env = FakeEnv({"a": INT}, {"binary": LONG})
-        self.assertEqual(analyse(env, tree("a + a")).type, LONG)
-        self.assertEqual(env.asked, [("other", "binary")])
+
+class OperatorTypes(unittest.TestCase):
+    POINTER = Type("pointer", "", INT)
+
+    def type_of(self, text, abi=LP64, **names):
+        env = FakeEnv(names)
+        env.abi = abi
+        return analyse(env, tree(text)).type
+
+    def test_comparisons_and_logic_give_int(self):
+        for operator in ("=", "==", "!=", "<", ">", "<=", ">=", "&&", "||"):
+            self.assertEqual(self.type_of(f"a {operator} b", a=LONG, b=DOUBLE), INT, operator)
+        self.assertEqual(self.type_of("p = q", p=self.POINTER, q=self.POINTER), INT)
+
+    def test_pointer_plus_or_minus_an_integer_keeps_the_pointer_and_a_difference_is_ptrdiff(self):
+        names = {"p": self.POINTER, "q": self.POINTER, "n": LONG}
+        self.assertEqual(self.type_of("p + n", **names), self.POINTER)
+        self.assertEqual(self.type_of("p - n", **names), self.POINTER)
+        self.assertEqual(self.type_of("p - q", **names), PTRDIFF)
+
+    def test_arithmetic_follows_the_usual_conversions_of_the_target(self):
+        self.assertEqual(self.type_of("a + b", a=INT, b=UINT), UINT)
+        self.assertEqual(self.type_of("a + b", a=INT, b=LONG), LONG)
+        self.assertEqual(self.type_of("a + b", a=INT, b=DOUBLE), DOUBLE)
+        # long is 64 bits on lp64 and 32 bits on llp64
+        self.assertEqual(self.type_of("a * b", a=LONG, b=UINT), LONG)
+        self.assertEqual(self.type_of("a * b", LLP64, a=LONG, b=UINT), Type("scalar", "ulong"))
+
+    def test_the_element_of_an_index(self):
+        array = Type("array", "[]", INT, (4,))
+        self.assertEqual(self.type_of("a[1]", a=array), INT)
+        self.assertEqual(self.type_of("p[1]", p=Type("pointer", "", LONG)), LONG)
+        self.assertEqual(self.type_of("p[1]", p=Type("pointer", "", array)), INT)
+        self.assertIsNone(self.type_of("p[1]", p=Type("pointer")))
+
+
+class OneAnalysis(unittest.TestCase):
+    POINTER = Type("pointer", "", INT)
+    RECORD = Type("record", "r")
+
+    def refusal(self, text, **names):
+        result = analyse(FakeEnv(names), tree(text))
+        return result.refusal.message if result.refusal is not None else None
+
+    def test_every_side_is_analysed_and_the_first_refusal_in_order_wins(self):
+        names = {"p": self.POINTER, "r": self.RECORD, "n": INT}
+        self.assertEqual(self.refusal("(p + r) + 1", **names),
+                         "pointer arithmetic requires an integer offset or a pointer difference")
+        self.assertEqual(self.refusal("n || (p + p)", **names),
+                         "pointer arithmetic requires an integer offset or a pointer difference")
+        self.assertEqual(self.refusal("r && (p + p)", **names), "bootstrap conditions require a scalar or pointer value")
+        self.assertEqual(self.refusal("n := (1 := n)", **names), "assignment requires a writable place")
+
+    def test_the_sides_of_a_template_decide_what_an_operator_admits(self):
+        names = {"p": self.POINTER, "r": self.RECORD, "n": INT}
+        for text, message in (("p - p", None), ("p - 1", None), ("p && n", None), ("p := n", None),
+                              ("n += p", "operator has unsupported operand requirements"),
+                              ("p += p", "pointer arithmetic requires an integer offset or a pointer difference"),
+                              ("r += 1", "operator has unsupported operand requirements"),
+                              ("r := n", "whole-record assignment is outside the bootstrap subset; use fields or a typed pointer"),
+                              ("n = r", "structural comparisons are outside the bootstrap subset"),
+                              ("1 += n", "assignment requires a writable place")):
+            self.assertEqual(self.refusal(text, **names), message, text)
 
 
 if __name__ == "__main__":

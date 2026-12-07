@@ -15,8 +15,8 @@ from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
                    c_member_base, match_actuals, member_owner, method_parameters, parse_type, resolve)
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
-from numeric import NumericABI, literal_type, arithmetic_type, guard_c
-from semantic import Meaning, UNKNOWN, analyse, binary_result, element_type, is_shared
+from numeric import NumericABI, guard_c
+from semantic import ASSIGNMENTS, COMPARISONS, LOGICAL, Result, analyse, condition_refusal, refused
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_MEMBERS, FOREIGN_TYPES, INT, OPERATOR_TYPES, SIZE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
@@ -796,64 +796,103 @@ class Backend:
         return f"call_{self.name(method)}({', '.join(arguments)})"
 
 
+def structure(scope: Scope) -> Result:
+    """A node that denotes a graph Structure."""
+    return Result(Type("record", scope.name, scope), scope=scope)
+
+
 class CompilerTyping:
     """The environment of semantic.analyse for the compiler: this body's locals and the Backend's lookups.
 
-    The compiler refuses what it cannot type: an unknown C constant, a missing C layout or field raises here, and
-    type_of raises for a node whose meaning stays unknown.
+    The compiler refuses what it cannot type, as the admission of the node.
     """
 
     def __init__(self, body: "Body"):
         self.body = body
+        self.abi = body.b.abi
+        self.results: dict = {}
 
-    def name(self, expr: Expr) -> Meaning:
+    def name(self, expr: Expr) -> Result:
         body = self.body
         if expr.value.startswith("c."):
             item = body.b.program.c_tls.get(expr.value[2:])
-            typ = item.type if item is not None else C_CONSTANTS.get(expr.value[2:])
+            if item is not None:
+                return Result(item.type, place=True)
+            typ = C_CONSTANTS.get(expr.value[2:])
             if typ is None:
-                raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
-            return Meaning(typ)
-        if expr.value in body.locals:
-            return Meaning(body.locals[expr.value].type)
+                return refused("C constant has no bootstrap ABI description", expr.token)
+            return Result(typ)
+        local = body.locals.get(expr.value)
+        if local is not None:
+            return Result(local.type, place=local.place is not None, scope=local.scope)
         if expr.value == "node":
-            owner = body.scope.parent if body.scope.is_method else body.scope
-            return Meaning(Type("record", owner.name, owner))
-        value = body.b.lookup(body.scope, expr.value, expr.token)
-        if isinstance(value, Field):
-            return Meaning(value.type)
-        if isinstance(value, Scope):
-            return Meaning(Type("record", value.name, value))
-        return UNKNOWN
+            return structure(body.scope.parent if body.scope.is_method else body.scope)
+        try:
+            target = body.b.lookup(body.scope, expr.value, expr.token)
+        except BootstrapError as error:
+            return Result(refusal=error)
+        if isinstance(target, Field):
+            return Result(target.type, place=True)
+        if isinstance(target, Scope):
+            return structure(target)
+        return refused("a signature is a TYPE, not an ordinary runtime value", expr.token)
 
-    def path(self, expr: Expr, base) -> Meaning:
+    def path(self, expr: Expr, base) -> Result:
         body = self.body
         path = expr_path(expr)
         if path and path.startswith("c."):
             if path[2:] in C_CONSTANTS:
-                return Meaning(C_CONSTANTS[path[2:]])
-            raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
-        known = base().type
-        if known is None:
-            raise BootstrapError("cannot determine the expression TYPE without execution", expr.args[0].token)
+                return Result(C_CONSTANTS[path[2:]])
+            return refused("C constant has no bootstrap ABI description", expr.token)
+        left = base()
+        if left.refusal is not None:
+            return Result(refusal=left.refusal)
+        if left.type is None:
+            return refused("cannot determine the expression TYPE without execution", expr.args[0].token)
+        member = str(expr.value)
         if expr.token and expr.token.text == "\\":
-            field = body.b.c_field(known, str(expr.value), expr.token)
+            try:
+                field = body.b.c_field(left.type, member, expr.token)
+            except BootstrapError as error:
+                return Result(refusal=error)
             if field is not None:
-                return Meaning(field.type)
-        model = member_owner(known)
-        if model is not None:
-            if expr.value in model.fields:
-                return Meaning(model.fields[expr.value].type)
-            if expr.value in model.children:
-                child = model.children[expr.value]
-                return Meaning(Type("record", child.name, child))
-        return UNKNOWN
+                return Result(field.type, place=left.type.kind == "pointer" or left.place)
+        if left.scope is not None:
+            target = left.scope.children.get(member) or left.scope.fields.get(member) or left.scope.signatures.get(member)
+            if isinstance(target, Scope):
+                return structure(target)
+            if not isinstance(target, Field):
+                return refused("path does not select a runtime value", expr.token)
+            if not body.b.terminal(target) or target.init is None:
+                return refused("graph access requires a ready terminal value; an uninitialized or computed declaration has no such place", target.node.tokens[0])
+            return Result(target.type, place=True)
+        record = member_owner(left.type)
+        if record is None:
+            if record_scope(left.type) is not None:
+                return refused("a field path removes one pointer level; write a prefix \\ for each extra level", expr.token)
+            return refused("field path requires structural data", expr.token)
+        field = record.fields.get(member)
+        if field is None:
+            return refused(f"record has no field {member!r}", expr.token)
+        if field.init is None and field.type.kind not in ("record", "array"):
+            return refused("record field has no graph payload", expr.token)
+        return Result(field.type, place=field.type.kind not in ("record", "array"))
+
+    def call(self, expr: Expr) -> Result:
+        try:
+            return Result(self.body.call_type(expr))
+        except BootstrapError as error:
+            return Result(refusal=error)
 
     def type_from(self, tokens) -> Type:
         return parse_type(tokens, self.body.scope, self.body.b.program)
 
-    def other(self, expr: Expr) -> Meaning:
-        return Meaning(self.body.type_of(expr))
+    def admits(self, expected: Type, result: Result) -> str | None:
+        try:
+            self.body.b.compatible(expected, Value("", result.type, scope=result.scope), None)
+        except BootstrapError as error:
+            return error.message
+        return None
 
 
 class Body:
@@ -865,6 +904,14 @@ class Body:
         self.indent = 0
         self.loop_depth = 0
         self.binding_scope = False
+        self.typing = CompilerTyping(self)
+
+    def analysed(self, expr: Expr) -> Result:
+        """The one analysis of this node in this body; its refusal is raised."""
+        result = analyse(self.typing, expr)
+        if result.refusal is not None:
+            raise result.refusal
+        return result
 
     def begin_bindings(self):
         self.binding_scope = True
@@ -904,8 +951,6 @@ class Body:
 
     def field(self, field: Field, *, graph=False) -> Value:
         if graph:
-            if not self.b.terminal(field) or field.init is None:
-                raise BootstrapError("graph access requires a ready terminal value; an uninitialized or computed declaration has no such place", field.node.tokens[0])
             place = self.b.graph_place(field)
             return Value(f"*{place}", field.type, place, field)
         group = self.b.name(field.scope)
@@ -925,149 +970,85 @@ class Body:
         target = self.b.lookup(self.scope, expr.value, expr.token)
         if isinstance(target, Field):
             return self.field(target)
-        if isinstance(target, Scope):
-            return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
-        raise BootstrapError("a signature is a TYPE, not an ordinary runtime value", expr.token)
+        return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
 
-    def type_of(self, expr: Expr) -> Type:
-        """Description inspection: never append evaluation code to self.lines."""
-        if expr.kind == "number":
-            return literal_type(expr.token.number, self.b.abi)
-        if expr.kind == "string":
-            return self.string_type(expr)
-        if expr.kind == "char":
-            return Type("scalar", "wchar_t") if expr.value.startswith("L") else INT
-        if expr.kind == "unary" and expr.value == "@" and expr.args[0].kind == "group":
-            raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
-        if is_shared(expr):
-            # names, groups, casts, member paths, index chains, dereferences, addresses: one analysis, this body's environment
-            meaning = analyse(CompilerTyping(self), expr)
-            if meaning.type is not None:
-                return meaning.type
-        if expr.kind == "unary":
-            inner = self.type_of(expr.args[0])
-            if expr.value in ("++", "--"):
-                return inner
-            return arithmetic_type(expr.value, inner, None, self.b.abi)
-        if expr.kind == "postfix":
-            return self.type_of(expr.args[0])
-        if expr.kind == "binary":
-            left = self.type_of(expr.args[0])
-            if expr.value.endswith("=") and expr.value not in ("=", "==", "!=", "<=", ">="):
-                return left
-            right = self.type_of(expr.args[1])
-            if expr.value in ("=", "==", "!=", "<", ">", "<=", ">=", "&&", "||"):
-                if left.kind not in ("scalar", "pointer") or right.kind not in ("scalar", "pointer"):
-                    raise BootstrapError("structural operators are outside the bootstrap subset", expr.token)
-                if expr.value not in ("&&", "||"):
-                    if left.kind == "pointer" and right.kind == "scalar":
-                        self.b.compatible(left, Value("0", right), expr.token)
-                    elif right.kind == "pointer" and left.kind == "scalar":
-                        self.b.compatible(right, Value("0", left), expr.token)
-            return binary_result(expr.value, left, right, self.b.abi)
-        if expr.kind == "conditional":
-            left, right = self.type_of(expr.args[1]), self.type_of(expr.args[2])
-            if left == right:
-                return left
-            if left.kind == "pointer" and right.kind == "scalar":
-                return left
-            if right.kind == "pointer" and left.kind == "scalar":
-                return right
-            return arithmetic_type("?:", left, right, self.b.abi)
-        if expr.kind == "call":
-            path = expr_path(expr.args[0])
-            if path == "sys\\c\\zero":
-                return self.foreign_zero_type(expr)
-            if path == "sys\\c\\callback":
-                return Type("pointer", "", Type("c", "LmxCallback"))
-            if self.is_builtin(expr.args[0], "length"):
-                return SIZE
-            if path and path.startswith("c."):
-                if path in OPERATOR_TYPES:
-                    return OPERATOR_TYPES[path]
-                if path[2:] in C_ATOMIC:
-                    return self.atomic_type(expr)
-                if path[2:] in C_RETURNS:
-                    return C_RETURNS[path[2:]]
-                raise BootstrapError(f"C function {path!r} needs an explicit bootstrap ABI description", expr.token)
-            target = self.type_of(expr.args[0])
-            signature = pointer_signature(target)
-            if signature is not None:
-                return signature.result or VOID
-            if target.kind == "record" and target.target.is_method:
-                return self.b.method_result(target.target)
+    def call_type(self, expr: Expr) -> Type:
+        """The TYPE of a call's result; nothing is evaluated."""
+        path = expr_path(expr.args[0])
+        if path == "sys\\c\\zero":
+            return self.foreign_zero_type(expr)
+        if path == "sys\\c\\callback":
+            return Type("pointer", "", Type("c", "LmxCallback"))
+        if self.is_builtin(expr.args[0], "length"):
+            return SIZE
+        if path and path.startswith("c."):
+            if path in OPERATOR_TYPES:
+                return OPERATOR_TYPES[path]
+            if path[2:] in C_ATOMIC:
+                return self.atomic_type(expr)
+            if path[2:] in C_RETURNS:
+                return C_RETURNS[path[2:]]
+            raise BootstrapError(f"C function {path!r} needs an explicit bootstrap ABI description", expr.token)
+        target = self.analysed(expr.args[0]).type
+        signature = pointer_signature(target)
+        if signature is not None:
+            return signature.result or VOID
+        if target.kind == "record" and target.target.is_method:
+            return self.b.method_result(target.target)
         raise BootstrapError("cannot determine the expression TYPE without execution", expr.token)
 
     def expression(self, expr: Expr, expected: Type | None = None) -> Value:
+        analysis = self.analysed(expr)
         if expr.kind == "number":
-            typ = literal_type(expr.token.number, self.b.abi)
-            return Value(self.b.literal_expr(expr), typ)
+            return Value(self.b.literal_expr(expr), analysis.type)
         if expr.kind == "string":
             element = Type("scalar", "wchar_t") if expr.value.startswith("L") else CHAR
             if expected is not None and expected.kind == "pointer":
                 return Value(expr.value, Type("pointer", "", element))
             return self.make_array(expected if expected is not None and expected.kind == "array" else self.string_type(expr), expr, "NULL")
         if expr.kind == "char":
-            return Value(expr.value, Type("scalar", "wchar_t") if expr.value.startswith("L") else INT)
+            return Value(expr.value, analysis.type)
         if expr.kind == "name":
             if expr.value.startswith("c."):
                 name = expr.value[2:]
                 if name.startswith("lmx_callback_"):
                     self.b.uses_callbacks = True
-                item = self.b.program.c_tls.get(name)
-                typ = item.type if item is not None else C_CONSTANTS.get(name)
-                if typ is None:
-                    raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
-                return Value(name, typ, "&" + name if item is not None else None)
+                return Value(name, analysis.type, "&" + name if name in self.b.program.c_tls else None)
             return self.resolve_value(expr)
         if expr.kind == "group":
-            if len(expr.args) != 1:
-                raise BootstrapError("this value position requires one expression", expr.token)
             return self.expression(expr.args[0], expected)
         if expr.kind == "array":
             if expected is None or expected.kind != "array":
                 raise BootstrapError("an Array literal needs a declared Array TYPE", expr.token)
             return self.make_array(expected, expr, "NULL")
         if expr.kind == "cast":
-            typ = parse_type(expr.value, self.scope, self.b.program)
             value = self.saved(self.expression(expr.args[0]))
-            return Value(f"(({self.b.ctype(typ)})({value.code}))", typ)
+            return Value(f"(({self.b.ctype(analysis.type)})({value.code}))", analysis.type)
         if expr.kind == "unary":
-            if expr.value == "@" and expr.args[0].kind == "group":
-                raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
             value = self.expression(expr.args[0])
             if expr.value == "@":
                 if value.scope is not None:
                     return Value(value.code, Type("pointer", "", value.type), scope=value.scope)
                 if value.type.kind in ("record", "array"):
                     return Value(value.code, Type("pointer", "", value.type))
-                if value.place is None:
-                    raise BootstrapError("address requires an addressable place", expr.token)
                 # A lazy own initializer must establish the selected place first.
                 if value.field is not None and value.field.init is not None and value.place.startswith("&frame_"):
                     self.line(f"(void)({value.code});")
                 return Value(value.place, Type("pointer", "", value.type))
             if expr.value == "\\":
-                if value.type.kind != "pointer" or value.type.target is None:
-                    raise BootstrapError("dereference requires a typed pointer", expr.token)
                 if value.type.target.kind in ("record", "array"):
                     return Value(value.code, value.type.target, value.code)
                 value = self.saved(value)
                 return Value(f"*({value.code})", value.type.target, value.code)
             if expr.value in ("++", "--"):
                 return self.increment(value, expr.value, False, expr.token)
-            if value.type.kind != "scalar" and expr.value != "!":
-                raise BootstrapError("numeric unary operator requires a scalar", expr.token)
-            return Value(f"({expr.value}({value.code}))", arithmetic_type(expr.value, value.type, None, self.b.abi))
+            return Value(f"({expr.value}({value.code}))", analysis.type)
         if expr.kind == "postfix":
             return self.increment(self.expression(expr.args[0]), expr.value, True, expr.token)
         if expr.kind == "path":
             path = expr_path(expr)
             if path and path.startswith("c."):
-                typ = C_CONSTANTS.get(path[2:])
-                if typ is None:
-                    raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
-                return Value(path[2:], typ)
+                return Value(path[2:], analysis.type)
             base = self.expression(expr.args[0])
             if expr.token and expr.token.text == "\\":
                 field = self.b.c_field(base.type, str(expr.value), expr.token)
@@ -1083,34 +1064,21 @@ class Body:
                           or base.scope.signatures.get(expr.value))
                 if isinstance(target, Scope):
                     return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
-                if isinstance(target, Field):
-                    return self.field(target, graph=True)
-                raise BootstrapError("path does not select a runtime value", expr.token)
-            record = member_owner(base.type)
-            if record is None and record_scope(base.type) is not None:
-                raise BootstrapError("a field path removes one pointer level; write a prefix \\ for each extra level", expr.token)
-            if record is not None:
-                field = record.fields.get(expr.value)
-                if field is None:
-                    raise BootstrapError(f"record has no field {expr.value!r}", expr.token)
-                if field.init is None and field.type.kind not in ("record", "array"):
-                    raise BootstrapError("record field has no graph payload", expr.token)
-                base = self.saved(base)
-                pointer = f"(({self.b.ctype(field.type)} *)({base.code})->storage[{field.index}])"
-                if field.type.kind in ("record", "array"):
-                    return Value(f"((Lmx *)({base.code})->storage[{field.index}])", field.type)
-                return Value(f"*{pointer}", field.type, pointer)
-            raise BootstrapError("field path requires structural data", expr.token)
+                return self.field(target, graph=True)
+            field = member_owner(base.type).fields[expr.value]
+            base = self.saved(base)
+            if field.type.kind in ("record", "array"):
+                return Value(f"((Lmx *)({base.code})->storage[{field.index}])", field.type)
+            pointer = f"(({self.b.ctype(field.type)} *)({base.code})->storage[{field.index}])"
+            return Value(f"*{pointer}", field.type, pointer)
         if expr.kind == "index":
             return self.index(expr)
         if expr.kind == "call":
             return self.call(expr, expected)
         if expr.kind == "binary":
             operator = expr.value
-            if operator in (":=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="):
+            if operator in ASSIGNMENTS:
                 left = self.expression(expr.args[0])
-                if left.place is None:
-                    raise BootstrapError("assignment requires a writable place", expr.token)
                 if operator == ":=":
                     hint = left.type.target if left.type.kind == "pointer" and isinstance(left.type.target, Type) and left.type.target.kind == "array" and expr.args[1].kind == "array" else left.type
                     right = self.saved(self.expression(expr.args[1], hint))
@@ -1121,21 +1089,17 @@ class Body:
                 self.store(left, right, expr.token)
                 return Value(left.code, left.type, left.place, left.field)
             left = self.saved(self.expression(expr.args[0]))
-            if operator in ("&&", "||"):
-                self.require_condition(left, expr.token)
+            if operator in LOGICAL:
                 variable = self.temp(INT, f"!!({left.code})")
                 self.line(f"if ({'!' if operator == '||' else ''}{variable}) {{")
                 self.indent += 1
                 right = self.expression(expr.args[1])
-                self.require_condition(right, expr.token)
                 self.line(f"{variable} = !!({right.code});")
                 self.indent -= 1
                 self.line("}")
                 return Value(variable, INT)
             right = self.saved(self.expression(expr.args[1]))
-            if operator in ("=", "==", "!=", "<", ">", "<=", ">="):
-                if left.type.kind not in ("scalar", "pointer") or right.type.kind not in ("scalar", "pointer"):
-                    raise BootstrapError("structural comparisons are outside the bootstrap subset", expr.token)
+            if operator in COMPARISONS:
                 # Actuals have already been evaluated once in source order.
                 # A numeric address remains an address after materialization:
                 # its temporary is not a C null-pointer constant, even for 0.
@@ -1143,20 +1107,10 @@ class Body:
                     right = Value(self.b.convert(left.type, right, expr.token), left.type)
                 elif right.type.kind == "pointer" and left.type.kind == "scalar":
                     left = Value(self.b.convert(right.type, left, expr.token), right.type)
-                result = binary_result(operator, left.type, right.type, self.b.abi)
-            elif left.type.kind == "pointer" and operator in ("+", "-"):
-                if right.type.kind == "pointer" and operator != "-" or right.type.kind == "scalar" and right.type.name in ("float", "double", "ldouble"):
-                    raise BootstrapError("pointer arithmetic requires an integer offset or a pointer difference", expr.token)
-                result = binary_result(operator, left.type, right.type, self.b.abi)
-            elif left.type.kind == "scalar" and right.type.kind == "scalar":
-                result = binary_result(operator, left.type, right.type, self.b.abi)
-            else:
-                raise BootstrapError("operator has unsupported operand requirements", expr.token)
-            return Value(f"({left.code} {'==' if operator == '=' else operator} {right.code})", result)
+            return Value(f"({left.code} {'==' if operator == '=' else operator} {right.code})", analysis.type)
         if expr.kind == "conditional":
             condition = self.saved(self.expression(expr.args[0]))
-            self.require_condition(condition, expr.token)
-            typ = self.type_of(expr)
+            typ = analysis.type
             variable = self.temp(typ, f"({self.b.ctype(typ)})0")
             self.line(f"if ({condition.code}) {{")
             self.indent += 1
@@ -1173,19 +1127,16 @@ class Body:
         raise BootstrapError(f"unsupported bootstrap expression {expr.kind!r}", expr.token)
 
     def require_condition(self, value: Value, token: Token):
-        if value.type.kind not in ("scalar", "pointer"):
-            raise BootstrapError("bootstrap conditions require a scalar or pointer value", token)
+        message = condition_refusal(value.type)
+        if message is not None:
+            raise BootstrapError(message, token)
 
     def increment(self, value, operator, postfix, token):
-        if value.place is None or value.type.kind not in ("scalar", "pointer"):
-            raise BootstrapError("increment requires a scalar or pointer place", token)
         old = self.saved(value)
         self.store(value, Value(f"({old.code} {'+' if operator == '++' else '-'} 1)", value.type), token)
         return old if postfix else Value(f"*({value.place})", value.type)
 
     def store(self, left: Value, right: Value, token: Token):
-        if left.type.kind == "record":
-            raise BootstrapError("whole-record assignment is outside the bootstrap subset; use fields or a typed pointer", token)
         if left.type.kind == "pointer" and isinstance(left.type.target, Type) and left.type.target.kind == "array" and right.type.kind == "array":
             self.b.compatible(left.type.target, right, token)
             self.line(f"lm_array_copy({left.code}, {right.code}, sizeof({self.b.ctype(left.type.target.target)}));")
@@ -1244,11 +1195,9 @@ class Body:
         code = f"lm_array(e, {self.b.type_ref(typ)}, {parent}, {value.code}->length, sizeof({native}), LM_ALIGN({native}), {value.code}->storage, {dynamic})"
         return Value(self.temp(typ, code), typ)
 
-    def index_value(self, expr: Expr, message: str) -> Value:
+    def index_value(self, expr: Expr) -> Value:
         """One index: the common expression analysis first, then the ordinary conversion to size_t."""
         value = self.expression(expr)
-        if value.type.kind != "scalar" or value.type.name in ("float", "double", "ldouble"):
-            raise BootstrapError(message, expr.token)
         return Value(self.temp(SIZE, self.b.convert(SIZE, value, expr.token)), SIZE)
 
     def index(self, expr: Expr) -> Value:
@@ -1258,19 +1207,14 @@ class Body:
             coordinates.append(root.args[1])
             root = root.args[0]
         coordinates.reverse()
-        root_type = self.type_of(root)
+        root_type = self.analysed(root).type
         array_type = root_type.target if root_type.kind == "pointer" and isinstance(root_type.target, Type) and root_type.target.kind == "array" else root_type
         if array_type.kind == "array":
             base = self.saved(self.expression(root))
-            indices = [self.index_value(item, "Array indices must be integers") for item in coordinates]
-            rank = len(array_type.extent)
+            indices = [self.index_value(item) for item in coordinates]
             if len(indices) == 1:
                 flat = indices[0].code
             else:
-                if len(indices) != rank:
-                    raise BootstrapError("coordinate indexing requires every Array axis; one index is the flat form", expr.token)
-                if sum(n is None for n in array_type.extent) > 1 or (None in array_type.extent and 0 in array_type.extent):
-                    raise BootstrapError("Array coordinates need dimensions derivable from written TYPE and length", expr.token)
                 flat = indices[0].code
                 for axis, index in enumerate(indices[1:], 1):
                     extent = array_type.extent[axis]
@@ -1280,9 +1224,7 @@ class Body:
             pointer = f"&(({self.b.ctype(typ)} *){base.code}->storage)[{flat}]"
         else:
             base = self.saved(self.expression(expr.args[0]))
-            index = self.index_value(expr.args[1], "pointer index must be an integer")
-            if base.type.kind != "pointer" or not isinstance(base.type.target, Type) or base.type.target.kind == "void":
-                raise BootstrapError("index requires an Array or typed pointer", expr.token)
+            index = self.index_value(expr.args[1])
             typ = base.type.target
             pointer = f"&({base.code})[{index.code}]"
         return Value(f"*({pointer})", typ, pointer)
@@ -1306,7 +1248,7 @@ class Body:
     def atomic_type(self, expr: Expr) -> Type:
         name = expr_path(expr.args[0])[2:]
         self.positional(expr, C_ATOMIC[name], f"c.{name} takes {C_ATOMIC[name]} positional arguments")
-        address = self.type_of(expr.args[1])
+        address = self.analysed(expr.args[1]).type
         target = address.target
         if (address.kind != "pointer" or not isinstance(target, Type)
                 or target.kind not in ("scalar", "pointer")
@@ -1419,7 +1361,9 @@ class Body:
                         return Value(self.b.sizeof_type(typ), SIZE)
                     except BootstrapError:
                         pass
-                typ = self.type_of(argument)
+                typ = self.analysed(argument).type
+                if typ is None:
+                    raise BootstrapError("cannot determine the expression TYPE without execution", argument.token)
                 return Value(self.b.sizeof_type(typ), SIZE)
             typ = self.atomic_type(expr) if name in C_ATOMIC else C_RETURNS.get(name)
             if typ is None:

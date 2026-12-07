@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from completion import CompletionTyping
 from flow import Context, FlowTyping, _Analysis
 from model import Type, analyze, c_member_base, member_owner, resolve
-from semantic import Meaning, analyse
+from semantic import Result, analyse
 from syntax import lex, parse_expression
 from numeric import NumericABI
 
@@ -94,8 +94,8 @@ class EveryPassReadsTheRule(unittest.TestCase):
         method = resolve(program.roots[0], "probe\\runner\\run", program)
         environment = FlowTyping(analysis, Context(method))
         expression = path_of("p\\x")
-        one = environment.path(expression, lambda: Meaning(Type("pointer", "", record)))
-        two = environment.path(expression, lambda: Meaning(Type("pointer", "", Type("pointer", "", record))))
+        one = environment.path(expression, lambda: Result(Type("pointer", "", record)))
+        two = environment.path(expression, lambda: Result(Type("pointer", "", Type("pointer", "", record))))
         self.assertEqual(one.type, INT)
         self.assertIsNone(two.type)
 
@@ -105,9 +105,9 @@ class EveryPassReadsTheRule(unittest.TestCase):
         method = resolve(program.roots[0], "probe\\runner\\run", program)
         environment = FlowTyping(analysis, Context(method))
         native = Type("c", "timespec")
-        seconds = environment.path(path_of("t\\tv_sec"), lambda: Meaning(Type("pointer", "", native)))
+        seconds = environment.path(path_of("t\\tv_sec"), lambda: Result(Type("pointer", "", native)))
         self.assertEqual(seconds.type, Type("c", "time_t"))
-        deeper = environment.path(path_of("t\\tv_sec"), lambda: Meaning(Type("pointer", "", Type("pointer", "", native))))
+        deeper = environment.path(path_of("t\\tv_sec"), lambda: Result(Type("pointer", "", Type("pointer", "", native))))
         self.assertIsNone(deeper.type)
 
     def test_completion_types_one_level_and_leaves_two_unknown(self):
@@ -115,28 +115,33 @@ class EveryPassReadsTheRule(unittest.TestCase):
         method = resolve(program.roots[0], "probe\\runner\\run", program)
         environment = CompletionTyping(program, lambda owner, name: owner.fields.get(name), method)
         expression = path_of("p\\x")
-        one = environment.path(expression, lambda: Meaning(Type("pointer", "", record)))
-        two = environment.path(expression, lambda: Meaning(Type("pointer", "", Type("pointer", "", record))))
+        one = environment.path(expression, lambda: Result(Type("pointer", "", record)))
+        two = environment.path(expression, lambda: Result(Type("pointer", "", Type("pointer", "", record))))
         self.assertEqual(one.type, INT)
         self.assertIsNone(two.type)
 
 
 class AddressOf(unittest.TestCase):
     class Names:
+        abi = ABI
+
         def __init__(self, types):
             self.types = types
 
         def name(self, expr):
-            return Meaning(self.types.get(expr.value))
+            return Result(self.types.get(expr.value))
 
         def path(self, expr, base):
-            return Meaning(None)
+            return Result()
 
         def type_from(self, tokens):
             return None
 
-        def other(self, expr):
-            return Meaning(None)
+        def call(self, expr):
+            return Result()
+
+        def admits(self, expected, result):
+            return None
 
     def test_address_of_is_a_pointer_to_the_operand_in_the_shared_analysis(self):
         names = self.Names({"x": INT})

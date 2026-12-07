@@ -289,22 +289,21 @@ def _size(tokens: list[Token], what: str, scope: Scope, program: Program) -> int
     """One size of a TYPE: any written expression, with the static value the common analysis gives it, then converted
     to size_t.  The translator never runs program code."""
     from numeric import static_convert
-    from semantic import static_value
+    from semantic import Constants, analyse
 
     if not tokens:
         raise SizeError(f"a {what} needs a value")
     expr = parse_expression(tokens)
-    try:
-        result = static_value(expr, program.abi, lambda written: parse_type(written, scope, program))
-    except SizeError:
-        raise
-    except BootstrapError as error:
-        raise SizeError(error.message, expr.token or tokens[0]) from None
-    if result.reason is not None:
-        raise SizeError(f"a TYPE size {result.reason}", result.token or tokens[0])
-    if result.value < 0:
+    result = analyse(Constants(program.abi, lambda written: parse_type(written, scope, program)), expr)
+    refusal = result.refusal
+    if refusal is not None:
+        raise SizeError(refusal.message, None, refusal.source, refusal.line, refusal.column)
+    static = result.static
+    if static.reason is not None:
+        raise SizeError(f"a TYPE size {static.reason}", static.token or tokens[0])
+    if static.value < 0:
         raise SizeError(f"a {what} cannot be negative", tokens[0])
-    return static_convert(result.value, Type("scalar", "size_t"), program.abi)
+    return static_convert(static.value, Type("scalar", "size_t"), program.abi)
 
 
 def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None) -> Type:

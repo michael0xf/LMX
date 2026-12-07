@@ -158,7 +158,21 @@ class BootstrapTests(unittest.TestCase):
         )
         return output.read_bytes()
 
-    def test_an_assignment_or_update_inside_sizeof_is_not_executed(self):
+    def test_an_assignment_binds_to_the_destination_just_before_it(self):
+        # semantics 6.1.2: the table's rows, then neither && nor || evaluates a side it does not need
+        self.native([FIXTURES / "assignment_in_expression.lm2"],
+                    {"a": 6, "av": 5, "b": 50, "bv": 5, "c": 7, "cv": 6, "d": 6, "dv": 2, "e": 25, "ev": 4,
+                     "f": -1, "fv": -1, "x": 7})
+
+    def test_an_assignment_in_an_actual_writes_the_receiving_call(self):
+        # semantics 6.1.3: the written pairs give the same call; the caller's v is untouched
+        self.native([FIXTURES / "receiving_places.lm2"],
+                    {"author_nested": 110203, "author_flat": 110203, "norm_six": 605, "norm_two": 602,
+                     "compound": 1211, "first_reference": 302, "second_reference": 2222, "nested": 30503,
+                     "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200,
+                     "caller_v": 99})
+
+    def test_an_update_inside_sizeof_is_not_executed(self):
         self.native([FIXTURES / "sizeof_unevaluated_updates.lm2"], {"after": 0})
 
     def test_a_type_size_and_the_same_code_expression_have_one_value(self):
@@ -222,6 +236,13 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("uninitialized place 'secret'", rejected.stderr)
         self.assertFalse((self.work / "rejected.c").exists())
+        # without the capture the same program reaches the compiler, which receives the payload 0 as an address
+        quiet = self.work / "callback_quiet.lm2"
+        quiet.write_text(source.read_text().replace("callback(target; payload)", "callback(initial; payload)"))
+        self.require_success(self.translate([quiet], self.work / "quiet.c"), "callback with the payload 0")
+
+    def test_a_number_is_a_callback_payload_address(self):
+        self.native([FIXTURES / "native_callback_address.lm2"], {"zero": 1, "five": 0}, libraries=["-pthread"])
 
     def test_repeated_callback_still_reads_its_explicit_actual(self):
         source = self.work / "callback_actual.lm2"

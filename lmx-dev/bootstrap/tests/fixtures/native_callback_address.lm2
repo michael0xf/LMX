@@ -1,0 +1,18 @@
+probe:
+    child:
+        @int: given
+        return: int
+        run:
+            return: given = 0
+    Child :: child
+    Seen:
+        int: zero 0
+        int: five 0
+    run:
+        @Child: target @child\run
+        @c.LmxCallback: first sys\c\callback(target; 0)
+        Seen\zero := c.lmx_callback_call(first)
+        c.lmx_callback_release(first)
+        @c.LmxCallback: second sys\c\callback(target; 5)
+        Seen\five := c.lmx_callback_call(second)
+        c.lmx_callback_release(second)

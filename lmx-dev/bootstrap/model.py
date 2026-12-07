@@ -10,7 +10,8 @@ from dataclasses import dataclass, field
 import re
 from typing import TYPE_CHECKING, Any
 
-from syntax import BootstrapError, Expr, Statement, Token, parse_expression, parse_source, split_top_level
+from syntax import (BootstrapError, Expr, Statement, Token, bare, is_assignment, parse_expression, parse_source,
+                    split_top_level)
 
 if TYPE_CHECKING:
     from numeric import NumericABI
@@ -175,6 +176,15 @@ def _path_parts(tokens: list[Token]) -> list[str]:
 
 def _member(scope: Scope, name: str) -> Scope | Field | Signature | None:
     return scope.fields.get(name) or scope.children.get(name) or scope.signatures.get(name)
+
+
+def pointer_signature(typ: Type) -> Scope | None:
+    """The signature of a typed method reference, or of a value of a signature TYPE."""
+    if typ.kind == "pointer" and isinstance(typ.target, Type) and typ.target.kind == "signature":
+        return typ.target.target
+    if typ.kind == "signature":
+        return typ.target
+    return None
 
 
 def member_owner(type_: Type | None) -> Scope | None:
@@ -423,13 +433,17 @@ def match_actuals(labels: list[str], count: int, actuals: list[Expr]) -> list[tu
     """The one pairing of written actuals with formals; the translator, the flow analysis and DATA completion share it.
 
     A positional actual takes the next position; a named actual takes the position of its label and, when that is the
-    next position, advances it, otherwise later positional actuals are refused. Returns (index, value, token) in the
-    written order; no actual is evaluated here.
+    next position, advances it, otherwise later positional actuals are refused. An assignment that is not named supply
+    writes a place of the receiving call and supplies nothing (semantics 6.1.3): it has no index and leaves the position
+    as it is. Returns (index or None, value, token) in the written order; no actual is evaluated here.
     """
-    pairs: list[tuple[int, Expr, Token]] = []
+    pairs: list[tuple[int | None, Expr, Token]] = []
     used: set[int] = set()
     position: int | None = 0
     for actual in actuals:
+        if is_assignment(actual):
+            pairs.append((None, actual, actual.token))
+            continue
         if actual.kind == "named":
             if actual.value not in labels:
                 raise BootstrapError(f"unknown named argument {actual.value!r}", actual.token)
@@ -643,7 +657,7 @@ def mark_method(caller: Scope, target: Scope, token) -> None:
 
 def _mark_calls(expr: Expr, scope: Scope) -> None:
     if expr.kind == "call" and expr.args:
-        path = _expr_path(expr.args[0])
+        path = _expr_path(bare(expr.args[0]))
         if path is not None:
             try:
                 target = resolve(scope, path)
@@ -651,7 +665,7 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
                 if path in UNSUPPORTED_RECEIVERS or path in UNSUPPORTED_OPERATORS:
                     raise BootstrapError(f"{path} is outside the bootstrap subset", expr.token)
             else:
-                _record_call(scope, expr.args[0], path, target)
+                _record_call(scope, bare(expr.args[0]), path, target)
                 if isinstance(target, Scope):
                     if target.program is not None and target in target.program.c_registry_scopes:
                         raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)

@@ -1,14 +1,17 @@
 """One analysis, one verdict: the operand of sizeof is admitted exactly as the same expression in CODE."""
 
 from pathlib import Path
+import re
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from compiler import Backend
+from flow import validate_entry
 from model import analyze, resolve
 from numeric import NumericABI
+from semantic import RECEIVING_DESTINATION
 from syntax import BootstrapError
 
 ABI = NumericABI.for_model("lp64")
@@ -19,6 +22,20 @@ TEMPLATE = """probe:
     Quiet:
         step:
             return
+    Pair:
+        int: x 0
+        int: y 0
+        return: int
+        run:
+            return: x + y
+    Count:
+        int: k 0
+        int: u
+        return: int
+        run:
+            int: z 0
+            z := k + 1
+            return: z
     return: int
     run:
         int: n 0
@@ -32,15 +49,28 @@ TEMPLATE = """probe:
 ARITHMETIC = "pointer arithmetic requires an integer offset or a pointer difference"
 
 
-def refusal(statement):
+def translated(statement):
+    """The C of the probe, through the passes of the command line: the model, the flow check and the compiler."""
     program = analyze([("t.lm2", TEMPLATE.format(statement=statement))], abi=ABI, entry="probe\\run",
                       target_os="linux")
     entry = resolve(program.roots[0], "probe\\run", program)
+    validate_entry(program, entry)
+    return Backend(program, ABI).compile(entry, [])
+
+
+def refusal(statement):
     try:
-        Backend(program, ABI).compile(entry, [])
+        translated(statement)
     except BootstrapError as error:
         return error.message
     return None
+
+
+def body(statement):
+    """The C of the probe's run body: the graph build, which keeps the written groups, is left out."""
+    text = translated(statement)
+    start = re.search(r" body_l_probe_run_\w*\(LmContext \*e\) \{", text).start()
+    return text[start:text.index("\n}\n", start)]
 
 
 class OneVerdict(unittest.TestCase):
@@ -58,15 +88,58 @@ class OneVerdict(unittest.TestCase):
                 ("a[1.5]", "Array indices must be integers"),
                 ("n = r", "structural comparisons are outside the bootstrap subset"),
                 ("n && r", "bootstrap conditions require a scalar or pointer value"),
-                ("1 := n", "assignment requires a writable place")):
+                ("1 := n", "assignment requires a writable place"),
+                ("c.__atomic_load_n(p, p + p)", ARITHMETIC)):
             with self.subTest(expression):
                 self.assertEqual(refusal(f"int: m ({expression})"), message)
                 self.assertEqual(refusal(f"size_t: m sizeof({expression})"), message)
 
     def test_an_admitted_sizeof_operand_is_accepted(self):
-        for expression in ("p - p", "p + n", "p && n", "n := 5", "\\p", "a[1]"):
+        for expression in ("p - p", "p + n", "p && n", "n++", "\\p", "a[1]"):
             with self.subTest(expression):
                 self.assertIsNone(refusal(f"size_t: m sizeof({expression})"))
+
+    def test_a_destination_in_an_actual_is_a_place_of_the_receiving_call(self):
+        for statement, name in (("c.puts(s := \"x\")", "s"), ("size_t: m sizeof(n := 3)", "n"),
+                                ("size_t: m length(n := 3)", "n"), ("int: m probe\\Pair\\run(1 + (n := 2))", "n")):
+            with self.subTest(statement):
+                self.assertEqual(refusal(statement), f"unknown named argument {name!r}")
+
+    def test_a_destination_in_an_actual_must_be_a_receiving_place(self):
+        # a caller-side write, a graph place included, is a statement of its own before the call
+        self.assertEqual(refusal("int: m probe\\Pair\\run(1 + (probe\\Rec\\x := 2))"),
+                         "unknown named argument 'probe'")
+        self.assertEqual(refusal("n := probe\\Pair\\run(a[1] += 1)"), "unknown named argument 'a'")
+        self.assertEqual(refusal("int: m probe\\Pair\\run(1 + (probe\\Count\\run()\\x := 1))"),
+                         RECEIVING_DESTINATION)
+        self.assertEqual(refusal("n := probe\\Count\\run(1 + (u += 1))"), "read of uninitialized place 'u'")
+
+    def test_a_comma_does_not_close_an_assignment_form(self):
+        for call in ("probe\\Pair\\run(x := 1, 2)", "probe\\Pair\\run(1 + x := 2, 3)"):
+            with self.subTest(call):
+                self.assertEqual(refusal(f"n := {call}"), "comma does not close a := form; use ';' between actuals")
+
+    def test_a_call_inside_an_actual_keeps_its_own_places(self):
+        # the receiving places belong to the call whose actual is written, not to the methods that actual runs
+        for statement in ("int: m probe\\Pair\\run(probe\\Count\\run())",
+                          "int: m probe\\Pair\\run(probe\\Count\\run(1 + (k := 2)); y := 3)",
+                          "int: m probe\\Count\\run(1 + (u := 5))"):
+            with self.subTest(statement):
+                self.assertIsNone(refusal(statement))
+
+    def test_a_call_inside_sizeof_is_admitted_as_in_code(self):
+        for call, message in (("probe\\Pair\\run(1; 2; 3)", "too many actual arguments"),
+                              ("probe\\Pair\\run(z := 1)", "unknown named argument 'z'"),
+                              ("probe\\Pair\\run(p)", "cannot supply @int to int")):
+            with self.subTest(call):
+                self.assertEqual(refusal(f"int: m {call}"), message)
+                self.assertEqual(refusal(f"size_t: m sizeof({call})"), message)
+
+    def test_a_grouped_callee_is_the_same_direct_call(self):
+        for grouped, written in (("n := (probe\\Pair\\run)(41)", "n := probe\\Pair\\run(41)"),
+                                 ("n := (c.abs)(41)", "n := c.abs(41)")):
+            with self.subTest(grouped):
+                self.assertEqual(body(grouped), body(written))
 
     def test_a_compound_assignment_is_admitted_as_its_operation(self):
         self.assertEqual(refusal("p += p"), ARITHMETIC)

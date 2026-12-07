@@ -12,11 +12,12 @@ import json
 import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
-                   c_member_base, match_actuals, member_owner, method_parameters, parse_type, resolve)
-from syntax import BootstrapError, Expr, Statement, Token, parse_expression
+                   c_member_base, member_owner, method_parameters, parse_type, pointer_signature, resolve)
+from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, guard_c
-from semantic import ASSIGNMENTS, COMPARISONS, LOGICAL, Result, analyse, condition_refusal, refused
+from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Receiving, Result, analyse, condition_refusal,
+                      converted, door_callee, refused)
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_MEMBERS, FOREIGN_TYPES, INT, OPERATOR_TYPES, SIZE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
@@ -60,14 +61,6 @@ def expr_path(expr: Expr) -> str | None:
             return prefix + separator + expr.value
     if expr.kind == "unary" and expr.value == "@":
         return expr_path(expr.args[0])
-    return None
-
-
-def pointer_signature(typ: Type) -> Scope | None:
-    if typ.kind == "pointer" and isinstance(typ.target, Type) and typ.target.kind == "signature":
-        return typ.target.target
-    if typ.kind == "signature":
-        return typ.target
     return None
 
 
@@ -878,9 +871,12 @@ class CompilerTyping:
             return refused("record field has no graph payload", expr.token)
         return Result(field.type, place=field.type.kind not in ("record", "array"))
 
-    def call(self, expr: Expr) -> Result:
+    def callee(self, expr: Expr) -> Callee | None:
+        return door_callee(expr, self.body.b.program, lambda node: not self.body.is_builtin(node, "length"))
+
+    def door(self, expr: Expr, name: str, env) -> Result:
         try:
-            return Result(self.body.call_type(expr))
+            return Result(self.body.door_type(expr, name, env))
         except BootstrapError as error:
             return Result(refusal=error)
 
@@ -905,6 +901,8 @@ class Body:
         self.loop_depth = 0
         self.binding_scope = False
         self.typing = CompilerTyping(self)
+        self.receivers: dict | None = None   # inside an actual: the receiving places by name
+        self.rooted: dict = {}               # destination roots bound to a receiving place
 
     def analysed(self, expr: Expr) -> Result:
         """The one analysis of this node in this body; its refusal is raised."""
@@ -959,6 +957,8 @@ class Body:
                      f"&frame_{group}(e)->{fname}", field)
 
     def resolve_value(self, expr: Expr) -> Value:
+        if id(expr) in self.rooted:
+            return self.rooted[id(expr)]
         if expr.value in self.locals:
             value = self.locals[expr.value]
             if value.field is not None and expr.token is not None:
@@ -972,30 +972,122 @@ class Body:
             return self.field(target)
         return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
 
-    def call_type(self, expr: Expr) -> Type:
-        """The TYPE of a call's result; nothing is evaluated."""
-        path = expr_path(expr.args[0])
-        if path == "sys\\c\\zero":
+    def door_type(self, expr: Expr, name: str, env) -> Type:
+        """The result TYPE of a door call, admitting its actuals in env; nothing is evaluated."""
+        def actual(node: Expr) -> Result:
+            result = analyse(env, node)
+            if result.refusal is not None:
+                raise result.refusal
+            return result
+
+        if name == "sys\\c\\zero":
             return self.foreign_zero_type(expr)
-        if path == "sys\\c\\callback":
+        if name == "sys\\c\\callback":
+            self.positional(expr, 2, "sys\\c\\callback takes a typed method reference and one explicit pointer argument")
+            reference = actual(expr.args[1]).type
+            signature = None if reference is None else pointer_signature(reference)
+            if signature is None:
+                raise BootstrapError("sys\\c\\callback needs a declared method signature", expr.args[1].token)
+            fields = list(signature.fields.values())
+            result = signature.result or VOID
+            if (len(fields) != 1 or fields[0].type.kind != "pointer"
+                    or pointer_signature(fields[0].type) is not None or record_scope(fields[0].type) is not None
+                    or result != INT and result.kind != "pointer"
+                    or pointer_signature(result) is not None or record_scope(result) is not None):
+                raise BootstrapError("native callback signature has one native pointer input and int or native pointer result", expr.token)
+            # the payload is received by the pointer parameter as by any pointer place: a number is an address
+            message = converted(env, fields[0].type, expr.args[2], actual(expr.args[2]))
+            if message is not None:
+                raise BootstrapError(message, expr.args[2].token)
             return Type("pointer", "", Type("c", "LmxCallback"))
-        if self.is_builtin(expr.args[0], "length"):
+        if name == "length":
+            self.positional(expr, 1, "bootstrap length takes one Array value")
+            typ = actual(expr.args[1]).type
+            if typ is not None and typ.kind != "array":
+                raise BootstrapError("bootstrap length takes an Array value", expr.token)
             return SIZE
-        if path and path.startswith("c."):
-            if path in OPERATOR_TYPES:
-                return OPERATOR_TYPES[path]
-            if path[2:] in C_ATOMIC:
-                return self.atomic_type(expr)
-            if path[2:] in C_RETURNS:
-                return C_RETURNS[path[2:]]
-            raise BootstrapError(f"C function {path!r} needs an explicit bootstrap ABI description", expr.token)
-        target = self.analysed(expr.args[0]).type
-        signature = pointer_signature(target)
-        if signature is not None:
-            return signature.result or VOID
-        if target.kind == "record" and target.target.is_method:
-            return self.b.method_result(target.target)
-        raise BootstrapError("cannot determine the expression TYPE without execution", expr.token)
+        if "c." + name in OPERATOR_TYPES:
+            self.operator_value(expr, name, env)
+            return OPERATOR_TYPES["c." + name]
+        if name in C_ATOMIC:
+            returned = self.atomic_type(expr, env)
+        elif name in C_RETURNS:
+            returned = C_RETURNS[name]
+        else:
+            raise BootstrapError(f"C function c.{name} needs an explicit bootstrap ABI description", expr.token)
+        for node in expr.args[1:]:
+            value = actual(node)
+            if (value.type is not None and value.type.kind != "array"
+                    and (pointer_signature(value.type) is not None or value.scope is not None and value.scope.is_method)):
+                raise BootstrapError("LMX method references need an explicit C callback bridge", node.token)
+        return returned
+
+    def operator_value(self, expr: Expr, name: str, env) -> Value:
+        """sizeof, sys\\alignof and sys\\offsetof read their operands and evaluate nothing."""
+        if name == "offsetof":
+            if len(expr.args) != 3:
+                raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
+            record = expr.args[1]
+            member = expr.args[2]
+            if record.kind != "name" or member.kind != "name":
+                raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
+            # The record is written by its bare name (a record of the layout registry is a type of the language)
+            # or, as before, behind the C door.
+            try:
+                typ = parse_type([record.token], self.scope, self.b.program)
+            except BootstrapError:
+                typ = None
+            if typ is None or typ.kind != "c":
+                raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
+            self.b.c_field(typ, str(member.value), member.token)
+            return Value(f"offsetof({typ.name}, {member.value})", SIZE)
+        if name == "alignof":
+            argument = expr.args[1] if len(expr.args) == 2 else None
+            if argument is None or argument.kind != "type_or_expression":
+                raise BootstrapError("sys\\alignof takes one TYPE", expr.token)
+            try:
+                typ = parse_type(argument.value, self.scope, self.b.program)
+            except BootstrapError:
+                raise BootstrapError("sys\\alignof takes one TYPE", argument.token)
+            self.b.require_storage_type(typ, argument.token)
+            # the alignment the type descriptors carry
+            return Value(self.b.alignof_type(typ), SIZE)
+        if len(expr.args) != 2:
+            raise BootstrapError("c.sizeof takes one TYPE or expression", expr.token)
+        argument = expr.args[1]
+        if argument.kind == "type_or_expression":
+            parsed = argument.args[0] if argument.args else None
+            expression_path = expr_path(parsed) if parsed is not None else None
+            known_constant = (expression_path is not None and expression_path.startswith("c.")
+                              and expression_path[2:] in C_CONSTANTS)
+            if not known_constant:
+                try:
+                    typ = parse_type(argument.value, self.scope, self.b.program)
+                except BootstrapError:
+                    pass
+                else:
+                    self.b.require_storage_type(typ, argument.token)
+                    return Value(self.b.sizeof_type(typ), SIZE)
+            # Reuse the common expression parser and unevaluated type
+            # analysis; a failed TYPE read never executes an operand.
+            argument = parsed if parsed is not None else parse_expression(argument.value)
+        if argument.kind in ("string", "char"):
+            return Value(f"sizeof({argument.value})", SIZE)
+        type_path = expr_path(argument)
+        if type_path and type_path.startswith("c.") and type_path[2:] not in C_CONSTANTS:
+            return Value(self.b.sizeof_type(Type("c", type_path[2:])), SIZE)
+        if argument.kind == "name":
+            try:
+                typ = parse_type([argument.token], self.scope, self.b.program)
+                return Value(self.b.sizeof_type(typ), SIZE)
+            except BootstrapError:
+                pass
+        result = analyse(env, argument)
+        if result.refusal is not None:
+            raise result.refusal
+        if result.type is None:
+            raise BootstrapError("cannot determine the expression TYPE without execution", argument.token)
+        return Value(self.b.sizeof_type(result.type), SIZE)
 
     def expression(self, expr: Expr, expected: Type | None = None) -> Value:
         analysis = self.analysed(expr)
@@ -1078,6 +1170,11 @@ class Body:
         if expr.kind == "binary":
             operator = expr.value
             if operator in ASSIGNMENTS:
+                if self.receivers is not None:
+                    root = destination_root(expr.args[0])
+                    if bare(expr.args[0]) is root:
+                        return self.received_assignment(expr)
+                    self.rooted[id(root)] = self.received(self.receivers[root.value])
                 left = self.expression(expr.args[0])
                 if operator == ":=":
                     hint = left.type.target if left.type.kind == "pointer" and isinstance(left.type.target, Type) and left.type.target.kind == "array" and expr.args[1].kind == "array" else left.type
@@ -1141,11 +1238,11 @@ class Body:
             self.b.compatible(left.type.target, right, token)
             self.line(f"lm_array_copy({left.code}, {right.code}, sizeof({self.b.ctype(left.type.target.target)}));")
             return
-        converted = self.b.convert(left.type, right, token)
+        code = self.b.convert(left.type, right, token)
         if left.type.kind == "array":
-            self.line(f"lm_array_copy({left.code}, {converted}, sizeof({self.b.ctype(left.type.target)}));")
+            self.line(f"lm_array_copy({left.code}, {code}, sizeof({self.b.ctype(left.type.target)}));")
         else:
-            self.line(f"*({left.place}) = {converted};")
+            self.line(f"*({left.place}) = {code};")
         if left.field is not None and left.place.startswith("&frame_"):
             self.line(f"frame_{self.b.name(left.field.scope)}(e)->ready_{self.b.field_name(left.field)} = 1;")
 
@@ -1245,12 +1342,15 @@ class Body:
             raise BootstrapError(message, expr.token)
         return actuals
 
-    def atomic_type(self, expr: Expr) -> Type:
-        name = expr_path(expr.args[0])[2:]
+    def atomic_type(self, expr: Expr, env) -> Type:
+        name = bare(expr.args[0]).value[2:]
         self.positional(expr, C_ATOMIC[name], f"c.{name} takes {C_ATOMIC[name]} positional arguments")
-        address = self.analysed(expr.args[1]).type
-        target = address.target
-        if (address.kind != "pointer" or not isinstance(target, Type)
+        result = analyse(env, expr.args[1])
+        if result.refusal is not None:
+            raise result.refusal
+        address = result.type
+        target = None if address is None else address.target
+        if (address is None or address.kind != "pointer" or not isinstance(target, Type)
                 or target.kind not in ("scalar", "pointer")
                 or target.kind == "scalar" and target.name in ("float", "double", "ldouble")):
             raise BootstrapError("atomic C operations need a typed integer or pointer place", expr.args[1].token)
@@ -1266,153 +1366,56 @@ class Body:
         return typ
 
     def call(self, expr: Expr, expected: Type | None) -> Value:
-        path = expr_path(expr.args[0])
-        if path == "sys\\c\\zero":
-            typ = self.foreign_zero_type(expr)
-            return Value(f"({self.b.ctype(typ)}){{0}}", typ)
-        if path == "sys\\c\\callback":
-            self.positional(expr, 2, "sys\\c\\callback takes a typed method reference and one explicit pointer argument")
+        analysis = self.analysed(expr)
+        if analysis.callee is None:
+            raise BootstrapError("call target requires a named method signature", expr.token)
+        if analysis.callee.kind == "door":
+            return self.door(expr, analysis)
+        return self.invoke(expr, analysis)
+
+    def door(self, expr: Expr, analysis: Result) -> Value:
+        name = analysis.callee.name
+        if name == "sys\\c\\zero":
+            return Value(f"({self.b.ctype(analysis.type)}){{0}}", analysis.type)
+        if name == "sys\\c\\callback":
             target = self.saved(self.expression(expr.args[1]))
             signature = pointer_signature(target.type)
-            if signature is None:
-                raise BootstrapError("sys\\c\\callback needs a declared method signature", expr.args[1].token)
-            fields = list(signature.fields.values())
-            result = signature.result or VOID
-            if (len(fields) != 1 or fields[0].type.kind != "pointer"
-                    or pointer_signature(fields[0].type) is not None or record_scope(fields[0].type) is not None
-                    or result != INT and result.kind != "pointer"
-                    or pointer_signature(result) is not None or record_scope(result) is not None):
-                raise BootstrapError("native callback signature has one native pointer input and int or native pointer result", expr.token)
-            argument = self.saved(self.expression(expr.args[2], fields[0].type))
-            if argument.type.kind != "pointer":
-                raise BootstrapError("native callback payload must be an explicit pointer", expr.args[2].token)
-            self.b.compatible(fields[0].type, argument, expr.args[2].token)
+            parameter = list(signature.fields.values())[0].type
+            argument = self.saved(self.expression(expr.args[2], parameter))
+            payload = self.b.convert(parameter, argument, expr.args[2].token)
             if signature not in self.b.callback_signatures:
                 self.b.callback_signatures.append(signature)
             self.b.uses_callbacks = True
-            return Value(f"lm_callback_create(e, {target.code}, (void *)({argument.code}), invoke_callback_{self.b.name(signature)})",
-                         Type("pointer", "", Type("c", "LmxCallback")))
-        if self.is_builtin(expr.args[0], "length"):
-            self.positional(expr, 1, "bootstrap length takes one Array value")
+            return Value(f"lm_callback_create(e, {target.code}, (void *)({payload}), invoke_callback_{self.b.name(signature)})",
+                         analysis.type)
+        if name == "length":
             value = self.saved(self.expression(expr.args[1]))
-            if value.type.kind != "array":
-                raise BootstrapError("bootstrap length takes an Array value", expr.token)
             return Value(f"{value.code}->length", SIZE)
-        if path and path.startswith("c."):
-            name = path[2:]
-            if name.startswith("lmx_callback_"):
-                self.b.uses_callbacks = True
-            if name == "offsetof":
-                if len(expr.args) != 3:
-                    raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
-                record = expr.args[1]
-                member = expr.args[2]
-                if record.kind != "name" or member.kind != "name":
-                    raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
-                # The record is written by its bare name (a record of the layout registry is a type of the language)
-                # or, as before, behind the C door.
-                try:
-                    typ = parse_type([record.token], self.scope, self.b.program)
-                except BootstrapError:
-                    typ = None
-                if typ is None or typ.kind != "c":
-                    raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
-                self.b.c_field(typ, str(member.value), member.token)
-                return Value(f"offsetof({typ.name}, {member.value})", SIZE)
-            if name == "alignof":
-                argument = expr.args[1] if len(expr.args) == 2 else None
-                if argument is None or argument.kind != "type_or_expression":
-                    raise BootstrapError("sys\\alignof takes one TYPE", expr.token)
-                try:
-                    typ = parse_type(argument.value, self.scope, self.b.program)
-                except BootstrapError:
-                    raise BootstrapError("sys\\alignof takes one TYPE", argument.token)
-                self.b.require_storage_type(typ, argument.token)
-                # the alignment the type descriptors carry
-                return Value(self.b.alignof_type(typ), SIZE)
-            if name == "sizeof":
-                if len(expr.args) != 2:
-                    raise BootstrapError("c.sizeof takes one TYPE or expression", expr.token)
-                argument = expr.args[1]
-                if argument.kind == "type_or_expression":
-                    parsed = argument.args[0] if argument.args else None
-                    expression_path = expr_path(parsed) if parsed is not None else None
-                    known_constant = (expression_path is not None and expression_path.startswith("c.")
-                                      and expression_path[2:] in C_CONSTANTS)
-                    if not known_constant:
-                        try:
-                            typ = parse_type(argument.value, self.scope, self.b.program)
-                        except BootstrapError:
-                            pass
-                        else:
-                            self.b.require_storage_type(typ, argument.token)
-                            return Value(self.b.sizeof_type(typ), SIZE)
-                    # Reuse the common expression parser and unevaluated type
-                    # analysis; a failed TYPE read never executes an operand.
-                    argument = parsed if parsed is not None else parse_expression(argument.value)
-                if argument.kind in ("string", "char"):
-                    return Value(f"sizeof({argument.value})", SIZE)
-                type_path = expr_path(argument)
-                if type_path and type_path.startswith("c.") and type_path[2:] not in C_CONSTANTS:
-                    return Value(self.b.sizeof_type(Type("c", type_path[2:])), SIZE)
-                if argument.kind == "name":
-                    try:
-                        typ = parse_type([argument.token], self.scope, self.b.program)
-                        return Value(self.b.sizeof_type(typ), SIZE)
-                    except BootstrapError:
-                        pass
-                typ = self.analysed(argument).type
-                if typ is None:
-                    raise BootstrapError("cannot determine the expression TYPE without execution", argument.token)
-                return Value(self.b.sizeof_type(typ), SIZE)
-            typ = self.atomic_type(expr) if name in C_ATOMIC else C_RETURNS.get(name)
-            if typ is None:
-                raise BootstrapError(f"C function c.{name} needs an explicit bootstrap ABI description", expr.token)
-            arguments = []
-            for actual in self.positional(expr, None, "the C door takes positional arguments"):
-                hint = Type("pointer", "", Type("scalar", "wchar_t") if actual.kind == "string" and actual.value.startswith("L") else CHAR) if actual.kind == "string" else None
-                value = self.saved(self.expression(actual, hint))
-                if value.type.kind == "array":
-                    arguments.append(f"(({self.b.ctype(value.type.target)} *){value.code}->storage)")
-                elif pointer_signature(value.type) is not None or value.scope is not None and value.scope.is_method:
-                    raise BootstrapError("LMX method references need an explicit C callback bridge", actual.token)
-                else:
-                    arguments.append(value.code)
-            return Value(f"{name}({', '.join(arguments)})", typ)
-        target = None
-        if path is not None and path not in self.locals:
-            try:
-                target = self.b.lookup(self.scope, path, expr.token)
-            except BootstrapError:
-                target = None
+        if name.startswith("lmx_callback_"):
+            self.b.uses_callbacks = True
+        if "c." + name in OPERATOR_TYPES:
+            return self.operator_value(expr, name, Receiving(self.typing, []))
+        arguments = []
+        for actual in expr.args[1:]:
+            hint = Type("pointer", "", Type("scalar", "wchar_t") if actual.kind == "string" and actual.value.startswith("L") else CHAR) if actual.kind == "string" else None
+            value = self.saved(self.expression(actual, hint))
+            if value.type.kind == "array":
+                arguments.append(f"(({self.b.ctype(value.type.target)} *){value.code}->storage)")
+            else:
+                arguments.append(value.code)
+        return Value(f"{name}({', '.join(arguments)})", analysis.type)
+
+    def invoke(self, expr: Expr, analysis: Result) -> Value:
+        """A call of a method, or of a typed reference whose method is chosen at run time."""
+        callee = analysis.callee
+        method = callee.scope if callee.kind == "method" else None
+        signature = None if method is not None else callee.scope
         dynamic_target = None
-        if isinstance(target, Scope) and target.is_method:
-            method = target
-            signature = None
-            fields = method_parameters(method)
-            result_type = self.b.method_result(method)
-        else:
-            target_value = self.expression(expr.args[0])
-            signature = pointer_signature(target_value.type)
-            if signature is None:
-                raise BootstrapError("call target requires a named method signature", expr.token)
+        if method is None:
+            target_value = self.expression(bare(expr.args[0]))
             dynamic_target = self.temp(target_value.type, target_value.code)
-            method = None
-            fields = list(signature.fields.values())
-            result_type = signature.result or VOID
-        labels = list(signature.fields.values()) if signature is not None else fields
-        if len(labels) != len(fields):
-            raise BootstrapError("signature and actual DATA have different argument counts", expr.token)
-        if signature is not None and method is not None:
-            if (signature.result or VOID) != self.b.method_result(method):
-                raise BootstrapError("signature and actual DATA have different results", expr.token)
-            if any(a.type != b.type for a, b in zip(labels, fields)):
-                raise BootstrapError("signature and actual DATA have different argument types", expr.token)
-        mapping = []
-        for index, value_expr, token in match_actuals([field.name for field in labels], len(fields), expr.args[1:]):
-            if fields[index].type.kind == "record":
-                raise BootstrapError("record DATA actuals are outside the bootstrap subset; use a typed pointer", token)
-            mapping.append((index, value_expr, token))
+        fields = callee.places()
+        result_type = callee.result()
 
         # DATA places exist before actuals are demanded. Each obtained actual
         # updates its place immediately, so a later actual sees that update.
@@ -1426,6 +1429,7 @@ class Body:
             and self.b.method_result(candidate) == result_type]
         if method is not None:
             self.b.acquire(self, method.parent)
+            receivers = {field.name: (field.type, [(None, field)]) for field in fields}
         else:
             self.line("LmActivation *saved = e->active;")
             ancestors: dict[Scope, list[Scope]] = {}
@@ -1448,19 +1452,32 @@ class Body:
                 self.line("}")
                 self.indent -= 1
                 self.line("}")
-        for index, value_expr, token in mapping:
+            conditions = {owner: " || ".join(f"{dynamic_target} == {self.b.scope_ref(candidate)}" for candidate in candidates
+                                             if candidate.parent is owner)
+                          for owner in dict.fromkeys(candidate.parent for candidate in candidates)}
+            receivers = {field.name: (field.type, [(conditions[owner], list(owner.fields.values())[position])
+                                                   for owner in conditions])
+                         for position, field in enumerate(fields)}
+        for index, value_expr, token in analysis.actuals:
+            # an assignment inside the actual writes the receiving places
+            outer = self.typing, self.receivers
+            self.typing, self.receivers = Receiving(self.typing, fields), receivers
+            if index is None:
+                # an assignment that is no named supply: it writes its place and supplies nothing
+                self.line(f"(void)({self.expression(value_expr).code});")
+                self.typing, self.receivers = outer
+                continue
             value = self.expression(value_expr, fields[index].type)
-            converted = self.b.convert(fields[index].type, value, token)
-            actual = Value(self.temp(fields[index].type, converted), fields[index].type)
+            code = self.b.convert(fields[index].type, value, token)
+            self.typing, self.receivers = outer
+            actual = Value(self.temp(fields[index].type, code), fields[index].type)
             if method is not None:
                 self.receive(fields[index], actual, token)
             else:
-                owners = dict.fromkeys(candidate.parent for candidate in candidates)
-                for owner in owners:
-                    condition = " || ".join(f"{dynamic_target} == {self.b.scope_ref(candidate)}" for candidate in candidates if candidate.parent is owner)
+                for condition, field in receivers[fields[index].name][1]:
                     self.line(f"if ({condition}) {{")
                     self.indent += 1
-                    self.receive(list(owner.fields.values())[index], actual, token)
+                    self.receive(field, actual, token)
                     self.indent -= 1
                     self.line("}")
         arguments = ["e"]
@@ -1472,6 +1489,56 @@ class Body:
         self.indent -= 1
         self.line("}")
         return Value(result if result is not None else "((void)0)", result_type)
+
+    def received(self, receiver: tuple) -> Value:
+        """The receiving place as an lvalue, its initial value obtained first; a typed reference chooses it at run time."""
+        field_type, targets = receiver
+        if not targets:
+            # no method can hold this reference, so nothing receives; the value is still computed
+            return Value(self.temp(field_type, f"({self.b.ctype(field_type)})0"), field_type)
+        slot = None
+        if targets[0][0] is not None:
+            slot = self.temp(Type("pointer", "", field_type), f"({self.b.ctype(field_type)} *)0")
+        for condition, field in targets:
+            if condition is not None:
+                self.line(f"if ({condition}) {{")
+                self.indent += 1
+            owner, name = self.b.name(field.scope), self.b.field_name(field)
+            frame = f"((Frame_{owner} *)lm_find(e, {self.b.scope_ref(field.scope)}))"
+            if field.init is not None or field.type.kind in ("array", "record"):
+                # the getter of this frame, bound for the read, obtains the initial value
+                self.line(f"{{ LmBinding receiving = {{ {self.b.scope_ref(field.scope)}, &{frame}->base, e->bindings }};")
+                self.line(f"  e->bindings = &receiving; (void)get_{owner}_{name}(e); e->bindings = receiving.previous; }}")
+            if slot is not None:
+                self.line(f"{slot} = &{frame}->{name};")
+                self.indent -= 1
+                self.line("}")
+        if slot is None:
+            return Value(f"{frame}->{name}", field.type, f"&{frame}->{name}")
+        return Value(f"*{slot}", field.type, slot)
+
+    def received_assignment(self, expr: Expr) -> Value:
+        """An assignment inside an actual writes the receiving call's place (semantics 6.1.3); the expression takes the
+        value it stored."""
+        root = destination_root(expr.args[0])
+        receiver = self.receivers[root.value]
+        field_type, targets = receiver
+        old = self.saved(self.received(receiver)) if expr.value != ":=" else None
+        hint = field_type.target if (field_type.kind == "pointer" and isinstance(field_type.target, Type)
+                                     and field_type.target.kind == "array" and expr.args[1].kind == "array") else field_type
+        right = self.saved(self.expression(expr.args[1], hint))
+        if old is not None:
+            right = Value(f"({old.code} {expr.value[:-1]} {right.code})", field_type)
+        value = Value(self.temp(field_type, self.b.convert(field_type, right, expr.token)), field_type)
+        for condition, field in targets:
+            if condition is not None:
+                self.line(f"if ({condition}) {{")
+                self.indent += 1
+            self.receive(field, value, expr.token)
+            if condition is not None:
+                self.indent -= 1
+                self.line("}")
+        return value
 
     def receive(self, field: Field, value: Value, token: Token):
         owner = self.b.name(field.scope)

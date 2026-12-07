@@ -70,7 +70,7 @@ class LeafEligibility(unittest.TestCase):
     def test_repeated_calls_are_answered_from_the_summary_cache(self):
         program, scopes = setup(TWO_LOOPS)
         analysis = _Analysis(program, diagnostics=True)
-        analysis.call(scopes["top\\run"], [], None, Context(scopes["top\\run"]), State())
+        analysis.call(scopes["top\\run"], [], Context(scopes["top\\run"]), State())
         # span\sum is called twice by every twice(); with the cache only the first call of each leaf walks its body
         self.assertGreaterEqual(analysis.leaf_cache_hits, 1)
 

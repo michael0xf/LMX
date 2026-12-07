@@ -8,7 +8,7 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 from __future__ import annotations
 
 from semantic import Result, UNKNOWN, analyse
-from syntax import BootstrapError, Expr, Statement, _actuals, parse_expression
+from syntax import BootstrapError, Expr, Statement, _actuals, bare, destination_root, parse_expression
 
 
 def head(stmt: Statement) -> list[str] | None:
@@ -76,7 +76,10 @@ class CompletionTyping:
     def type_from(self, tokens):
         return None   # a cast is a value, not a declared place
 
-    def call(self, expr) -> Result:
+    def callee(self, expr) -> None:
+        return None
+
+    def door(self, expr, name, env) -> Result:
         return UNKNOWN
 
     def admits(self, expected, result) -> None:
@@ -154,7 +157,8 @@ def prepare_roles(program, entry: str | None) -> None:
                 program.formed.add(target)
                 mark_method(scope, target, expr.token)
 
-    def expression(expr, scope):
+    def expression(expr, scope, places=None):
+        """Mark what the expression forms; inside an actual, `places` holds the receiving call's places by name."""
         _mark_calls(expr, scope)
         if expr.kind == "unary" and expr.value == "@" and expr.args:
             path = _expr_path(expr.args[0])
@@ -166,10 +170,15 @@ def prepare_roles(program, entry: str | None) -> None:
                 if isinstance(target, Scope):
                     program.formed.add(target)
         if expr.kind == "binary" and expr.value == ":=":
-            reference(expr.args[1], scope, place_type(expr.args[0], scope))
+            root = destination_root(expr.args[0])
+            if places is not None and bare(expr.args[0]) is root and root.kind == "name":
+                expected = places.get(root.value)   # a place of the receiving call (semantics 6.1.3)
+            else:
+                expected = place_type(expr.args[0], scope)
+            reference(expr.args[1], scope, expected)
         if expr.kind == "call":
             owner = None
-            path = _expr_path(expr.args[0])
+            path = _expr_path(bare(expr.args[0]))
             if path is not None:
                 try:
                     target = resolve(scope, path)
@@ -178,7 +187,7 @@ def prepare_roles(program, entry: str | None) -> None:
                 if isinstance(target, Scope):
                     owner = target.parent
             if owner is None:
-                typ = place_type(expr.args[0], scope)
+                typ = place_type(bare(expr.args[0]), scope)
                 if (typ is not None and typ.kind == "pointer" and isinstance(typ.target, Type)
                         and typ.target.kind == "signature"):
                     owner = typ.target.target
@@ -196,9 +205,15 @@ def prepare_roles(program, entry: str | None) -> None:
                 except BootstrapError:
                     pairs = []   # the translator and the flow analysis report the unpaired actual with the same function
                 for index, value, _ in pairs:
-                    reference(value, scope, fields[index].type)
+                    if index is not None:
+                        reference(value, scope, fields[index].type)
+            receiving = {field.name: field.type for field in fields} if owner is not None else {}
+            expression(expr.args[0], scope, places)
+            for argument in expr.args[1:]:
+                expression(argument, scope, receiving)
+            return
         for argument in expr.args:
-            expression(argument, scope)
+            expression(argument, scope, places)
 
     def note_initializer(item, scope):
         if item is None or item.init is None:

@@ -10,7 +10,8 @@ program code runs; a static expression has the value of the target's arithmetic.
 The environment of one pass:
     name(node)             -> Result        a written name, by the pass's scopes and locals
     path(node, base)       -> Result        a member path; base() analyses the written left side on demand
-    call(node)             -> Result        a call
+    callee(node)           -> Callee | None a door of the translator written as the callee, if it is one
+    door(node, name, env)  -> Result        a door call: its result TYPE and the admission of its actuals in env
     type_from(tokens)      -> Type | None   the common TYPE reader applied to a cast's written tokens
     admits(expected, r)    -> str | None    why the value of Result r cannot be supplied to TYPE `expected`
     abi                    -> NumericABI    the explicit target
@@ -24,11 +25,11 @@ from dataclasses import dataclass, replace
 from typing import Callable
 
 from arrays import string_length
-from ctables import CHAR, INT
-from model import Scope, Type
+from ctables import CHAR, INT, VOID
+from model import Field, Scope, Type, match_actuals, method_parameters, pointer_signature
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
-from syntax import BootstrapError, Expr, Token
+from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, is_destination)
 
 PTRDIFF = Type("scalar", "ptrdiff_t")
 FLOATING = frozenset(("float", "double", "ldouble"))
@@ -60,6 +61,25 @@ class Static:
 
 
 @dataclass(frozen=True)
+class Callee:
+    """What the callee of a call denotes: a method, a typed reference by its signature, or a door of the translator."""
+    kind: str                    # "method", "reference" or "door"
+    scope: Scope | None = None   # the method, or the signature of a reference
+    name: str = ""               # a door: sqrt (c.sqrt), sizeof, length, sys\c\zero
+
+    def places(self) -> list[Field]:
+        """The receiving call's logical places, in argument order; a door has none."""
+        if self.kind == "method":
+            return method_parameters(self.scope)
+        return list(self.scope.fields.values()) if self.kind == "reference" else []
+
+    def result(self) -> Type:
+        """The declared result of a method or a reference."""
+        declared = self.scope.parent.result if self.kind == "method" else self.scope.result
+        return declared or VOID
+
+
+@dataclass(frozen=True)
 class Result:
     """The analysis of one node."""
     type: Type | None = None               # before any contextual conversion; None: unknown to this pass
@@ -67,6 +87,9 @@ class Result:
     scope: Scope | None = None             # the graph Structure it denotes
     refusal: BootstrapError | None = None  # why it is not admitted; the consumer raises it
     static: Static | None = None           # the value of a static expression
+    callee: Callee | None = None           # a call: what it calls
+    # a method or reference call: the one pairing (index or None, node, token); None when the pairing failed
+    actuals: tuple | None = ()
 
 
 UNKNOWN = Result()
@@ -81,13 +104,6 @@ def condition_refusal(type_: Type) -> str | None:
     if type_.kind not in ("scalar", "pointer"):
         return "bootstrap conditions require a scalar or pointer value"
     return None
-
-
-def bare(node: Expr) -> Expr:
-    """The node inside single-element groups."""
-    while node.kind == "group" and len(node.args) == 1:
-        node = node.args[0]
-    return node
 
 
 def converted(env, expected: Type, node: Expr, result: Result) -> str | None:
@@ -254,8 +270,8 @@ BINARY: dict[str, Operator] = {
        for name in ("*", "/", "%", "&", "|", "^", "<<", ">>")},
     ":=": Operator((PLACE, VALUE), _assignment, place=True),
 }
-BINARY.update({base + "=": _compound(base) for base in ("+", "-", "*", "/", "%", "&", "|", "^", "<<", ">>")})
-ASSIGNMENTS = frozenset(name for name, operator in BINARY.items() if operator.place)
+BINARY.update({name: _compound(name[:-1]) for name in ASSIGNMENT_OPERATORS if name != ":="})
+ASSIGNMENTS = ASSIGNMENT_OPERATORS
 
 
 def _address(env, operator, node, side):
@@ -436,6 +452,11 @@ def _binary(env, node):
     operator = BINARY.get(node.value)
     if operator is None:
         return refused(f"unsupported bootstrap operator {node.value!r}", node.token)
+    if operator.place and isinstance(env, Receiving) and is_destination(node.args[0]):
+        root = destination_root(node.args[0])
+        if root.kind != "name":
+            return refused(RECEIVING_DESTINATION, node.token)
+        env.roots.add(id(root))
     left, right = (analyse(env, arg) for arg in node.args)
     result = _apply(env, operator, node, [left, right])
     if operator.static is not None:
@@ -469,12 +490,117 @@ def _conditional(env, node):
     return Result(type_, refusal=refusal, static=static)
 
 
+RECEIVING_DESTINATION = "an assignment in an actual writes a place of the receiving call, named first in its destination"
+
+
+def written_path(node: Expr) -> str | None:
+    """The written name or \\ path of a node."""
+    if node.kind == "name":
+        return str(node.value)
+    if node.kind == "path" and node.token is not None and node.token.text == "\\":
+        head = written_path(node.args[0])
+        return head + "\\" + str(node.value) if head is not None else None
+    return None
+
+
+def door_callee(node: Expr, program, shadows_length: Callable) -> Callee | None:
+    """The one recognition of a door written as a callee: sys\\c\\zero and sys\\c\\callback, a C function behind c.
+    (a thread variable behind c. is a place), and the builtin length where no declaration shadows it."""
+    path = written_path(node)
+    if path in ("sys\\c\\zero", "sys\\c\\callback"):
+        return Callee("door", name=path)
+    if node.kind == "name" and path.startswith("c.") and path[2:] not in program.c_tls:
+        return Callee("door", name=path[2:])
+    if node.kind == "name" and path == "length" and not shadows_length(node):
+        return Callee("door", name="length")
+    return None
+
+
+class Receiving:
+    """The environment of an actual's expression: the destination of an assignment written in it is a logical place of
+    the receiving call (semantics 6.1.3), and everything else is read as the caller reads it."""
+
+    def __init__(self, env, places: list[Field]):
+        self.base = getattr(env, "base", env)
+        self.places = {field.name: field for field in places}
+        self.roots: set[int] = set()   # the nodes destinations are written through
+        self.results: dict = {}
+        self.abi = self.base.abi
+
+    def name(self, node):
+        if id(node) not in self.roots:
+            return self.base.name(node)
+        field = self.places.get(node.value)
+        if field is None:
+            return refused(f"unknown named argument {node.value!r}", node.token)
+        return Result(field.type, place=True)
+
+    def path(self, node, base):
+        return self.base.path(node, base)
+
+    def callee(self, node):
+        return self.base.callee(node)
+
+    def door(self, node, name, env):
+        return self.base.door(node, name, env)
+
+    def type_from(self, tokens):
+        return self.base.type_from(tokens)
+
+    def admits(self, expected, result):
+        return self.base.admits(expected, result)
+
+
+def _call(env, node):
+    base = getattr(env, "base", env)
+    written = bare(node.args[0])
+    callee = base.callee(written)
+    if callee is None:
+        value = analyse(env, written)
+        if value.refusal is not None:
+            return Result(refusal=value.refusal)
+        signature = None if value.type is None else pointer_signature(value.type)
+        if signature is not None:
+            callee = Callee("reference", signature)
+        elif value.scope is not None and value.scope.is_method:
+            callee = Callee("method", value.scope)
+        elif value.type is None:
+            return UNKNOWN
+        else:
+            return refused("call target requires a named method signature", node.token)
+    if callee.kind == "door":
+        named = next((actual for actual in node.args[1:] if actual.kind == "named"), None)
+        if named is not None:
+            return replace(refused(f"unknown named argument {named.value!r}", named.token), callee=callee)
+        return replace(base.door(node, callee.name, Receiving(base, [])), callee=callee)
+    places = callee.places()
+    try:
+        pairs = match_actuals([field.name for field in places], len(places), node.args[1:])
+    except BootstrapError as error:
+        return Result(callee.result(), refusal=error, callee=callee, actuals=None)
+    receiving = Receiving(base, places)
+    refusal = None
+    for index, value, token in pairs:
+        parameter = None if index is None else places[index]
+        if parameter is not None and parameter.type.kind == "record":
+            refusal = BootstrapError("record DATA actuals are outside the bootstrap subset; use a typed pointer", token)
+        else:
+            actual = analyse(receiving, value)
+            refusal = actual.refusal
+            if refusal is None and parameter is not None:
+                message = converted(base, parameter.type, value, actual)
+                refusal = BootstrapError(message, token) if message else None
+        if refusal is not None:
+            break
+    return Result(callee.result(), refusal=refusal, callee=callee, actuals=tuple(pairs))
+
+
 _KINDS: dict[str, Callable] = {
     "number": _number, "string": _string, "char": _char, "group": _group, "array": _array, "cast": _cast,
     "index": _index, "unary": _unary, "postfix": _postfix, "binary": _binary, "conditional": _conditional,
     "name": lambda env, node: env.name(node),
     "path": lambda env, node: env.path(node, lambda: analyse(env, node.args[0])),
-    "call": lambda env, node: env.call(node),
+    "call": _call,
 }
 
 
@@ -508,7 +634,10 @@ class Constants:
     def path(self, node, base):
         return UNKNOWN
 
-    def call(self, node):
+    def callee(self, node):
+        return None
+
+    def door(self, node, name, env):
         return UNKNOWN
 
     def admits(self, expected, result):

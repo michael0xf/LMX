@@ -1,0 +1,73 @@
+probe:
+    Three:
+        int: x 0
+        int: b 0
+        int: a 0
+        return: int
+        run:
+            return: x * 10000 + b * 100 + a
+    Ten:
+        int: x 0
+        int: v 10
+        return: int
+        run:
+            return: x * 100 + v
+    Twenty:
+        int: x 0
+        int: v 20
+        return: int
+        run:
+            return: x * 100 + v + 1
+    Filled:
+        int: x 0
+        int: u
+        return: int
+        run:
+            return: x * 100 + u
+    Rows:
+        int: x 0
+        [2]int: row
+        return: int
+        run:
+            return: x * 100 + row[0] * 10 + row[1]
+    Pointed:
+        int: x 0
+        int: v 0
+        @int: p @v
+        return: int
+        run:
+            return: x * 100 + v
+    Signature :: Ten
+    Seen:
+        int: author_nested 0
+        int: author_flat 0
+        int: norm_six 0
+        int: norm_two 0
+        int: compound 0
+        int: first_reference 0
+        int: second_reference 0
+        int: caller_v 0
+        int: nested 0
+        int: filled 0
+        int: elements 0
+        int: through 0
+        int: compounded 0
+        int: listed 0
+    run:
+        int: v 99
+        probe\Seen\author_nested := probe\Three\run(1 + (b := 2) + (a := 3) + 5)
+        probe\Seen\author_flat := probe\Three\run(11; b := 2; a := 3)
+        probe\Seen\norm_six := probe\Ten\run(1 + v := 2 + 3)
+        probe\Seen\norm_two := probe\Ten\run(1 + (v := 2) + 3)
+        probe\Seen\compound := probe\Ten\run(1 + (v += 1))
+        @Signature: chosen @probe\Ten\run
+        probe\Seen\first_reference := chosen(1 + (v := 2))
+        chosen := @probe\Twenty\run
+        probe\Seen\second_reference := chosen(1 + (v += 1))
+        probe\Seen\nested := probe\Ten\run(probe\Three\run(1 + (b := 2)) / 100 + (v := 3))
+        probe\Seen\filled := probe\Filled\run(1 + (u := 4))
+        probe\Seen\elements := probe\Rows\run(row[0] := 3; 4; row[1] := 5)
+        probe\Seen\through := probe\Pointed\run(\p := 7; 2)
+        probe\Seen\compounded := probe\Ten\run(v += 1; 4)
+        probe\Seen\listed := probe\Three\run(1, b := 2)
+        probe\Seen\caller_v := v

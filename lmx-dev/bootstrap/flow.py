@@ -15,8 +15,8 @@ import time
 from ctables import FOREIGN_MEMBERS, OPERATOR_TYPES
 from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
                    parse_type, resolve)
-from semantic import ASSIGNMENTS, LOGICAL, Result, UNKNOWN, analyse
-from syntax import BootstrapError, Expr, Statement, parse_expression
+from semantic import ASSIGNMENTS, LOGICAL, Callee, Result, UNKNOWN, analyse, door_callee
+from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, parse_expression
 
 
 @dataclass(frozen=True)
@@ -64,9 +64,11 @@ class Context:
     invocation: int = 0
     blocks: list[dict[str, Place]] = field(default_factory=list)
     bindings: dict[Scope, tuple[str, int]] = field(default_factory=dict)
+    receivers: dict[str, Place] | None = None   # inside an actual: the receiving call's places (semantics 6.1.3)
+    rooted: tuple[Expr, Place] | None = None    # inside such an assignment: its destination's first name and place
 
     def nested(self) -> Context:
-        return Context(self.scope, self.invocation, [*self.blocks, {}], self.bindings)
+        return replace(self, blocks=[*self.blocks, {}])
 
 
 @dataclass
@@ -261,14 +263,26 @@ class FlowTyping:
         for block in reversed(self.context.blocks):
             if expr.value in block:
                 return Result(block[expr.value].field.type, place=True)
+        scope = self.context.scope
+        if expr.value == "node":
+            return Result(scope=scope.parent if scope.is_method and scope.parent else scope)
         try:
-            item = resolve(self.context.scope, str(expr.value), self.analysis.program, token=expr.token)
+            item = resolve(scope, str(expr.value), self.analysis.program, token=expr.token)
         except BootstrapError:
             return UNKNOWN
-        return Result(item.type, place=True) if isinstance(item, Field) else UNKNOWN
+        if isinstance(item, Field):
+            return Result(item.type, place=True)
+        return Result(scope=item) if isinstance(item, Scope) else UNKNOWN
 
     def path(self, expr: Expr, base) -> Result:
-        known = base().type
+        left = base()
+        if left.scope is not None:
+            member = str(expr.value)
+            target = left.scope.children.get(member) or left.scope.fields.get(member)
+            if isinstance(target, Field):
+                return Result(target.type, place=True)
+            return Result(scope=target) if isinstance(target, Scope) else UNKNOWN
+        known = left.type
         native = c_member_base(known)
         if native is not None:
             layout = self.analysis.program.c_layouts.get(native.name)
@@ -284,7 +298,19 @@ class FlowTyping:
     def type_from(self, tokens) -> Type:
         return parse_type(tokens, self.context.scope, self.analysis.program)
 
-    def call(self, expr: Expr) -> Result:
+    def callee(self, expr: Expr) -> Callee | None:
+        return door_callee(expr, self.analysis.program, self.shadows_length)
+
+    def shadows_length(self, expr: Expr) -> bool:
+        if any("length" in block for block in self.context.blocks):
+            return True
+        try:
+            resolve(self.context.scope, "length", self.analysis.program, token=expr.token)
+        except BootstrapError as error:
+            return error.message != "unknown name 'length'"
+        return True
+
+    def door(self, expr: Expr, name: str, env) -> Result:
         return UNKNOWN
 
     def admits(self, expected: Type, result: Result) -> None:
@@ -315,6 +341,7 @@ class _Analysis:
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
         self.backedges = 0
+        self.call_results: dict = {}   # (call node, scope) -> its analysis: the target and pairing are static
         self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "refused": 0, "invalid": 0,
                            "verified": 0, "mismatches": 0, "unrecorded": 0}
         self.memo_mismatch_log: list[dict] = []
@@ -502,8 +529,9 @@ class _Analysis:
         previous = self.calls, self.contexts, self.initializing
         self.calls, self.contexts, self.initializing = [], [], set()
         try:
-            self.call(target, [actual], None, Context(target), State(),
-                      supplied=[Value(type=argument.type)])
+            if len(method_parameters(target)) == 1:   # else the compiler refuses the callback
+                self.call(target, [(0, actual, actual.token)], Context(target), State(),
+                          supplied=[Value(type=argument.type)])
             self.callback_complete.add(key)
         finally:
             self.calls, self.contexts, self.initializing = previous
@@ -589,10 +617,12 @@ class _Analysis:
                     nested_inputs = self.native_leaf_inputs(callee)
                     if nested_inputs is None:
                         return False
-                    mapping = self.actual_mapping(callee, expr.args[1:], None)
+                    mapping = self.actual_mapping(callee, match_actuals(
+                        [item.name for item in method_parameters(callee)], len(method_parameters(callee)), expr.args[1:]))
                 except BootstrapError:
                     return False
                 parameters = set(method_parameters(callee))
+                # every formal supplied; an assignment that supplies nothing writes DATA and rules the proof out
                 if {item for item, _ in mapping} != parameters:
                     return False
                 # Actual expressions and local initializers can themselves
@@ -819,8 +849,27 @@ class _Analysis:
             state.cells[place] = replace(cell, bindings=context.bindings)
         return place
 
+    def destination(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | None:
+        """Where an assignment writes; inside an actual, through the receiving call's place (semantics 6.1.3). None for
+        a form the compiler refuses."""
+        if context.receivers is None or not is_destination(expr):
+            return self.location(expr, context, state)
+        root = destination_root(expr)
+        place = context.receivers.get(str(root.value)) if root.kind == "name" else None
+        if place is None:
+            return None
+        cell = self.cell(place, state)
+        if cell.pending is not None and cell.bindings is None:
+            # a computed default reads the names of the receiving call, as in bare()
+            state.cells[place] = replace(cell, bindings=self.context(place.field.scope, state).bindings)
+        if bare(expr) is root:
+            return place
+        return self.location(expr, replace(context, rooted=(root, place)), state)
+
     def location(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | None:
         expr = _unwrap(expr)
+        if context.rooted is not None and expr is context.rooted[0]:
+            return context.rooted[1]
         if expr.kind == "name":
             if _c_name(expr) is not None:
                 return None
@@ -836,7 +885,7 @@ class _Analysis:
             if isinstance(base, Scope):
                 member = base.fields.get(str(expr.value)) or base.children.get(str(expr.value)) or base.signatures.get(str(expr.value))
                 if member is None:
-                    raise BootstrapError(f"unknown field {expr.value!r}", expr.token)
+                    return None
                 return self.graph_place(member) if isinstance(member, Field) else member
             if isinstance(base, Place):
                 value = self.read(base, context, state, expr.args[0])
@@ -845,7 +894,7 @@ class _Analysis:
             if isinstance(value.target, Scope):
                 member = value.target.fields.get(str(expr.value)) or value.target.children.get(str(expr.value))
                 if member is None:
-                    raise BootstrapError(f"unknown field {expr.value!r}", expr.token)
+                    return None
                 return self.graph_place(member) if isinstance(member, Field) else member
             native = c_member_base(value.type)
             if native is not None:
@@ -853,12 +902,9 @@ class _Analysis:
                 # C layout checker owns native field names and storage.
                 return None
             owner = member_owner(value.type)
-            if owner is None:
-                raise BootstrapError("a field path requires a known record requirement; a path removes one pointer level, "
-                                     "write a prefix \\ for each extra level", expr.token)
-            item = owner.fields.get(str(expr.value))
+            item = None if owner is None else owner.fields.get(str(expr.value))
             if item is None:
-                raise BootstrapError(f"unknown record field {expr.value!r}", expr.token)
+                return None
             # Opaque C storage has no statically known LMX place. Its native L2
             # memory operations remain governed by its explicit C contract.
             return Place("member", item, parent=value.target) if isinstance(value.target, Place) else None
@@ -869,14 +915,12 @@ class _Analysis:
             self.expression(expr.args[0], context, state)
             self.expression(expr.args[1], context, state)
             return None
-        raise BootstrapError("expression does not identify a bootstrap place", expr.token)
+        return None   # not a place: the compiler refuses the form that needs one
 
     def write(self, destination: Scope | Signature | Place | None, value: Value,
               state: State, expr: Expr) -> None:
-        if destination is None:
-            return
         if not isinstance(destination, Place):
-            raise BootstrapError("assignment requires a variable place", expr.token)
+            return
         cell = self.cell(destination, state)
         if destination.space in {"graph", "member"} and not cell.ready:
             raise BootstrapError("an absent source-graph value has no payload to write", expr.token)
@@ -902,11 +946,11 @@ class _Analysis:
                 return Value(where, Type("record", target=where))
             if where is None:
                 return Value(type=self.native_type(expr, context))
-            raise BootstrapError("a signature is a description, not a runtime value", expr.token)
+            return Value()   # a signature is no value: the compiler refuses it
         if expr.kind == "unary":
             if expr.value == "@":
                 if expr.args[0].kind == "group":
-                    raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
+                    return Value()
                 where = self.location(expr.args[0], context, state)
                 if isinstance(where, Scope):
                     return Value(where, Type("pointer", target=Type("record", target=where)))
@@ -930,7 +974,7 @@ class _Analysis:
             return value
         if expr.kind == "binary":
             if expr.value in ASSIGNMENTS:
-                where = self.location(expr.args[0], context, state)
+                where = self.destination(expr.args[0], context, state)
                 if expr.value != ":=" and isinstance(where, Place):
                     self.read(where, context, state, expr.args[0])
                 value = self.expression(expr.args[1], context, state)
@@ -958,60 +1002,68 @@ class _Analysis:
             for item in expr.args:
                 self.expression(item, context, state)
             return Value()
-        if expr.kind == "group":
-            raise BootstrapError("multi-field value groups are outside the bootstrap closure", expr.token)
         if expr.kind == "call":
-            if _path(expr.args[0]) == "sys\\c\\zero":
-                if len(expr.args) != 2 or expr.args[1].kind != "name":
-                    raise BootstrapError("sys\\c\\zero takes one named foreign C TYPE", expr.token)
-                return Value(type=parse_type([expr.args[1].token], context.scope, self.program))
-            if _path(expr.args[0]) == "sys\\c\\callback":
-                if len(expr.args) != 3:
-                    raise BootstrapError("sys\\c\\callback needs a typed reference and explicit pointer payload", expr.token)
-                reference = self.expression(expr.args[1], context, state)
-                argument = self.expression(expr.args[2], context, state)
-                # An OS invocation receives one explicit argument in a fresh
-                # namespace. It never inherits the creator's active DATA.
-                candidates = [reference.target] if isinstance(reference.target, Scope) else self.signature_targets(reference.type, expr.token)
-                for target in candidates:
-                    self.check_callback(target, argument, expr.args[2])
-                return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
-            c_name = _c_name(expr.args[0])
-            if c_name is not None:
-                if "c." + c_name not in OPERATOR_TYPES:
-                    for actual in expr.args[1:]:
-                        self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
+            return self.invocation(expr, context, state)
+        return Value()   # a form outside the subset: the compiler refuses it
+
+    def invocation(self, expr: Expr, context: Context, state: State) -> Value:
+        """A call: the analysis says what it calls and how its actuals pair; the state says which method a reference
+        holds. A call the compiler refuses has no effect here."""
+        found = self.call_results.get((id(expr), context.scope))
+        if found is None or found[0] is not expr:
+            found = self.call_results[(id(expr), context.scope)] = (expr, analyse(FlowTyping(self, context), expr))
+        analysis = found[1]
+        callee = analysis.callee
+        if callee is not None and callee.kind == "door":
+            return self.door(expr, callee.name, replace(context, receivers={}), state)
+        if callee is None or analysis.actuals is None:
+            return Value()
+        where = self.location(expr.args[0], context, state)
+        if callee.kind == "method":
+            return self.call(callee.scope, analysis.actuals, context, state)
+        value = (self.read(where, context, state, expr.args[0]) if isinstance(where, Place)
+                 else self.expression(expr.args[0], context, state))
+        if isinstance(value.target, Scope):
+            return self.call(value.target, analysis.actuals, context, state)
+        type_ = where.field.type if isinstance(where, Place) else value.type
+        candidates = self.signature_targets(type_, expr.token)
+        outcomes = []
+        for target in candidates:
+            branch = state.fork()
+            outcomes.append((branch, self.call(target, analysis.actuals, context, branch)))
+        self.overwrite(state, self.meet([branch for branch, _ in outcomes]))
+        values = [value for _, value in outcomes]
+        return values[0] if all(value == values[0] for value in values) else Value(type=self.signature(type_).result)
+
+    def door(self, expr: Expr, name: str, context: Context, state: State) -> Value:
+        """A door's actuals are read by the caller; it has no places of its own (context.receivers is empty)."""
+        if name == "sys\\c\\zero":
+            if len(expr.args) != 2 or expr.args[1].kind != "name":
                 return Value()
-            callee = _unwrap(expr.args[0])
-            if callee.kind == "name" and callee.value == "length":
-                local = any("length" in block for block in context.blocks)
-                try:
-                    resolve(context.scope, "length", self.program, token=callee.token)
-                except BootstrapError as error:
-                    if not local and error.message == "unknown name 'length'":
-                        if len(expr.args) != 2 or expr.args[1].kind == "named":
-                            raise BootstrapError("bootstrap length needs one positional Array or Structure", expr.token)
-                        self.expression(expr.args[1], context, state)
-                        return Value(type=Type("scalar", "size_t"))
-            where = self.location(expr.args[0], context, state)
-            if isinstance(where, Scope):
-                return self.call(where, expr.args[1:], None, context, state)
-            value = self.read(where, context, state, expr.args[0]) if isinstance(where, Place) else self.expression(expr.args[0], context, state)
-            type_ = where.field.type if isinstance(where, Place) else value.type
-            signature = self.signature(type_)
-            labels = list(signature.fields) if signature is not None else None
-            if isinstance(value.target, Scope):
-                return self.call(value.target, expr.args[1:], labels, context, state)
-            candidates = self.signature_targets(type_, expr.token)
-            outcomes = []
+            return Value(type=parse_type([expr.args[1].token], context.scope, self.program))
+        if name == "sys\\c\\callback":
+            if len(expr.args) != 3:
+                return Value()
+            reference = self.expression(expr.args[1], context, state)
+            argument = self.expression(expr.args[2], context, state)
+            if not isinstance(reference.target, Scope) and self.signature(reference.type) is None:
+                return Value()
+            # An OS invocation receives one explicit argument in a fresh namespace. It never inherits the creator's
+            # active DATA.
+            candidates = ([reference.target] if isinstance(reference.target, Scope)
+                          else self.signature_targets(reference.type, expr.token))
             for target in candidates:
-                branch = state.fork()
-                result = self.call(target, expr.args[1:], labels, context, branch)
-                outcomes.append((branch, result))
-            self.overwrite(state, self.meet([branch for branch, _ in outcomes]))
-            values = [value for _, value in outcomes]
-            return values[0] if all(value == values[0] for value in values) else Value(type=signature.result)
-        raise BootstrapError(f"unsupported expression {expr.kind!r} in initialization analysis", expr.token)
+                self.check_callback(target, argument, expr.args[2])
+            return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
+        if name == "length":
+            if len(expr.args) != 2 or expr.args[1].kind == "named":
+                return Value()
+            self.expression(expr.args[1], context, state)
+            return Value(type=Type("scalar", "size_t"))
+        if "c." + name not in OPERATOR_TYPES:
+            for actual in expr.args[1:]:
+                self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
+        return Value()
 
     @staticmethod
     def signature(type_: Type | None) -> Scope | None:
@@ -1033,34 +1085,20 @@ class _Analysis:
             raise BootstrapError("typed method reference has no translated compatible target", token)
         return targets
 
-    def call_target(self, expr: Expr, context: Context, state: State) -> tuple[Scope, list[str] | None]:
-        where = self.location(expr, context, state)
-        if isinstance(where, Scope):
-            return where, None
-        if isinstance(where, Place):
-            value = self.read(where, context, state, expr)
-            if isinstance(value.target, Scope):
-                type_ = where.field.type
-                signature = type_.target if type_.kind == "pointer" else None
-                labels = (list(signature.target.fields) if isinstance(signature, Type)
-                          and signature.kind == "signature" and isinstance(signature.target, Scope) else None)
-                return value.target, labels
-        raise BootstrapError("bootstrap call target must have a statically known method identity", expr.token)
-
-    def actual_mapping(self, target: Scope, actuals: list[Expr], labels: list[str] | None) -> list[tuple[Field, Expr]]:
+    @staticmethod
+    def actual_mapping(target: Scope, pairs) -> list[tuple[Field | None, Expr]]:
+        """(parameter, expression) in written order; no parameter for an assignment that supplies nothing."""
         parameters = method_parameters(target)
-        names = labels if labels is not None else [p.name for p in parameters]
-        return [(parameters[index], value) for index, value, _ in match_actuals(names, len(parameters), actuals)]
+        return [(None if index is None else parameters[index], value) for index, value, _ in pairs]
 
-    def call(self, target: Scope, actuals: list[Expr], labels: list[str] | None,
-             caller: Context, state: State, supplied: list[Value] | None = None) -> Value:
+    def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None) -> Value:
         if self.diagnostics:
             self.call_count += 1
             self.max_cells = max(self.max_cells, len(state.cells))
             self.max_depth = max(self.max_depth, len(self.calls))
             if self.call_count % 1024 == 1 and time.monotonic() >= self.next_progress:
                 self.report_progress(target, state)
-        mapping = self.actual_mapping(target, actuals, labels)
+        mapping = self.actual_mapping(target, pairs)
         returned = Value()
         cached = False
         created_places: set[Place] = set()
@@ -1075,8 +1113,13 @@ class _Analysis:
                     created_places.add(place)
                     self.cell(place, state)
         try:
+            places = {parameter.name: Place("data", parameter, state.active[parameter.scope])
+                      for parameter in method_parameters(target)}
             for index, (parameter, expression) in enumerate(mapping):
-                value = supplied[index] if supplied is not None else self.expression(expression, caller, state)
+                value = (supplied[index] if supplied is not None
+                         else self.expression(expression, replace(caller, receivers=places), state))
+                if parameter is None:
+                    continue
                 self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)
@@ -1259,7 +1302,7 @@ def validate_entry(program: Program, entry: Scope) -> None:
     state = State()
     complete = False
     try:
-        analysis.call(entry, [], None, Context(entry), state)
+        analysis.call(entry, [], Context(entry), state)
         complete = True
     finally:
         MEMO_REPORT.clear()

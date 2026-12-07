@@ -441,6 +441,34 @@ _BINARY = {
     "<<": (100, 101), ">>": (100, 101), "+": (110, 111), "-": (110, 111),
     "*": (120, 121), "/": (120, 121), "%": (120, 121),
 }
+ASSIGNMENT_OPERATORS = frozenset((":=", "+=", "-=", "*=", "/=", "%=", "<<=", ">>=", "&=", "|=", "^="))
+
+
+def bare(node: Expr) -> Expr:
+    """The node inside groups of one expression: such a group is transparent."""
+    while node.kind == "group" and len(node.args) == 1:
+        node = node.args[0]
+    return node
+
+
+def is_destination(node: Expr) -> bool:
+    """A written destination: a name, a member path, an index, or a \\ dereference, possibly grouped."""
+    node = bare(node)
+    return node.kind in ("name", "path", "index") or node.kind == "unary" and node.value == "\\"
+
+
+def is_assignment(node: Expr) -> bool:
+    """:= or a compound assignment; ++ and -- are updates, not assignments."""
+    return node.kind == "binary" and node.value in ASSIGNMENT_OPERATORS
+
+
+def destination_root(node: Expr) -> Expr:
+    """The node a destination is written through: x in x, x\\a\\b, x[i], \\x and (x)."""
+    while True:
+        node = bare(node)
+        if node.kind not in ("path", "index") and not (node.kind == "unary" and node.value == "\\"):
+            return node
+        node = node.args[0]
 
 
 class _ExpressionParser:
@@ -474,14 +502,16 @@ class _ExpressionParser:
                     return self.tokens[start:self.pos - 1]
         raise BootstrapError(f"missing {_OPEN[opener.text]!r}", opener)
 
-    def expression(self, minimum: int = 0) -> Expr:
+    def expression(self, minimum: int = 0, dereferenced: bool = False) -> Expr:
+        """One expression whose binary operators bind at `minimum` or more.  `dereferenced` reads the operand of a
+        prefix \\, which is part of the destination that an assignment after it takes."""
         token = self.take()
         if token.kind in {"number", "string", "char"}:
             left = Expr(token.kind, token.text, token=token)
         elif token.kind == "name":
             left = Expr("name", token.text, token=token)
         elif token.text in {"+", "-", "!", "~", "@", "\\", "++", "--"}:
-            left = Expr("unary", token.text, [self.expression(130)], token)
+            left = Expr("unary", token.text, [self.expression(130, token.text == "\\")], token)
         elif token.text in {"(", "["}:
             inner = self.region(token)
             left = Expr("group" if token.text == "(" else "array", None,
@@ -571,6 +601,12 @@ class _ExpressionParser:
                 no = self.expression(20)
                 left = Expr("conditional", None, [left, yes, no], following)
                 continue
+            # an assignment binds to the destination immediately to its left, whatever binds around it (semantics 6.1.2);
+            # its right side keeps the priority of assignment
+            if op in ASSIGNMENT_OPERATORS and not dereferenced and is_destination(left):
+                self.take()
+                left = Expr("binary", op, [left, self.expression(_BINARY[op][1])], following)
+                continue
             if op not in _BINARY:
                 break
             lbp, rbp = _BINARY[op]
@@ -609,7 +645,17 @@ def _region_fields(tokens: list[Token]) -> list[Expr]:
     return [Expr("group", "segment", _sequence(segment), segment[0]) for segment in segments]
 
 
+def _named(field: Expr) -> Expr:
+    """name := value among the fields of a segment is named supply, as it is when it starts one."""
+    if field.kind == "binary" and field.value == ":=" and bare(field.args[0]).kind == "name":
+        name = bare(field.args[0])
+        return Expr("named", str(name.value), [field.args[1]], name.token)
+    return field
+
+
 def _actuals(tokens: list[Token]) -> list[Expr]:
+    """The written actuals of a call.  name := value is named supply; any other assignment supplies nothing
+    (model.match_actuals)."""
     if not tokens:
         return []
     segments = split_top_level(tokens)
@@ -619,19 +665,18 @@ def _actuals(tokens: list[Token]) -> list[Expr]:
         raise BootstrapError("skipped actual positions are outside the bootstrap subset", tokens[0])
     actuals: list[Expr] = []
     for segment in segments:
+        # A comma does not close the short right side of a := form (grammar 2.3).
+        for piece in split_top_level(segment, {","})[:-1]:
+            parts = split_top_level(piece, {":="})
+            if len(parts) > 1:
+                raise BootstrapError("comma does not close a := form; use ';' between actuals", piece[len(parts[0])])
         if len(segment) >= 2 and segment[0].kind == "name" and segment[1].text == ":=":
-            # A comma does not close a short named-actual form.
-            if len(split_top_level(segment[2:], {","})) > 1:
-                raise BootstrapError("comma does not close a named actual; use ';' between actuals", segment[1])
-            value = parse_expression(segment[2:])
-            actuals.append(Expr("named", segment[0].text, [value], segment[0]))
+            actuals.append(Expr("named", segment[0].text, [parse_expression(segment[2:])], segment[0]))
         else:
             fields = _sequence(segment)
             if len(segments) > 1 and len(fields) != 1:
                 raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
-            if any(item.kind == "binary" and item.value == ":=" for item in fields):
-                raise BootstrapError("a named actual needs its own ';'-terminated field", segment[0])
-            actuals.extend(fields)
+            actuals.extend(_named(item) for item in fields)
     return actuals
 
 

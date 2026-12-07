@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import Type
 from numeric import NumericABI
-from semantic import PTRDIFF, Result, analyse
+from semantic import PTRDIFF, Callee, Result, analyse
 from ctables import INT
 from syntax import lex, parse_expression
 
@@ -20,7 +20,7 @@ DOUBLE = Type("scalar", "double")
 
 
 class FakeEnv:
-    """A pass's environment: names by a table (each a place), a path that reads its left side, calls unknown or typed."""
+    """A pass's environment: names by a table (each a place), a path that reads its left side, every call a door."""
 
     abi = LP64
 
@@ -40,8 +40,11 @@ class FakeEnv:
     def type_from(self, tokens):
         return Type("scalar", "".join(token.text for token in tokens))
 
-    def call(self, expr):
-        self.asked.append(("call", len(expr.args) - 1))
+    def callee(self, expr):
+        return Callee("door", name=str(expr.value))
+
+    def door(self, expr, name, env):
+        self.asked.append(("door", name, len(expr.args) - 1))
         return Result(self.called)
 
     def admits(self, expected, result):
@@ -105,10 +108,11 @@ class Analyse(unittest.TestCase):
         self.assertIsNone(analyse(env, tree(r"\missing")).type)
         self.assertEqual(env.asked, [])
 
-    def test_a_call_goes_to_the_environment(self):
+    def test_a_door_call_goes_to_the_environment(self):
         env = FakeEnv({"a": INT}, LONG)
-        self.assertEqual(analyse(env, tree("f(a)")).type, LONG)
-        self.assertEqual(env.asked, [("call", 1)])
+        result = analyse(env, tree("(f)(a)"))
+        self.assertEqual((result.type, result.callee.name), (LONG, "f"))
+        self.assertEqual(env.asked, [("door", "f", 1)])
 
 
 class OperatorTypes(unittest.TestCase):

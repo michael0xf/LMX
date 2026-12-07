@@ -71,8 +71,13 @@ UNKNOWN = Meaning()
 SHARED_KINDS = frozenset(("name", "group", "cast", "path", "index"))
 
 
+def is_shared(expr: Expr) -> bool:
+    """True for the nodes `analyse` decides: SHARED_KINDS and the dereference `\\x` of a pointer."""
+    return expr.kind in SHARED_KINDS or expr.kind == "unary" and expr.value == "\\"
+
+
 def analyse(env, expr: Expr) -> Meaning:
-    """The one switch on the node kind for names, groups, casts, member paths and index chains.
+    """The one switch on the node kind for names, groups, casts, member paths, index chains and dereferences.
 
     `env` is the small environment of one pass:
         name(expr)       -> Meaning                 a written name, by the pass's own scopes and locals
@@ -83,6 +88,9 @@ def analyse(env, expr: Expr) -> Meaning:
         other(expr)      -> Meaning                 any node kind not listed in SHARED_KINDS
     A chain of indices addresses one Array (the coordinates of one element), so its root decides the TYPE.
     """
+    if expr.kind == "unary" and expr.value == "\\":
+        inner = analyse(env, expr.args[0]).type
+        return Meaning(inner.target) if inner is not None and inner.kind == "pointer" and isinstance(inner.target, Type) else UNKNOWN
     if expr.kind not in SHARED_KINDS:
         return env.other(expr)
     if expr.kind == "group":

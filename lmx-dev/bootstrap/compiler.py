@@ -16,7 +16,7 @@ from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, literal_type, arithmetic_type, guard_c
-from semantic import Meaning, SHARED_KINDS, UNKNOWN, analyse, binary_result, element_type
+from semantic import Meaning, UNKNOWN, analyse, binary_result, element_type, is_shared
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_MEMBERS, FOREIGN_TYPES, INT, SIZE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
@@ -902,8 +902,8 @@ class Body:
             return self.string_type(expr)
         if expr.kind == "char":
             return Type("scalar", "wchar_t") if expr.value.startswith("L") else INT
-        if expr.kind in SHARED_KINDS:
-            # names, groups, casts, member paths and index chains: one analysis, this body's environment
+        if is_shared(expr):
+            # names, groups, casts, member paths, index chains, dereferences: one analysis, this body's environment
             meaning = analyse(CompilerTyping(self), expr)
             if meaning.type is not None:
                 return meaning.type

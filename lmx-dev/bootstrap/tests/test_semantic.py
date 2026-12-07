@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import Type
 from numeric import NumericABI
-from semantic import INT, PTRDIFF, UNKNOWN, Meaning, analyse, binary_result, element_type
+from semantic import INT, PTRDIFF, UNKNOWN, Meaning, analyse, binary_result, element_type, is_shared
 from syntax import lex, parse_expression
 
 LP64 = NumericABI.for_model("lp64")
@@ -129,6 +129,19 @@ class Analyse(unittest.TestCase):
         env = Lazy({})
         self.assertEqual(analyse(env, tree(r"ghost\member")).type, INT)
         self.assertEqual(env.asked, [("path", "member")])
+
+    def test_a_dereference_gives_the_pointer_target_and_unknown_otherwise(self):
+        env = FakeEnv({"p": Type("pointer", "", LONG), "n": INT})
+        self.assertEqual(analyse(env, tree(r"\p")).type, LONG)
+        self.assertEqual(analyse(env, tree(r"\(p)")).type, LONG)
+        self.assertIsNone(analyse(env, tree(r"\n")).type)
+        self.assertIsNone(analyse(env, tree(r"\missing")).type)
+        self.assertEqual(env.asked, [])
+
+    def test_is_shared_names_exactly_the_kinds_analyse_decides(self):
+        for text, shared in (("a", True), ("(a)", True), ("a[1]", True), (r"a\b", True), (r"\a", True),
+                             ("cast: (int) a", True), ("a + b", False), ("f(a)", False), ("@a", False), ("1", False)):
+            self.assertEqual(is_shared(tree(text)), shared, text)
 
     def test_every_other_kind_goes_to_the_environment(self):
         env = FakeEnv({"a": INT}, {"binary": LONG})

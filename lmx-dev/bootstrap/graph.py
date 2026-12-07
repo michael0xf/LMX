@@ -16,7 +16,7 @@ from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
-                    closing, head_end, open_colon, source_comments, split_top_level)
+                    closing, head_end, region_segments, short_body, source_comments)
 
 
 def _quote(text: str) -> str:
@@ -66,27 +66,35 @@ def written_body(stmt: Statement) -> list[Statement]:
     return stmt.children if stmt.written_children is None else stmt.written_children
 
 
-def written_arguments(stmt: Statement) -> list[Statement] | None:
-    """The arguments of a one-line const: or const(...): they are projected as the statements of its block form are."""
-    return stmt.qualified if stmt.qualified is not None and not stmt.children else None
+_SKIPPED = 'skipped source fields are outside the bootstrap subset'
 
 
 def _items(tokens: list[Token]) -> list[_Item]:
-    segments = split_top_level(tokens)
-    if len(segments) > 1:
-        if not segments[-1]:
-            segments.pop()
-        if any(not segment for segment in segments):
-            raise BootstrapError('skipped source fields are outside the bootstrap subset', tokens[0])
-        # A semicolon closes an open short form; otherwise its segments are
-        # anonymous Structures. Preserve these written boundaries in the graph.
-        result: list[_Item] = []
-        for segment in segments:
-            fields = _items(segment)
-            has_short = open_colon(segment) is not None or len(split_top_level(segment, {':='})) > 1
-            result.extend(fields if has_short else [_Item('Group', children=fields)])
-        return result
-    result = []
+    """The fields of a bounded or vertical region (grammar 2.3): where `;` divides it, a short form stays a field and
+    any other segment becomes an anonymous Structure."""
+    parts = region_segments(tokens)
+    if len(parts) <= 1:
+        return _fields(parts[0][0]) if parts else []
+    if any(not part for part, _ in parts):
+        raise BootstrapError(_SKIPPED, tokens[0])
+    result: list[_Item] = []
+    for part, short in parts:
+        fields = _fields(part)
+        result.extend(fields if short else [_Item('Group', children=fields)])
+    return result
+
+
+def _body_fields(tokens: list[Token]) -> list[_Item]:
+    """The body of a short form: the segments that a nested form's `;` divides, one after another."""
+    parts, _ = short_body(tokens, 0)
+    if len(parts) > 1 and any(not part for part in parts):
+        raise BootstrapError(_SKIPPED, tokens[0])
+    return [item for part in parts for item in _fields(part)]
+
+
+def _fields(tokens: list[Token]) -> list[_Item]:
+    """The fields of one segment, which ends with the short form it opens."""
+    result: list[_Item] = []
     index = 0
     pending = 0   # questions of this region whose colon has not come (grammar 3.5)
     while index < len(tokens):
@@ -105,7 +113,7 @@ def _items(tokens: list[Token]) -> list[_Item]:
         if end > index and end < len(tokens) and tokens[end].text in (':', '(') and not claimed:
             head = _Item('Head', children=_head_items(tokens[index:end]))
             if tokens[end].text == ':':
-                result.append(_Item('Frame', children=[head, _Item('Body', children=_items(tokens[end + 1:]))]))
+                result.append(_Item('Frame', children=[head, _Item('Body', children=_body_fields(tokens[end + 1:]))]))
                 return result
             close = closing(tokens, end)
             result.append(_Item('Frame', children=[head, _Item('Body', children=_items(tokens[end + 1:close]))]))
@@ -338,14 +346,6 @@ class GraphEmitter:
         self.statement_comments(stmt, target, parent)
         field = self.program.fields_by_node.get(id(stmt))
         if field is not None and self.terminal(field, target, parent):
-            return
-        arguments = written_arguments(stmt)
-        if arguments is not None:
-            wrapper = self.structure(target, parent, 2, 'Frame')
-            self.item(_Item('Head', children=[_Item('atom', stmt.tokens[0])]), f'{wrapper}->storage[0]', wrapper)
-            block = self.structure(f'{wrapper}->storage[1]', wrapper, len(arguments), 'Body')
-            for index, argument in enumerate(arguments):
-                self.statement(argument, f'{block}->storage[{index}]', block)
             return
         fields = _items(stmt.tokens)
         children = written_body(stmt)

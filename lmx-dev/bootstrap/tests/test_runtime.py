@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from runtime import PRELUDE
 from graph import GraphEmitter, _items
 from numeric import NumericABI
-from syntax import lex
+from syntax import BootstrapError, lex
 
 ABI = NumericABI.for_model("llp64" if sys.platform == "win32" else "lp64")  # the model these checks compile for
 
@@ -177,7 +177,27 @@ class RuntimeRecords(unittest.TestCase):
         self.assertIn('cannot be inferred', self.run_case('zero_axis', 70).stderr)
 
 
+def shape(item):
+    """A projected field as text: a Frame as head(fields), any other structure with its kind."""
+    if item.kind == 'atom':
+        return item.value.text
+    if item.kind == 'Frame':
+        head, body = item.children
+        return ''.join(map(shape, head.children)) + '(' + ' '.join(map(shape, body.children)) + ')'
+    return item.kind + '[' + ' '.join(map(shape, item.children)) + ']'
+
+
 class SourceHeads(unittest.TestCase):
+    def test_a_semicolon_closes_the_current_short_form_only(self):
+        # grammar 2.3 and 24: ";" terminates the current short form and exposes the next segment at the surrounding depth
+        for source, fields in (('x: y: 1; z: 2', ['x(y(1) z(2))']),
+                               ('const: int: a 1; int: b 2', ['const(int(a 1) int(b 2))']),
+                               ('head: arg0; arg1', ['head(arg0)', 'Group[arg1]'])):
+            with self.subTest(source=source):
+                self.assertEqual([shape(item) for item in _items(lex(source))], fields)
+        with self.assertRaisesRegex(BootstrapError, 'skipped source fields'):
+            _items(lex('x: a;;b'))
+
     def test_pointer_receiver_keeps_a_prefix_only_or_foreign_head(self):
         for source in ('@: stream c.tmpfile()', '@c.FILE: stream c.tmpfile()'):
             with self.subTest(source=source):

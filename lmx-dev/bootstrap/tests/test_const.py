@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from compiler import CONST_FIELD_PATH, Backend
 from flow import validate_entry
-from model import ANONYMOUS_CONST, analyze, resolve
+from model import analyze, resolve
 from numeric import NumericABI
 from semantic import CONST_WRITE
 from syntax import BootstrapError
@@ -209,10 +209,13 @@ class ConstTests(unittest.TestCase):
     def test_a_const_declaration_is_not_reached_past_its_written_record(self):
         self.refused(CONST_FIELD_PATH, "free := probe\\D\\stored")
 
-    def test_a_group_after_const_is_one_anonymous_structure(self):
-        for statement in ("const: (int: z 1)", "const: (int: z 1; int: y 2)"):
-            with self.subTest(statement=statement):
-                self.refused(ANONYMOUS_CONST, statement)
+    def test_each_argument_of_const_is_a_const_local(self):
+        # semantics 9.3.4; grammar 24: `;` terminates the current short form, so const: goes on with int: n 2
+        for declarations in ("const(int: m 1; int: n 2)", "const: int: m 1; int: n 2"):
+            for write in ("m := 3", "n := 3"):
+                with self.subTest(declarations=declarations, write=write):
+                    self.refused(CONST_WRITE, declarations + "\n        " + write)
+            translated(REFUSALS.format(statement=declarations + "\n        free := m + n", inner="int: unused 0"))
 
     def test_a_qualified_type_is_a_distinct_requirement(self):
         qualified = translated(SIGNATURES.format(signature="QualifiedSig"))
@@ -221,13 +224,11 @@ class ConstTests(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "cannot supply"):
             translated(SIGNATURES.format(signature="PlainSig"))
 
-    def test_the_written_forms_of_two_arguments_give_one_graph(self):
+    def test_the_line_and_call_forms_give_one_graph_that_keeps_const(self):
         data = "probe:\n    D:\n{form}    return: int\n    run:\n        return: 0\n"
-        forms = ("        const: int: a 1; int: b 2\n", "        const(int: a 1; int: b 2)\n",
-                 "        const:\n            int: a 1\n            int: b 2\n")
+        forms = ("        const: int: a 1; int: b 2\n", "        const(int: a 1; int: b 2)\n")
         outputs = [translated(data.format(form=form)) for form in forms]
         self.assertEqual(outputs[0], outputs[1])
-        self.assertEqual(outputs[0], outputs[2])
         self.assertIn("lm_intern(e, \"const\")", outputs[0])
 
 

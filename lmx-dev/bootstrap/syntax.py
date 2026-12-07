@@ -60,7 +60,6 @@ class Statement:
     # const: (model.expand_const): the analysis reads the declarations a written const: qualifies in its place, while the
     # clean graph keeps what is written
     const: bool = False                                  # a declaration qualified by a written const:
-    qualified: list["Statement"] | None = None           # a written const:, the declarations it qualifies
     written_children: list["Statement"] | None = None    # the written body, where children is the analysed one
     ordinal: int | None = None                           # the written position in the list, where analysed ones differ
 
@@ -299,6 +298,56 @@ def split_top_level(tokens: list[Token], separators: set[str] | frozenset[str] =
     return pieces
 
 
+def _segment_end(tokens: list[Token], start: int) -> tuple[int, bool]:
+    """Where the segment starting at `start` ends, a `;` of its depth or the end, and whether it opens a short form."""
+    index, pending = start, 0   # pending: questions whose colon has not come (grammar 3.5)
+    while index < len(tokens):
+        text = tokens[index].text
+        if text in _OPEN:
+            index = closing(tokens, index) + 1
+            continue
+        if text == ";":
+            return index, False
+        if text == "?":
+            pending += 1
+        elif text == ":" and pending:
+            pending -= 1
+        elif text == ":":
+            return short_body(tokens, index + 1)[1], True
+        index += 1
+    return index, False
+
+
+def short_body(tokens: list[Token], start: int) -> tuple[list[list[Token]], int]:
+    """The segments of the short form whose body starts at `start`, and where that form ends: its `;` or len(tokens).
+
+    A `;` terminates the current short form and exposes the following segment at the surrounding scan depth (grammar
+    24): the `;` of a form opened inside this one closes that one, and this one goes on with the next segment.
+    """
+    found: list[list[Token]] = []
+    index = start
+    while True:
+        end, nested = _segment_end(tokens, index)
+        found.append(tokens[index:end])
+        if end >= len(tokens) or not nested:
+            return found, end
+        index = end + 1
+        if index >= len(tokens):
+            return found, index
+
+
+def region_segments(tokens: list[Token]) -> list[tuple[list[Token], bool]]:
+    """The segments of a bounded or vertical region, each with whether it is a short form (grammar 2.3); the `;` that
+    ends a segment belongs to none, so one trailing `;` gives no segment."""
+    found: list[tuple[list[Token], bool]] = []
+    index = 0
+    while index < len(tokens):
+        end, short = _segment_end(tokens, index)
+        found.append((tokens[index:end], short))
+        index = end + 1
+    return found
+
+
 def closing(tokens: list[Token], start: int) -> int:
     """The index of the delimiter that closes the one at `start`."""
     pairs = {"(": ")", "[": "]", "{": "}"}
@@ -355,23 +404,6 @@ def head_colon(tokens: list[Token]) -> int | None:
     on belongs to a Frame inside the statement's expression."""
     end = head_end(tokens, 0) if tokens else 0
     return end if 0 < end < len(tokens) and tokens[end].text == ":" else None
-
-
-def open_colon(tokens: list[Token]) -> int | None:
-    """The first top-level : that no pending ? claims (grammar 3.5): it opens a short form."""
-    depth, pending = 0, 0
-    for index, token in enumerate(tokens):
-        if token.text in _OPEN:
-            depth += 1
-        elif token.text in _CLOSE:
-            depth -= 1
-        elif depth == 0 and token.text == "?":
-            pending += 1
-        elif depth == 0 and token.text == ":":
-            if not pending:
-                return index
-            pending -= 1
-    return None
 
 
 def _statement_head(statement: Statement) -> list[str] | None:
